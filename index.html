@@ -96,6 +96,7 @@ details li{margin-bottom:6px}
 .card .num{font-size:30px}
 .card p{align-self:start;margin:5px 0 0;font-weight:700;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .card small{font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.card .film{-webkit-line-clamp:4;overflow-wrap:break-word;hyphens:auto}@media(max-height:690px){.card .film{-webkit-line-clamp:3}}
 .card.new{animation:pop .45s .25s both;box-shadow:inset 0 0 0 3px #fff}
 @keyframes pop{from{transform:translateY(-40px) scale(.7);opacity:0}}
 .gap{flex:none;width:46px;border-radius:10px;border:2px dashed #ffffff8c;color:#fff;font-size:26px;display:grid;place-items:center;line-height:1}
@@ -173,7 +174,7 @@ dialog .alt{width:100%}
 
 <section id="setup">
   <header class="hero">
-    <div><h1>Jahrgang</h1><p>Song hören, Jahr schätzen, Karte einordnen.</p></div>
+    <div><h1>Jahrgang</h1><p>Musik hören, Jahr schätzen, Karte einordnen.</p></div>
     <svg viewBox="0 0 200 200" aria-hidden="true"><use href="#vinyl"/></svg>
   </header>
   <button class="big" id="resume" data-act="resume" hidden>Spiel fortsetzen</button>
@@ -185,6 +186,7 @@ dialog .alt{width:100%}
     <button class="alt" data-act="addp" id="addp" style="margin-top:8px">Person oder Team hinzufügen</button>
     <p class="note" id="solo"></p>
   </fieldset>
+  <fieldset><legend>Womit spielt ihr?</legend><div class="duo" id="kinds" role="radiogroup" aria-label="Songs oder Filmmusik"></div><p class="note" id="kindt" hidden>Es zählt das Jahr, in dem der Film herauskam. Wer den Film richtig nennt, bekommt 1 Chip.</p></fieldset>
   <fieldset><legend>Schwierigkeit des Spiels</legend><div class="four" id="lvs" role="radiogroup" aria-label="Schwierigkeit"></div><p class="note" id="lvt" aria-live="polite" style="font-size:15px;min-height:3em"></p></fieldset>
   <div role="group" aria-labelledby="ml"><p class="lab" id="ml" style="margin-top:0">Schwierigkeit der Songs</p><div class="four" id="mixs" role="radiogroup" aria-label="Vorgaben"></div>
     <div class="bar" aria-hidden="true"><i id="b0"></i><i id="b1"></i><i id="b2"></i></div>
@@ -192,8 +194,8 @@ dialog .alt{width:100%}
     <div class="mix"><label for="m1"><b>Mittel</b> kennen viele</label><output id="p1" for="m1"></output><input type="range" id="m1" data-m="1" min="0" max="10"><small id="c1"></small></div>
     <div class="mix"><label for="m2"><b>Schwer</b> kennen wenige</label><output id="p2" for="m2"></output><input type="range" id="m2" data-m="2" min="0" max="10"><small id="c2"></small></div>
     <p class="note" id="mixn" aria-live="polite"></p></div>
-  <fieldset><legend>Songs aus</legend><div class="three" id="packs"></div></fieldset>
-  <div role="group" aria-labelledby="gl"><div class="head"><span class="lab" id="gl">Musikrichtungen</span><button data-act="allg" id="allg"></button></div><div class="three" id="gens"></div><p class="note">Metal mit Hard Rock, Dance mit Disco, Hip-Hop mit R&amp;B, Soul mit Funk, Latin mit Italo und Reggae, Folk mit Country und Chanson.</p></div>
+  <fieldset id="packbox"><legend>Songs aus</legend><div class="three" id="packs"></div></fieldset>
+  <div role="group" aria-labelledby="gl" id="genbox"><div class="head"><span class="lab" id="gl">Musikrichtungen</span><button data-act="allg" id="allg"></button></div><div class="three" id="gens"></div><p class="note">Metal mit Hard Rock, Dance mit Disco, Hip-Hop mit R&amp;B, Soul mit Funk, Latin mit Italo und Reggae, Folk mit Country und Chanson.</p></div>
   <div role="group" aria-labelledby="dl"><div class="head"><span class="lab" id="dl">Jahrzehnte</span><button data-act="alld" id="alld"></button></div><div class="four dec" id="decs"></div></div>
   <fieldset id="goalbox"><legend>Kartenziel</legend><div class="row" id="goal" role="radiogroup" aria-label="Kartenziel"></div><p class="note">Hat jemand das Ziel erreicht, wird die Runde fertig gespielt. Bei Gleichstand gibt es ein Stechen.</p></fieldset>
   <details><summary>So geht’s</summary><div id="rules"></div></details>
@@ -208,7 +210,7 @@ dialog .alt{width:100%}
   <div class="top"><div class="who" id="who"></div>
     <button class="menu" data-act="menu" aria-label="Menü"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button></div>
   <div class="stage">
-    <button id="deck" data-act="play" aria-label="Song abspielen">
+    <button id="deck" data-act="play" aria-label="Musik abspielen">
       <svg viewBox="0 0 360 304" aria-hidden="true">
         <defs>
           <linearGradient id="sh" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".34"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
@@ -1170,13 +1172,706 @@ const SONGS = `#w
 2021|Gjon's Tears|Tout l'univers|p2
 2022|Marius Bear|Boys Do Cry|p3
 2024|Nemo|The Code|p1
-2025|Zoë Më|Voyage|p2`;
+2025|Zoë Më|Voyage|p2
+#f
+1930|Marlene Dietrich|Ich bin von Kopf bis Fuss auf Liebe eingestellt|x2|Der blaue Engel=The Blue Angel
+1930|Comedian Harmonists|Ein Freund, ein guter Freund|x2|Die Drei von der Tankstelle
+1937|Adriana Caselotti|Someday My Prince Will Come|x2|Schneewittchen und die sieben Zwerge=Snow White and the Seven Dwarfs=Schneewittchen
+1939|Judy Garland|Over the Rainbow|x1|Der Zauberer von Oz=The Wizard of Oz
+1939|Max Steiner|Tara's Theme|x2|Vom Winde verweht=Gone with the Wind
+1940|Cliff Edwards|When You Wish Upon a Star|x2|Pinocchio
+1942|Dooley Wilson|As Time Goes By|x1|Casablanca
+1942|Bing Crosby|White Christmas|x3|Musik, Musik=Holiday Inn
+1944|Hans Albers|La Paloma|x2|Grosse Freiheit Nr. 7=Grosse Freiheit
+1949|Anton Karas|The Third Man Theme|x1|Der dritte Mann=The Third Man
+1952|Gene Kelly|Singin' in the Rain|x1|Singin' in the Rain=Du sollst mein Glücksstern sein
+1952|Tex Ritter|High Noon|x2|Zwölf Uhr mittags=High Noon=12 Uhr mittags
+1953|Marilyn Monroe|Diamonds Are a Girl's Best Friend|x1|Blondinen bevorzugt=Gentlemen Prefer Blondes
+1955|Bill Haley|Rock Around the Clock|x3|Die Saat der Gewalt=Blackboard Jungle
+1955|Peggy Lee|He's a Tramp|x2|Susi und Strolch=Lady and the Tramp
+1956|Doris Day|Que Sera, Sera|x2|Der Mann, der zuviel wusste=The Man Who Knew Too Much
+1956|Bing Crosby|True Love|x3|Die oberen Zehntausend=High Society
+1957|Elvis Presley|Jailhouse Rock|x2|Jailhouse Rock=Rhythmus hinter Gittern
+1957|Mitch Miller|March from the River Kwai|x1|Die Brücke am Kwai=The Bridge on the River Kwai
+1958|Elvis Presley|King Creole|x3|King Creole=Mein Leben ist der Rhythmus
+1958|Bernard Herrmann|Prelude and Rooftop|x3|Vertigo=Aus dem Reich der Toten
+1959|Marilyn Monroe|I Wanna Be Loved by You|x1|Manche mögen's heiss=Some Like It Hot
+1959|Dean Martin|My Rifle, My Pony and Me|x3|Rio Bravo
+1959|Miklós Rózsa|Parade of the Charioteers|x3|Ben Hur
+1959|Mary Costa|Once Upon a Dream|x3|Dornröschen=Sleeping Beauty
+1960|Bernard Herrmann|The Murder|x1|Psycho
+1960|Elmer Bernstein|The Magnificent Seven|x1|Die glorreichen Sieben=The Magnificent Seven
+1960|Elvis Presley|Wooden Heart|x2|Café Europa=G.I. Blues
+1960|Melina Mercouri|Ta Pedia Tou Pirea|x2|Sonntags... nie!=Never on Sunday
+1961|Audrey Hepburn|Moon River|x1|Frühstück bei Tiffany=Breakfast at Tiffany's
+1961|Ron Goodwin|Murder She Said|x1|16 Uhr 50 ab Paddington=Miss Marple=Murder She Said
+1961|Leonard Bernstein|America|x1|West Side Story
+1961|Elvis Presley|Can't Help Falling in Love|x2|Blue Hawaii=Blaues Hawaii
+1962|John Barry|James Bond Theme|x1|James Bond jagt Dr. No=Dr. No=James Bond=007 jagt Dr. No
+1962|Maurice Jarre|Overture|x2|Lawrence von Arabien=Lawrence of Arabia|Lawrence
+1962|Martin Böttcher|Old Shatterhand Melodie|x1|Der Schatz im Silbersee=Winnetou
+1963|Martin Böttcher|Winnetou Melodie|x1|Winnetou=Winnetou 1
+1963|Henry Mancini|The Pink Panther Theme|x1|Der rosarote Panther=The Pink Panther
+1963|Elmer Bernstein|The Great Escape - Main Title|x2|Gesprengte Ketten=The Great Escape
+1963|Matt Monro|From Russia with Love|x2|Liebesgrüsse aus Moskau=From Russia with Love
+1964|Shirley Bassey|Goldfinger|x1|Goldfinger
+1964|Mikis Theodorakis|Zorba's Dance|x1|Alexis Sorbas=Zorba the Greek=Zorbas
+1964|Ennio Morricone|A Fistful of Dollars|x2|Für eine Handvoll Dollar=A Fistful of Dollars=Per un pugno di dollari
+1964|The Beatles|A Hard Day's Night|x2|A Hard Day's Night=Yeah! Yeah! Yeah!
+1964|Elvis Presley|Viva Las Vegas|x2|Viva Las Vegas=Tolle Nächte in Las Vegas
+1964|Julie Andrews|Supercalifragilisticexpialidocious|x1|Mary Poppins
+1964|Marni Nixon|I Could Have Danced All Night|x2|My Fair Lady
+1965|Julie Andrews|My Favorite Things|x2|The Sound of Music=Meine Lieder, meine Träume
+1965|Ennio Morricone|For a Few Dollars More|x2|Für ein paar Dollar mehr=For a Few Dollars More=Per qualche dollaro in più
+1965|Tom Jones|Thunderball|x2|Feuerball=Thunderball
+1965|Maurice Jarre|Lara's Theme|x1|Doktor Schiwago=Doctor Zhivago=Dr. Schiwago
+1965|The Beatles|Help!|x2|Help!=Hi-Hi-Hilfe!
+1966|Ennio Morricone|The Good, the Bad and the Ugly|x1|Zwei glorreiche Halunken=The Good, the Bad and the Ugly=Il buono, il brutto, il cattivo
+1966|Francis Lai|Un homme et une femme|x2|Ein Mann und eine Frau=Un homme et une femme
+1966|Luis Bacalov|Django|x2|Django
+1967|Simon & Garfunkel|Mrs. Robinson|x1|Die Reifeprüfung=The Graduate
+1967|Edgar Ott|Probier's mal mit Gemütlichkeit|x1|Das Dschungelbuch=The Jungle Book
+1967|Louis Prima|I Wan'na Be Like You|x1|Das Dschungelbuch=The Jungle Book
+1967|Nancy Sinatra|You Only Live Twice|x2|Man lebt nur zweimal=You Only Live Twice
+1967|Dusty Springfield|The Look of Love|x3|Casino Royale
+1967|Flatt & Scruggs|Foggy Mountain Breakdown|x3|Bonnie und Clyde=Bonnie and Clyde
+1967|Ray Charles|In the Heat of the Night|x3|In der Hitze der Nacht=In the Heat of the Night
+1968|Ennio Morricone|The Man with the Harmonica|x1|Spiel mir das Lied vom Tod=Once Upon a Time in the West=C'era una volta il West
+1968|Herbert von Karajan|Also sprach Zarathustra|x1|2001: Odyssee im Weltraum=2001: A Space Odyssey=Odyssee im Weltraum
+1968|Noel Harrison|The Windmills of Your Mind|x2|Thomas Crown ist nicht zu fassen=The Thomas Crown Affair
+1968|The Beatles|Yellow Submarine|x2|Yellow Submarine
+1968|Barbra Streisand|Don't Rain on My Parade|x3|Funny Girl
+1968|Dick Van Dyke|Chitty Chitty Bang Bang|x2|Tschitti Tschitti Bäng Bäng=Chitty Chitty Bang Bang
+1969|Steppenwolf|Born to Be Wild|x1|Easy Rider
+1969|B.J. Thomas|Raindrops Keep Fallin' on My Head|x1|Butch Cassidy und Sundance Kid=Zwei Banditen=Butch Cassidy and the Sundance Kid
+1969|Harry Nilsson|Everybody's Talkin'|x2|Asphalt-Cowboy=Midnight Cowboy
+1969|Louis Armstrong|We Have All the Time in the World|x2|Im Geheimdienst Ihrer Majestät=On Her Majesty's Secret Service
+1970|Francis Lai|Theme from Love Story|x1|Love Story
+1970|Scatman Crothers|Ev'rybody Wants to Be a Cat|x1|Aristocats=The Aristocats
+1970|Franco Micalizzi|Trinity|x2|Die rechte und die linke Hand des Teufels=Lo chiamavano Trinità=They Call Me Trinity
+1971|Isaac Hayes|Theme from Shaft|x2|Shaft
+1971|Shirley Bassey|Diamonds Are Forever|x1|Diamantenfieber=Diamonds Are Forever
+1971|Gene Wilder|Pure Imagination|x2|Charlie und die Schokoladenfabrik=Willy Wonka & the Chocolate Factory=Willy Wonka
+1971|Ennio Morricone|Here's to You|x3|Sacco und Vanzetti=Sacco e Vanzetti
+1972|Nino Rota|Love Theme from The Godfather|x1|Der Pate=The Godfather
+1972|Liza Minnelli|Cabaret|x1|Cabaret
+1972|Eric Weissberg|Dueling Banjos|x2|Beim Sterben ist jeder der Erste=Deliverance
+1972|Curtis Mayfield|Superfly|x3|Super Fly
+1972|Jimmy Cliff|The Harder They Come|x3|The Harder They Come
+1972|Vladimir Cosma|Le grand blond avec une chaussure noire|x2|Der grosse Blonde mit dem schwarzen Schuh=Le grand blond avec une chaussure noire
+1973|Paul McCartney|Live and Let Die|x1|Leben und sterben lassen=Live and Let Die
+1973|Marvin Hamlisch|The Entertainer|x1|Der Clou=The Sting
+1973|Mike Oldfield|Tubular Bells|x1|Der Exorzist=The Exorcist
+1973|Bob Dylan|Knockin' on Heaven's Door|x2|Pat Garrett jagt Billy the Kid=Pat Garrett and Billy the Kid
+1973|Ella Endlich|Küss mich, halt mich, lieb mich|x1|Drei Haselnüsse für Aschenbrödel=Drei Nüsse für Aschenbrödel
+1973|Ennio Morricone|My Name Is Nobody|x1|Mein Name ist Nobody=Il mio nome è Nessuno=My Name Is Nobody
+1973|Barbra Streisand|The Way We Were|x3|So wie wir waren=The Way We Were
+1973|Yvonne Elliman|I Don't Know How to Love Him|x2|Jesus Christ Superstar
+1973|Lalo Schifrin|Enter the Dragon|x3|Der Mann mit der Todeskralle=Enter the Dragon
+1973|Roger Miller|Oo-De-Lally|x2|Robin Hood
+1974|Oliver Onions|Dune Buggy|x1|Zwei wie Pech und Schwefel=Altrimenti ci arrabbiamo=Watch Out, We're Mad
+1974|Pierre Bachelet|Emmanuelle|x2|Emmanuelle
+1975|John Williams|Main Title (Theme from Jaws)|x1|Der weisse Hai=Jaws|Jaws
+1975|Tim Curry|Sweet Transvestite|x1|The Rocky Horror Picture Show=Rocky Horror Show
+1975|Richard O'Brien|Time Warp|x1|The Rocky Horror Picture Show=Rocky Horror Show
+1975|Elton John|Pinball Wizard|x3|Tommy
+1975|Goblin|Profondo rosso|x3|Rosso – Farbe des Todes=Profondo rosso=Deep Red
+1976|Bill Conti|Gonna Fly Now|x1|Rocky
+1976|Bernard Herrmann|Taxi Driver|x2|Taxi Driver
+1976|Rose Royce|Car Wash|x2|Car Wash
+1976|Barbra Streisand|Evergreen|x3|A Star Is Born
+1977|John Williams|Main Title|x1|Krieg der Sterne=Star Wars=Eine neue Hoffnung=A New Hope=Star Wars Episode 4=Star Wars 4|A New Hope
+1977|John Williams|Cantina Band|x1|Krieg der Sterne=Star Wars=Eine neue Hoffnung=A New Hope=Star Wars Episode 4=Star Wars 4
+1977|Bee Gees|Stayin' Alive|x1|Saturday Night Fever=Nur Samstag Nacht
+1977|Bee Gees|How Deep Is Your Love|x2|Saturday Night Fever=Nur Samstag Nacht
+1977|Carly Simon|Nobody Does It Better|x2|Der Spion, der mich liebte=The Spy Who Loved Me
+1977|Liza Minnelli|New York, New York|x2|New York, New York
+1977|Goblin|Suspiria|x3|Suspiria
+1978|John Travolta|You're the One That I Want|x1|Grease
+1978|John Travolta|Summer Nights|x1|Grease
+1978|Frankie Valli|Grease|x2|Grease
+1978|John Williams|Superman - Main Theme|x1|Superman
+1978|John Carpenter|Halloween Theme|x1|Halloween
+1978|Giorgio Moroder|Chase|x2|12 Uhr nachts=Midnight Express
+1978|Stanley Myers|Cavatina|x2|Die durch die Hölle gehen=The Deer Hunter
+1978|Art Garfunkel|Bright Eyes|x2|Unten am Fluss=Watership Down
+1978|Donna Summer|Last Dance|x3|Gottseidank es ist Freitag=Thank God It's Friday
+1979|Monty Python|Always Look on the Bright Side of Life|x1|Das Leben des Brian=Life of Brian
+1979|The Doors|The End|x2|Apocalypse Now
+1979|Jerry Goldsmith|Star Trek: The Motion Picture|x2|Star Trek: Der Film=Star Trek=Star Trek: The Motion Picture
+1979|Kermit|Rainbow Connection|x2|Muppet Movie=The Muppet Movie=Muppets
+1979|Galt MacDermot|Aquarius|x1|Hair
+1979|Shirley Bassey|Moonraker|x2|Moonraker
+1979|Bette Midler|The Rose|x2|The Rose
+1980|The Blues Brothers|Everybody Needs Somebody to Love|x1|Blues Brothers=The Blues Brothers
+1980|The Blues Brothers|Gimme Some Lovin'|x1|Blues Brothers=The Blues Brothers
+1980|Irene Cara|Fame|x1|Fame=Fame – Der Weg zum Ruhm
+1980|Richard Sanderson|Reality|x1|La Boum=Die Fete=La Boum – Die Fete
+1980|John Williams|The Imperial March|x1|Das Imperium schlägt zurück=The Empire Strikes Back=Star Wars=Star Wars 5=Star Wars Episode 5
+1980|Olivia Newton-John|Xanadu|x2|Xanadu
+1980|Queen|Flash|x2|Flash Gordon
+1980|Blondie|Call Me|x2|Ein Mann für gewisse Stunden=American Gigolo
+1980|Dolly Parton|9 to 5|x3|Warum eigentlich... bringen wir den Chef nicht um?=9 to 5=Nine to Five
+1980|Kenny Loggins|I'm Alright|x3|Caddyshack=Wahnsinn ohne Handicap
+1980|Wendy Carlos|The Shining|x2|Shining=The Shining|Shining
+1981|Vangelis|Chariots of Fire|x1|Die Stunde des Siegers=Chariots of Fire
+1981|John Williams|Raiders March|x1|Jäger des verlorenen Schatzes=Indiana Jones=Raiders of the Lost Ark
+1981|Klaus Doldinger|Das Boot|x1|Das Boot|Meisterwerke
+1981|Sheena Easton|For Your Eyes Only|x2|In tödlicher Mission=For Your Eyes Only
+1981|Christopher Cross|Arthur's Theme (Best That You Can Do)|x3|Arthur – Kein Kind von Traurigkeit=Arthur
+1981|Diana Ross|Endless Love|x2|Endlose Liebe=Endless Love
+1981|David Bowie|Helden|x2|Christiane F. – Wir Kinder vom Bahnhof Zoo=Christiane F.=Wir Kinder vom Bahnhof Zoo
+1981|Ennio Morricone|Chi Mai|x2|Der Profi=Le Professionnel=The Professional
+1981|John Carpenter|Escape from New York|x3|Die Klapperschlange=Escape from New York
+1982|John Williams|Flying Theme|x1|E.T. – Der Ausserirdische=E.T.=ET
+1982|Survivor|Eye of the Tiger|x1|Rocky III=Rocky 3=Rocky III – Das Auge des Tigers=Rocky
+1982|Vangelis|Blade Runner (End Titles)|x2|Blade Runner
+1982|Joe Cocker|Up Where We Belong|x1|Ein Offizier und Gentleman=An Officer and a Gentleman
+1982|Vladimir Cosma|Your Eyes|x2|La Boum 2=Die Fete geht weiter
+1982|Basil Poledouris|Anvil of Crom|x2|Conan der Barbar=Conan the Barbarian=Conan
+1982|Jerry Goldsmith|It's a Long Road|x3|Rambo=First Blood
+1982|America|The Last Unicorn|x1|Das letzte Einhorn=The Last Unicorn
+1982|David Bowie|Cat People|x3|Katzenmenschen=Cat People
+1982|Aileen Quinn|Tomorrow|x3|Annie
+1982|Pink Floyd|Another Brick in the Wall, Pt. 2|x2|The Wall=Pink Floyd – The Wall
+1983|Irene Cara|Flashdance|x1|Flashdance
+1983|Michael Sembello|Maniac|x1|Flashdance
+1983|Paul Engemann|Push It to the Limit|x2|Scarface
+1983|Ryuichi Sakamoto|Merry Christmas Mr. Lawrence|x2|Furyo=Merry Christmas, Mr. Lawrence=Furyo – Merry Christmas, Mr. Lawrence
+1983|Rita Coolidge|All Time High|x3|Octopussy
+1983|Frank Stallone|Far from Over|x3|Staying Alive
+1983|Bob Seger|Old Time Rock & Roll|x2|Lockere Geschäfte=Risky Business
+1983|Mark Knopfler|Going Home|x3|Local Hero
+1983|Lindsey Buckingham|Holiday Road|x3|Die schrillen Vier auf Achse=National Lampoon's Vacation=Vacation
+1984|Ray Parker Jr.|Ghostbusters|x1|Ghostbusters=Ghostbusters – Die Geisterjäger
+1984|Limahl|The NeverEnding Story|x1|Die unendliche Geschichte=The NeverEnding Story
+1984|Harold Faltermeyer|Axel F|x1|Beverly Hills Cop=Beverly Hills Cop – Ich lös' den Fall auf jeden Fall
+1984|Glenn Frey|The Heat Is On|x2|Beverly Hills Cop=Beverly Hills Cop – Ich lös' den Fall auf jeden Fall
+1984|Kenny Loggins|Footloose|x1|Footloose
+1984|Bonnie Tyler|Holding Out for a Hero|x2|Footloose
+1984|Prince|Purple Rain|x1|Purple Rain
+1984|Stevie Wonder|I Just Called to Say I Love You|x1|Die Frau in Rot=The Woman in Red
+1984|Philip Oakey|Together in Electric Dreams|x3|Electric Dreams
+1984|Brad Fiedel|The Terminator|x1|Terminator=The Terminator
+1984|Phil Collins|Against All Odds|x2|Gegen jede Chance=Against All Odds
+1984|Ennio Morricone|Deborah's Theme|x2|Es war einmal in Amerika=Once Upon a Time in America|America
+1984|Toto|Main Title|x3|Der Wüstenplanet=Dune|Dune
+1984|Joe "Bean" Esposito|You're the Best|x2|Karate Kid=The Karate Kid
+1984|Ry Cooder|Paris, Texas|x3|Paris, Texas
+1984|Dan Hartman|I Can Dream About You|x3|Strassen in Flammen=Streets of Fire
+1984|Jerry Goldsmith|The Gremlin Rag|x3|Gremlins=Gremlins – Kleine Monster
+1985|Alan Silvestri|Back to the Future|x1|Zurück in die Zukunft=Back to the Future
+1985|Huey Lewis|The Power of Love|x1|Zurück in die Zukunft=Back to the Future
+1985|Simple Minds|Don't You|x1|The Breakfast Club=Der Frühstücksclub=Breakfast Club
+1985|Duran Duran|A View to a Kill|x2|Im Angesicht des Todes=A View to a Kill
+1985|John Barry|Main Title (I Had a Farm in Africa)|x1|Jenseits von Afrika=Out of Africa
+1985|Cyndi Lauper|The Goonies 'R' Good Enough|x2|Die Goonies=The Goonies
+1985|Tina Turner|We Don't Need Another Hero|x1|Mad Max – Jenseits der Donnerkuppel=Mad Max Beyond Thunderdome=Mad Max 3=Mad Max
+1985|Lionel Richie|Say You, Say Me|x3|White Nights=White Nights – Die Nacht der Entscheidung
+1985|John Parr|St. Elmo's Fire|x3|St. Elmo's Fire
+1985|James Brown|Living in America|x1|Rocky IV=Rocky 4=Rocky IV – Der Kampf des Jahrhunderts=Rocky
+1985|Vince DiCola|Training Montage|x2|Rocky IV=Rocky 4=Rocky IV – Der Kampf des Jahrhunderts=Rocky
+1985|Madonna|Into the Groove|x2|Susan... verzweifelt gesucht=Desperately Seeking Susan
+1986|Berlin|Take My Breath Away|x1|Top Gun
+1986|Kenny Loggins|Danger Zone|x1|Top Gun
+1986|Harold Faltermeyer|Top Gun Anthem|x1|Top Gun
+1986|Ennio Morricone|Gabriel's Oboe|x2|Mission=The Mission
+1986|Gabriel Yared|Betty et Zorg|x3|Betty Blue=37,2° le matin=Betty Blue – 37,2 Grad am Morgen
+1986|Ben E. King|Stand by Me|x1|Stand by Me=Stand by Me – Das Geheimnis eines Sommers
+1986|Queen|Who Wants to Live Forever|x1|Highlander=Highlander – Es kann nur einen geben
+1986|Queen|Princes of the Universe|x2|Highlander=Highlander – Es kann nur einen geben
+1986|Peter Cetera|Glory of Love|x3|Karate Kid II=Karate Kid 2=Karate Kid
+1986|David Bowie|Magic Dance|x3|Die Reise ins Labyrinth=Labyrinth
+1986|Yello|Oh Yeah|x2|Ferris macht blau=Ferris Bueller's Day Off=Ferris Bueller
+1986|Linda Ronstadt|Somewhere Out There|x3|Feivel, der Mauswanderer=An American Tail=Feivel
+1987|Bill Medley|The Time of My Life|x1|Dirty Dancing
+1987|Eric Carmen|Hungry Eyes|x1|Dirty Dancing
+1987|Patrick Swayze|She's Like the Wind|x1|Dirty Dancing
+1987|Starship|Nothing's Gonna Stop Us Now|x2|Mannequin
+1987|a-ha|The Living Daylights|x2|Der Hauch des Todes=The Living Daylights
+1987|Los Lobos|La Bamba|x1|La Bamba
+1987|Bob Seger|Shakedown|x3|Beverly Hills Cop II=Beverly Hills Cop 2=Beverly Hills Cop
+1987|Ennio Morricone|The Untouchables|x2|The Untouchables=Die Unbestechlichen=The Untouchables – Die Unbestechlichen
+1987|The Trashmen|Surfin' Bird|x3|Full Metal Jacket
+1987|Jevetta Steele|Calling You|x2|Out of Rosenheim=Bagdad Cafe
+1987|Alan Silvestri|Predator|x3|Predator
+1987|Louis Armstrong|What a Wonderful World|x2|Good Morning, Vietnam
+1987|Ryuichi Sakamoto|The Last Emperor|x3|Der letzte Kaiser=The Last Emperor
+1987|G Tom Mac|Cry Little Sister|x3|The Lost Boys=Lost Boys
+1988|Phil Collins|A Groovy Kind of Love|x2|Buster
+1988|The Beach Boys|Kokomo|x1|Cocktail
+1988|Bobby McFerrin|Don't Worry Be Happy|x2|Cocktail
+1988|Éric Serra|The Big Blue Overture|x2|Im Rausch der Tiefe=Le grand bleu=The Big Blue
+1988|Ennio Morricone|Cinema Paradiso|x2|Cinema Paradiso=Nuovo Cinema Paradiso
+1988|Harry Belafonte|Jump in the Line|x2|Beetlejuice
+1988|The Belle Stars|Iko Iko|x2|Rain Man
+1988|Ira Newborn|The Naked Gun|x2|Die nackte Kanone=The Naked Gun
+1988|Goran Bregović|Ederlezi|x2|Time of the Gypsies=Dom za vešanje=Die Zeit der Zigeuner
+1988|Bette Midler|Wind Beneath My Wings|x3|Freundinnen=Beaches
+1989|Samuel E. Wright|Under the Sea|x1|Arielle, die Meerjungfrau=The Little Mermaid=Arielle
+1989|Danny Elfman|The Batman Theme|x1|Batman|Batman
+1989|Prince|Batdance|x3|Batman
+1989|Harry Connick, Jr.|It Had to Be You|x2|Harry und Sally=When Harry Met Sally
+1989|Bobby Brown|On Our Own|x3|Ghostbusters II=Ghostbusters 2=Ghostbusters
+1989|Public Enemy|Fight the Power|x3|Do the Right Thing
+1989|Maurice Jarre|Keating's Triumph|x3|Der Club der toten Dichter=Dead Poets Society
+1989|Gladys Knight|Licence to Kill|x3|Lizenz zum Töten=Licence to Kill
+1989|Peter Gabriel|In Your Eyes|x3|Teen Lover=Say Anything
+1990|The Righteous Brothers|Unchained Melody|x1|Ghost – Nachricht von Sam=Ghost=Nachricht von Sam
+1990|Roxette|It Must Have Been Love|x1|Pretty Woman
+1990|Roy Orbison|Oh, Pretty Woman|x1|Pretty Woman
+1990|Torfrock|Beinhart|x2|Werner – Beinhart!=Werner
+1990|John Barry|The John Dunbar Theme|x1|Der mit dem Wolf tanzt=Dances with Wolves
+1990|John Williams|Somewhere in My Memory|x1|Kevin – Allein zu Haus=Home Alone=Kevin allein zu Haus
+1990|Chris Isaak|Wicked Game|x2|Wild at Heart=Wild at Heart – Die Geschichte von Sailor und Lula
+1990|Danny Elfman|Ice Dance|x2|Edward mit den Scherenhänden=Edward Scissorhands
+1990|Jon Bon Jovi|Blaze of Glory|x3|Blaze of Glory – Flammender Ruhm=Young Guns II=Young Guns 2
+1990|Maria McKee|Show Me Heaven|x2|Tage des Donners=Days of Thunder
+1990|Cher|The Shoop Shoop Song|x2|Meerjungfrauen küssen besser=Mermaids
+1991|Bryan Adams|I Do It for You|x1|Robin Hood – König der Diebe=Robin Hood: Prince of Thieves=Robin Hood
+1991|Guns N' Roses|You Could Be Mine|x1|Terminator 2=Terminator 2 – Tag der Abrechnung=Terminator
+1991|Angela Lansbury|Beauty and the Beast|x1|Die Schöne und das Biest=Beauty and the Beast
+1991|The Commitments|Mustang Sally|x2|Die Commitments=The Commitments
+1991|Q Lazzarus|Goodbye Horses|x3|Das Schweigen der Lämmer=The Silence of the Lambs
+1991|The Temptations|My Girl|x2|My Girl – Meine erste Liebe=My Girl
+1991|MC Hammer|Addams Groove|x3|Die Addams Family=The Addams Family=Addams Family
+1992|Whitney Houston|I Will Always Love You|x1|Bodyguard=The Bodyguard
+1992|Whitney Houston|I Have Nothing|x2|Bodyguard=The Bodyguard
+1992|Trevor Jones|Main Title|x2|Der letzte Mohikaner=The Last of the Mohicans|Mohicans
+1992|George Baker Selection|Little Green Bag|x2|Reservoir Dogs
+1992|Stealers Wheel|Stuck in the Middle with You|x2|Reservoir Dogs
+1992|Vangelis|Conquest of Paradise|x1|1492 – Die Eroberung des Paradieses=1492: Conquest of Paradise
+1992|Robin Williams|Friend Like Me|x1|Aladdin
+1992|Peabo Bryson|A Whole New World|x1|Aladdin
+1992|Queen|Bohemian Rhapsody|x2|Wayne's World
+1992|The Tango Project|Por una Cabeza|x2|Der Duft der Frauen=Scent of a Woman
+1992|Deloris & The Sisters|I Will Follow Him|x1|Sister Act
+1992|Boyz II Men|End of the Road|x3|Boomerang
+1992|Annie Lennox|Love Song for a Vampire|x3|Bram Stoker's Dracula=Dracula
+1993|John Williams|Theme from Jurassic Park|x1|Jurassic Park
+1993|John Williams|Theme from Schindler's List|x1|Schindlers Liste=Schindler's List
+1993|Bruce Springsteen|Streets of Philadelphia|x1|Philadelphia
+1993|UB40|Can't Help Falling in Love|x3|Sliver
+1993|Danny Elfman|This Is Halloween|x1|Nightmare Before Christmas=The Nightmare Before Christmas
+1993|Michael Nyman|The Heart Asks Pleasure First|x2|Das Piano=The Piano
+1993|Michael Jackson|Will You Be There|x1|Free Willy=Free Willy – Ruf der Freiheit
+1993|Hans Zimmer|You're So Cool|x3|True Romance
+1993|Céline Dion|When I Fall in Love|x3|Schlaflos in Seattle=Sleepless in Seattle
+1993|Bryan Adams|All for Love|x2|Die drei Musketiere=The Three Musketeers
+1993|Sonny & Cher|I Got You Babe|x2|Und täglich grüsst das Murmeltier=Groundhog Day
+1993|Jimmy Cliff|I Can See Clearly Now|x2|Cool Runnings
+1994|Elton John|Can You Feel the Love Tonight|x1|Der König der Löwen=The Lion King
+1994|Carmen Twillie|Circle of Life|x1|Der König der Löwen=The Lion King
+1994|Nathan Lane|Hakuna Matata|x1|Der König der Löwen=The Lion King
+1994|Alan Silvestri|Forrest Gump Suite|x1|Forrest Gump
+1994|Chuck Berry|You Never Can Tell|x1|Pulp Fiction
+1994|Dick Dale|Misirlou|x1|Pulp Fiction
+1994|Urge Overkill|Girl, You'll Be a Woman Soon|x2|Pulp Fiction
+1994|Wet Wet Wet|Love Is All Around|x1|Vier Hochzeiten und ein Todesfall=Four Weddings and a Funeral
+1994|Sting|Shape of My Heart|x2|Léon – Der Profi=Léon=Der Profi=Leon the Professional
+1994|Thomas Newman|Shawshank Redemption|x3|Die Verurteilten=The Shawshank Redemption
+1994|Billy Idol|Speed|x3|Speed
+1994|The Cure|Burn|x3|The Crow=The Crow – Die Krähe=Die Krähe
+1994|CeCe Peniston|Finally|x3|Priscilla – Königin der Wüste=The Adventures of Priscilla, Queen of the Desert=Priscilla
+1994|Guns N' Roses|Sympathy for the Devil|x3|Interview mit einem Vampir=Interview with the Vampire
+1994|Lisa Loeb|Stay|x3|Reality Bites=Reality Bites – Voll das Leben=Voll das Leben
+1995|Seal|Kiss from a Rose|x2|Batman Forever=Batman
+1995|U2|Hold Me, Thrill Me, Kiss Me, Kill Me|x3|Batman Forever=Batman
+1995|James Horner|For the Love of a Princess|x1|Braveheart
+1995|Coolio|Gangsta's Paradise|x1|Dangerous Minds=Dangerous Minds – Wilde Gedanken
+1995|Tina Turner|GoldenEye|x1|GoldenEye
+1995|Randy Newman|You've Got a Friend in Me|x1|Toy Story
+1995|Vanessa Williams|Colors of the Wind|x1|Pocahontas
+1994|Luis Bacalov|Il postino|x3|Der Postmann=Il Postino=Il postino
+1995|Antonio Banderas|Canción del Mariachi|x2|Desperado
+1995|Hans Zimmer|Roll Tide|x3|Crimson Tide=Crimson Tide – In tiefster Gefahr
+1995|Goran Bregović|Kalašnjikov|x2|Underground
+1995|Whitney Houston|Exhale|x3|Warten auf Mr. Right=Waiting to Exhale
+1996|Tito & Tarantula|After Dark|x2|From Dusk Till Dawn
+1996|Lalo Schifrin|Mission: Impossible|x1|Mission: Impossible
+1996|Iggy Pop|Lust for Life|x2|Trainspotting=Trainspotting – Neue Helden
+1996|Underworld|Born Slippy|x2|Trainspotting=Trainspotting – Neue Helden
+1996|The Cardigans|Lovefool|x2|Romeo + Julia=Romeo + Juliet=Romeo und Julia
+1996|Des'ree|Kissing You|x2|Romeo + Julia=Romeo + Juliet=Romeo und Julia
+1996|David Arnold|Independence Day|x3|Independence Day
+1996|Madonna|Don't Cry for Me Argentina|x1|Evita
+1996|Carter Burwell|Fargo|x3|Fargo
+1996|Quad City DJ's|Space Jam|x1|Space Jam
+1996|The Wonders|That Thing You Do!|x3|That Thing You Do!
+1996|Nick Cave|Red Right Hand|x3|Scream=Scream – Schrei!
+1996|Eric Clapton|Change the World|x3|Phenomenon
+1996|Nick Glennie-Smith|Hummell Gets the Rockets|x3|The Rock=The Rock – Fels der Entscheidung
+1997|Céline Dion|My Heart Will Go On|x1|Titanic
+1997|James Horner|Hymn to the Sea|x1|Titanic
+1997|Will Smith|Men in Black|x1|Men in Black
+1997|Hot Chocolate|You Sexy Thing|x1|Ganz oder gar nicht=The Full Monty
+1997|Sheryl Crow|Tomorrow Never Dies|x3|Der MORGEN stirbt nie=Tomorrow Never Dies
+1997|Éric Serra|The Diva Dance|x2|Das fünfte Element=The Fifth Element
+1997|LeAnn Rimes|How Do I Live|x3|Con Air
+1997|Elliott Smith|Miss Misery|x3|Good Will Hunting
+1997|Nicola Piovani|La vita è bella|x1|Das Leben ist schön=La vita è bella=Life Is Beautiful
+1997|Boyzone|Picture of You|x3|Bean=Bean – Der ultimative Katastrophenfilm
+1997|Selig|Knockin' on Heaven's Door|x1|Knockin' on Heaven's Door
+1997|Sneaker Pimps|6 Underground|x3|The Saint=The Saint – Der Mann ohne Namen
+1997|Comedian Harmonists|Veronika, der Lenz ist da|x2|Comedian Harmonists
+1997|The Delfonics|Didn't I|x3|Jackie Brown
+1997|Rammstein|Rammstein|x2|Lost Highway
+1997|Quincy Jones|Soul Bossa Nova|x1|Austin Powers=Austin Powers – Das Schärfste, was Ihre Majestät zu bieten hat
+1997|Liz Callaway|Once Upon a December|x2|Anastasia
+1997|Michael Bolton|Go the Distance|x2|Hercules
+1998|Aerosmith|I Don't Want to Miss a Thing|x1|Armageddon=Armageddon – Das jüngste Gericht
+1998|Goo Goo Dolls|Iris|x1|Stadt der Engel=City of Angels
+1998|Mariah Carey|When You Believe|x2|Der Prinz von Ägypten=The Prince of Egypt
+1998|Pras|Ghetto Supastar|x3|Bulworth
+1998|Donny Osmond|I'll Make a Man Out of You|x2|Mulan
+1998|Hans Zimmer|Journey to the Line|x3|Der schmale Grat=The Thin Red Line
+1998|Kenny Rogers|Just Dropped In|x2|The Big Lebowski=Big Lebowski
+1998|James Horner|The Ride|x3|Die Maske des Zorro=The Mask of Zorro=Zorro|Zorro
+1999|Rob Dougan|Clubbed to Death|x1|Matrix=The Matrix
+1999|Rage Against the Machine|Wake Up|x2|Matrix=The Matrix
+1999|Phil Collins|You'll Be in My Heart|x1|Tarzan
+1999|Thomas Newman|Any Other Name|x2|American Beauty
+1999|Pixies|Where Is My Mind?|x1|Fight Club
+1999|Elvis Costello|She|x1|Notting Hill
+1999|Ronan Keating|When You Say Nothing at All|x1|Notting Hill
+1999|John Williams|Duel of the Fates|x1|Star Wars: Episode I – Die dunkle Bedrohung=Die dunkle Bedrohung=The Phantom Menace=Star Wars=Star Wars 1
+1999|Chris Isaak|Baby Did a Bad, Bad Thing|x2|Eyes Wide Shut
+1999|Placebo|Every You Every Me|x2|Eiskalte Engel=Cruel Intentions
+1999|Garbage|The World Is Not Enough|x3|Die Welt ist nicht genug=The World Is Not Enough
+1999|Madonna|Beautiful Stranger|x3|Austin Powers – Spion in geheimer Missionarsstellung=Austin Powers 2=The Spy Who Shagged Me=Austin Powers
+1999|Will Smith|Wild Wild West|x2|Wild Wild West|Willennium
+1999|Buena Vista Social Club|Chan Chan|x1|Buena Vista Social Club
+1999|Aimee Mann|Save Me|x3|Magnolia
+1999|Letters to Cleo|I Want You to Want Me|x3|10 Dinge, die ich an Dir hasse=10 Things I Hate About You
+1999|R.E.M.|The Great Beyond|x3|Der Mondmann=Man on the Moon
+1999|Sixpence None the Richer|Kiss Me|x2|Eine wie keine=She's All That
+1999|Air|Playground Love|x3|The Virgin Suicides=Verlorene Jugend
+2000|Hans Zimmer|Now We Are Free|x1|Gladiator
+2000|Clint Mansell|Lux Aeterna|x2|Requiem for a Dream
+2000|Destiny's Child|Independent Women, Pt. 1|x2|3 Engel für Charlie=Charlie's Angels
+2000|Limp Bizkit|Take a Look Around|x1|Mission: Impossible 2=M:I-2=Mission: Impossible II=Mission: Impossible
+2000|LeAnn Rimes|Can't Fight the Moonlight|x1|Coyote Ugly
+2000|Soggy Bottom Boys|I Am a Man of Constant Sorrow|x2|O Brother, Where Art Thou?=O Brother
+2000|T. Rex|Cosmic Dancer|x3|Billy Elliot=Billy Elliot – I Will Dance
+2000|Björk|I've Seen It All|x3|Dancer in the Dark
+2000|All Saints|Pure Shores|x2|The Beach
+2000|Shigeru Umebayashi|Yumeji's Theme|x3|In the Mood for Love
+2000|Aaliyah|Try Again|x3|Romeo Must Die
+2000|Elton John|Tiny Dancer|x3|Almost Famous=Almost Famous – Fast berühmt
+2000|Faith Hill|Where Are You, Christmas?|x2|Der Grinch=The Grinch=How the Grinch Stole Christmas
+2001|Enya|May It Be|x1|Der Herr der Ringe: Die Gefährten=The Lord of the Rings=Die Gefährten=Herr der Ringe
+2001|Howard Shore|Concerning Hobbits|x1|Der Herr der Ringe: Die Gefährten=The Lord of the Rings=Die Gefährten=Herr der Ringe
+2001|John Williams|Hedwig's Theme|x1|Harry Potter und der Stein der Weisen=Harry Potter and the Philosopher's Stone=Harry Potter=Der Stein der Weisen
+2001|Yann Tiersen|Comptine d'un autre été|x1|Die fabelhafte Welt der Amélie=Amélie=Le fabuleux destin d'Amélie Poulain
+2001|Yann Tiersen|La valse d'Amélie|x1|Die fabelhafte Welt der Amélie=Amélie=Le fabuleux destin d'Amélie Poulain
+2001|Christina Aguilera|Lady Marmalade|x1|Moulin Rouge
+2001|Ewan McGregor|Your Song|x2|Moulin Rouge
+2001|Nicole Kidman|Come What May|x2|Moulin Rouge|Moulin Rouge
+2001|Smash Mouth|All Star|x1|Shrek=Shrek – Der tollkühne Held
+2001|Rufus Wainwright|Hallelujah|x2|Shrek=Shrek – Der tollkühne Held
+2001|Faith Hill|There You'll Be|x2|Pearl Harbor
+2001|Joe Hisaishi|One Summer's Day|x2|Chihiros Reise ins Zauberland=Spirited Away=Chihiro
+2001|Gabrielle|Out of Reach|x2|Bridget Jones – Schokolade zum Frühstück=Bridget Jones's Diary=Bridget Jones=Schokolade zum Frühstück
+2001|Elvis Presley|A Little Less Conversation|x2|Ocean's Eleven=Ocean's 11
+2001|Gary Jules|Mad World|x2|Donnie Darko
+2001|James Horner|A Kaleidoscope of Mathematics|x3|A Beautiful Mind=A Beautiful Mind – Genie und Wahnsinn
+2001|Hans Zimmer|Leave No Man Behind|x3|Black Hawk Down
+2002|Eminem|Lose Yourself|x1|8 Mile
+2002|Madonna|Die Another Day|x2|Stirb an einem anderen Tag=Die Another Day
+2002|Chad Kroeger|Hero|x1|Spider-Man=Spiderman
+2002|John Williams|Catch Me If You Can|x2|Catch Me If You Can
+2002|Catherine Zeta-Jones|All That Jazz|x1|Chicago
+2002|Moby|Extreme Ways|x2|Die Bourne Identität=The Bourne Identity=Bourne
+2002|John Murphy|In the House - In a Heartbeat|x2|28 Days Later
+2002|Emilíana Torrini|Gollum's Song|x3|Der Herr der Ringe: Die zwei Türme=The Two Towers=Die zwei Türme=Herr der Ringe=The Lord of the Rings=Herr der Ringe 2
+2002|Bryan Adams|Here I Am|x2|Spirit – Der wilde Mustang=Spirit: Stallion of the Cimarron=Spirit
+2002|Mark Keali'i Ho'omalu|Hawaiian Roller Coaster Ride|x3|Lilo & Stitch
+2002|Rusted Root|Send Me on My Way|x2|Ice Age
+2003|Klaus Badelt|He's a Pirate|x1|Fluch der Karibik=Pirates of the Caribbean
+2003|Billy Mack|Christmas Is All Around|x1|Tatsächlich... Liebe=Love Actually
+2003|Craig Armstrong|Glasgow Love Theme|x2|Tatsächlich... Liebe=Love Actually
+2003|Nancy Sinatra|Bang Bang|x1|Kill Bill: Vol. 1=Kill Bill=Kill Bill 1
+2003|Tomoyasu Hotei|Battle Without Honor or Humanity|x1|Kill Bill: Vol. 1=Kill Bill=Kill Bill 1
+2003|The 5.6.7.8's|Woo Hoo|x2|Kill Bill: Vol. 1=Kill Bill=Kill Bill 1
+2003|Yann Tiersen|Summer 78|x1|Good Bye, Lenin!
+2003|Annie Lennox|Into the West|x2|Der Herr der Ringe: Die Rückkehr des Königs=The Return of the King=Die Rückkehr des Königs=Herr der Ringe=The Lord of the Rings=Herr der Ringe 3
+2003|Robbie Williams|Beyond the Sea|x2|Findet Nemo=Finding Nemo
+2003|The Jesus and Mary Chain|Just Like Honey|x3|Lost in Translation
+2003|Hans Zimmer|A Way of Life|x3|Last Samurai=The Last Samurai
+2003|Phil Collins|On My Way|x3|Bärenbrüder=Brother Bear
+2003|Evanescence|Bring Me to Life|x2|Daredevil
+2003|Murphy Lee|Shake Ya Tailfeather|x3|Bad Boys II=Bad Boys 2=Bad Boys
+2003|Ludacris|Act a Fool|x3|2 Fast 2 Furious=Fast and Furious 2
+2004|Bruno Coulais|Vois sur ton chemin|x1|Die Kinder des Monsieur Mathieu=Les Choristes
+2004|Counting Crows|Accidentally in Love|x1|Shrek 2=Shrek 2 – Der tollkühne Held kehrt zurück=Shrek
+2004|Jennifer Saunders|Holding Out for a Hero|x2|Shrek 2=Shrek 2 – Der tollkühne Held kehrt zurück=Shrek
+2004|Beck|Everybody's Gotta Learn Sometime|x3|Vergiss mein nicht!=Eternal Sunshine of the Spotless Mind
+2004|Frou Frou|Let Go|x3|Garden State
+2004|Josh Groban|Remember|x3|Troja=Troy
+2004|Ray Charles|Hit the Road Jack|x2|Ray
+2004|Emmy Rossum|The Phantom of the Opera|x1|Das Phantom der Oper=The Phantom of the Opera
+2004|Michael Giacchino|The Incredits|x2|Die Unglaublichen=The Incredibles=The Incredibles – Die Unglaublichen
+2004|Dashboard Confessional|Vindicated|x3|Spider-Man 2=Spider-Man
+2004|Josh Groban|Believe|x2|Der Polarexpress=The Polar Express
+2004|Stefan Raab|Space Taxi|x1|(T)Raumschiff Surprise – Periode 1=Traumschiff Surprise=Raumschiff Surprise
+2004|Jamiroquai|Canned Heat|x3|Napoleon Dynamite
+2004|Charlie Clouser|Hello Zepp|x2|Saw
+2004|Joe Hisaishi|Merry-Go-Round of Life|x2|Das wandelnde Schloss=Howl's Moving Castle
+2004|Mick Jagger|Old Habits Die Hard|x3|Alfie
+2005|Jean-Yves Thibaudet|Dawn|x2|Stolz und Vorurteil=Pride & Prejudice|Pride
+2005|Gustavo Santaolalla|The Wings|x2|Brokeback Mountain
+2005|Reel 2 Real|I Like to Move It|x1|Madagascar
+2005|John Williams|Battle of the Heroes|x2|Star Wars: Episode III – Die Rache der Sith=Die Rache der Sith=Revenge of the Sith=Star Wars=Star Wars 3=Star Wars Episode 3
+2005|Joaquin Phoenix|Ring of Fire|x1|Walk the Line
+2005|Danny Elfman|Victor's Piano Solo|x3|Corpse Bride=Corpse Bride – Hochzeit mit einer Leiche
+2005|The Servant|Cells|x3|Sin City
+2005|Amerie|1 Thing|x3|Hitch=Hitch – Der Date Doktor
+2006|Chris Cornell|You Know My Name|x1|Casino Royale
+2006|Hans Zimmer|Chevaliers de Sangreal|x2|The Da Vinci Code – Sakrileg=The Da Vinci Code=Sakrileg=Da Vinci Code
+2006|Javier Navarrete|Long, Long Time Ago|x3|Pans Labyrinth=Pan's Labyrinth=El laberinto del fauno
+2006|Hans Zimmer|Maestro|x2|Liebe braucht keine Ferien=The Holiday
+2006|Hans Zimmer|Davy Jones|x2|Pirates of the Caribbean – Fluch der Karibik 2=Fluch der Karibik 2=Fluch der Karibik=Dead Man's Chest
+2006|Beyoncé|Listen|x2|Dreamgirls
+2006|DeVotchKa|The Winner Is|x3|Little Miss Sunshine
+2006|KT Tunstall|Suddenly I See|x2|Der Teufel trägt Prada=The Devil Wears Prada
+2006|Rascal Flatts|Life Is a Highway|x2|Cars
+2006|Teriyaki Boyz|Tokyo Drift|x1|The Fast and the Furious: Tokyo Drift=Tokyo Drift=Fast and Furious 3=Fast and Furious
+2006|Dropkick Murphys|I'm Shipping Up to Boston|x2|Departed – Unter Feinden=The Departed
+2006|Bow Wow Wow|I Want Candy|x3|Marie Antoinette
+2007|Glen Hansard|Falling Slowly|x2|Once
+2007|Eddie Vedder|Society|x2|Into the Wild
+2007|Eddie Vedder|Guaranteed|x3|Into the Wild
+2007|Linkin Park|What I've Done|x1|Transformers
+2007|Steve Jablonsky|Arrival to Earth|x2|Transformers
+2007|Hans Zimmer|Spider Pig|x1|Die Simpsons – Der Film=The Simpsons Movie=Simpsons
+2007|Hans Zimmer|One Day|x2|Pirates of the Caribbean – Am Ende der Welt=Fluch der Karibik 3=Fluch der Karibik=At World's End=Am Ende der Welt
+2007|Amy Adams|That's How You Know|x3|Verwünscht=Enchanted
+2007|The Moldy Peaches|Anyone Else But You|x2|Juno
+2007|Tyler Bates|Returns a King|x3|300
+2007|Nikki Blonsky|Good Morning Baltimore|x2|Hairspray
+2007|Édith Piaf|Non, je ne regrette rien|x2|La vie en rose=La Môme
+2007|April March|Chick Habit|x3|Death Proof=Death Proof – Todsicher
+2007|Camille|Le Festin|x2|Ratatouille
+2007|Hugh Grant|PoP! Goes My Heart|x2|Mitten ins Herz=Music and Lyrics=Mitten ins Herz – Ein Song für dich
+2007|OneRepublic|Apologize|x2|Keinohrhasen
+2007|James Blunt|Same Mistake|x3|P.S. Ich liebe Dich=P.S. I Love You
+2008|A.R. Rahman|Jai Ho|x1|Slumdog Millionär=Slumdog Millionaire
+2008|M.I.A.|Paper Planes|x2|Slumdog Millionär=Slumdog Millionaire
+2008|Meryl Streep|Mamma Mia|x1|Mamma Mia!=Mamma Mia! Der Film
+2008|Dominic Cooper|Lay All Your Love on Me|x1|Mamma Mia!=Mamma Mia! Der Film
+2008|Bruce Springsteen|The Wrestler|x3|The Wrestler=The Wrestler – Ruhm, Liebe, Schmerz
+2008|Jack White|Another Way to Die|x2|Ein Quantum Trost=Quantum of Solace
+2008|Paramore|Decode|x2|Twilight – Biss zum Morgengrauen=Twilight=Biss zum Morgengrauen
+2008|Carter Burwell|Bella's Lullaby|x1|Twilight – Biss zum Morgengrauen=Twilight=Biss zum Morgengrauen
+2008|Muse|Supermassive Black Hole|x1|Twilight – Biss zum Morgengrauen=Twilight=Biss zum Morgengrauen
+2008|Hans Zimmer|Why So Serious?|x2|The Dark Knight=Batman
+2008|Thomas Newman|Define Dancing|x3|WALL-E=WALL-E – Der Letzte räumt die Erde auf
+2008|Cee-Lo|Kung Fu Fighting|x1|Kung Fu Panda
+2008|Paul Kalkbrenner|Sky and Sand|x1|Berlin Calling
+2008|AC/DC|Back in Black|x3|Iron Man
+2008|Flo Rida|Low|x2|Step Up to the Streets=Step Up 2=Step Up 2: The Streets
+2008|Giulia y los Tellarini|Barcelona|x3|Vicky Cristina Barcelona
+2009|Leona Lewis|I See You|x1|Avatar=Avatar – Aufbruch nach Pandora
+2009|Michael Giacchino|Married Life|x1|Oben=Up
+2009|The Temper Trap|Sweet Disposition|x2|(500) Days of Summer=500 Days of Summer
+2009|Hans Zimmer|Discombobulate|x2|Sherlock Holmes
+2009|Karen O|All Is Love|x3|Wo die wilden Kerle wohnen=Where the Wild Things Are
+2009|OneRepublic|Secrets|x2|Zweiohrküken
+2009|Anika Noni Rose|Almost There|x2|Küss den Frosch=The Princess and the Frog
+2009|Miley Cyrus|The Climb|x2|Hannah Montana – Der Film=Hannah Montana: The Movie=Hannah Montana
+2009|Michael Giacchino|Enterprising Young Men|x3|Star Trek
+2010|Hans Zimmer|Time|x1|Inception
+2010|Trent Reznor|Hand Covers Bruise|x3|The Social Network=Social Network
+2010|Christina Aguilera|Show Me How You Burlesque|x2|Burlesque
+2010|Daft Punk|Derezzed|x2|Tron: Legacy=Tron
+2010|Mandy Moore|I See the Light|x1|Rapunzel – Neu verföhnt=Tangled=Rapunzel
+2010|Avril Lavigne|Alice|x3|Alice im Wunderland=Alice in Wonderland
+2010|Clint Mansell|A Swan Is Born|x3|Black Swan
+2010|John Powell|Test Drive|x2|Drachenzähmen leicht gemacht=How to Train Your Dragon
+2010|Eddie Vedder|Better Days|x3|Eat Pray Love
+2010|Alexandre Desplat|Obliviate|x3|Harry Potter und die Heiligtümer des Todes – Teil 1=Harry Potter and the Deathly Hallows=Harry Potter=Die Heiligtümer des Todes=Harry Potter 7
+2010|Muse|Neutron Star Collision|x3|Eclipse – Biss zum Abendrot=Eclipse=Biss zum Abendrot=Twilight 3=Twilight
+2010|Justin Bieber|Never Say Never|x3|Karate Kid=The Karate Kid
+2011|Kavinsky|Nightcall|x2|Drive
+2011|College|A Real Hero|x2|Drive
+2011|Ludovico Einaudi|Una mattina|x1|Ziemlich beste Freunde=Intouchables=The Intouchables
+2011|Earth, Wind & Fire|September|x2|Ziemlich beste Freunde=Intouchables=The Intouchables
+2011|Christina Perri|A Thousand Years|x1|Breaking Dawn – Biss zum Ende der Nacht=Breaking Dawn=Biss zum Ende der Nacht=Twilight 4=Twilight
+2011|Bruno Mars|It Will Rain|x2|Breaking Dawn – Biss zum Ende der Nacht=Breaking Dawn=Biss zum Ende der Nacht=Twilight 4=Twilight
+2011|Alexandre Desplat|Lily's Theme|x2|Harry Potter und die Heiligtümer des Todes – Teil 2=Harry Potter and the Deathly Hallows=Harry Potter=Die Heiligtümer des Todes=Harry Potter 8
+2011|Don Omar|Danza Kuduro|x1|Fast & Furious Five=Fast Five=Fast and Furious 5=Fast and Furious
+2011|Sidney Bechet|Si tu vois ma mère|x3|Midnight in Paris
+2011|Wilson Phillips|Hold On|x3|Brautalarm=Bridesmaids
+2011|Julio Iglesias|La mer|x3|Dame, König, As, Spion=Tinker Tailor Soldier Spy
+2012|Adele|Skyfall|x1|Skyfall
+2012|Anne Hathaway|I Dreamed a Dream|x1|Les Misérables
+2012|Alan Silvestri|The Avengers|x1|The Avengers=Marvel's The Avengers=Avengers
+2012|Hans Zimmer|Gotham's Reckoning|x3|The Dark Knight Rises=Batman
+2012|Jim Croce|I Got a Name|x3|Django Unchained
+2012|John Legend|Who Did That to You?|x3|Django Unchained
+2012|Richard Armitage|Misty Mountains|x1|Der Hobbit – Eine unerwartete Reise=The Hobbit: An Unexpected Journey=Der Hobbit=The Hobbit=Eine unerwartete Reise
+2012|Taylor Swift|Safe & Sound|x2|Die Tribute von Panem – The Hunger Games=The Hunger Games=Die Tribute von Panem=Panem
+2012|Anna Kendrick|Cups|x1|Pitch Perfect
+2012|Tom Tykwer|Cloud Atlas|x3|Cloud Atlas=Der Wolkenatlas
+2012|Julie Fowlis|Touch the Sky|x3|Merida – Legende der Highlands=Brave=Merida
+2012|Kid Cudi|Pursuit of Happiness|x2|Project X
+2013|Idina Menzel|Let It Go|x1|Die Eiskönigin – Völlig unverfroren=Frozen=Die Eiskönigin=Eiskönigin
+2013|Kristen Bell|Do You Want to Build a Snowman?|x1|Die Eiskönigin – Völlig unverfroren=Frozen=Die Eiskönigin=Eiskönigin
+2013|Lana Del Rey|Young and Beautiful|x1|Der grosse Gatsby=The Great Gatsby
+2013|Pharrell Williams|Happy|x1|Ich – Einfach unverbesserlich 2=Despicable Me 2=Einfach unverbesserlich=Despicable Me
+2013|Hans Zimmer|Flight|x2|Man of Steel=Superman
+2013|Hans Zimmer|Solomon|x3|12 Years a Slave
+2013|Hans Zimmer|Lost but Won|x2|Rush=Rush – Alles für den Sieg
+2013|Ed Sheeran|I See Fire|x1|Der Hobbit – Smaugs Einöde=The Hobbit: The Desolation of Smaug=Der Hobbit=The Hobbit=Smaugs Einöde=Der Hobbit 2
+2013|Coldplay|Atlas|x3|Die Tribute von Panem – Catching Fire=Catching Fire=Die Tribute von Panem 2=Die Tribute von Panem=Panem
+2013|Oscar Isaac|Hang Me, Oh Hang Me|x3|Inside Llewyn Davis
+2013|Karen O|The Moon Song|x3|Her
+2013|Of Monsters and Men|Dirty Paws|x2|Das erstaunliche Leben des Walter Mitty=The Secret Life of Walter Mitty=Walter Mitty
+2013|Brian Tyler|Now You See Me|x3|Die Unfassbaren=Now You See Me=Die Unfassbaren – Now You See Me
+2013|Ellie Goulding|How Long Will I Love You|x2|Alles eine Frage der Zeit=About Time
+2013|Bob Sinclar|Far l'amore|x3|La Grande Bellezza=Die grosse Schönheit=La Grande Bellezza – Die grosse Schönheit
+2014|Hans Zimmer|Cornfield Chase|x1|Interstellar
+2014|Hans Zimmer|No Time for Caution|x2|Interstellar
+2014|Redbone|Come and Get Your Love|x1|Guardians of the Galaxy
+2014|Blue Swede|Hooked on a Feeling|x1|Guardians of the Galaxy
+2014|James Newton Howard|The Hanging Tree|x1|Die Tribute von Panem – Mockingjay Teil 1=Mockingjay=Die Tribute von Panem 3=Die Tribute von Panem=Panem
+2014|Lana Del Rey|Once Upon a Dream|x2|Maleficent=Maleficent – Die dunkle Fee
+2014|Alexandre Desplat|Mr. Moustafa|x3|Grand Budapest Hotel=The Grand Budapest Hotel
+2014|Alexandre Desplat|The Imitation Game|x3|The Imitation Game=The Imitation Game – Ein streng geheimes Leben
+2014|Ed Sheeran|All of the Stars|x2|Das Schicksal ist ein mieser Verräter=The Fault in Our Stars
+2014|Charli XCX|Boom Clap|x2|Das Schicksal ist ein mieser Verräter=The Fault in Our Stars
+2014|Tegan and Sara|Everything Is AWESOME!!!|x1|The LEGO Movie=Lego Movie
+2014|John Wasson|Caravan|x2|Whiplash
+2013|Adam Levine|Lost Stars|x2|Can a Song Save Your Life?=Begin Again
+2014|Fall Out Boy|Immortals|x2|Baymax – Riesiges Robowabohu=Big Hero 6=Baymax
+2014|Billy Boyd|The Last Goodbye|x2|Der Hobbit – Die Schlacht der Fünf Heere=The Hobbit: The Battle of the Five Armies=Der Hobbit=The Hobbit=Die Schlacht der fünf Heere=Der Hobbit 3
+2014|Imagine Dragons|Battle Cry|x3|Transformers: Ära des Untergangs=Transformers: Age of Extinction=Transformers 4=Transformers
+2015|Wiz Khalifa|See You Again|x1|Fast & Furious 7=Furious 7=Fast and Furious
+2015|Ellie Goulding|Love Me Like You Do|x1|Fifty Shades of Grey=50 Shades of Grey
+2015|The Weeknd|Earned It|x1|Fifty Shades of Grey=50 Shades of Grey
+2015|Sam Smith|Writing's on the Wall|x1|Spectre
+2015|Junkie XL|Brothers in Arms|x3|Mad Max: Fury Road=Mad Max=Fury Road=Mad Max 4
+2015|John Williams|Rey's Theme|x2|Star Wars: Das Erwachen der Macht=The Force Awakens=Das Erwachen der Macht=Star Wars=Star Wars 7=Star Wars Episode 7
+2015|Eminem|Phenomenal|x3|Southpaw
+2015|Jóhann Jóhannsson|The Beast|x3|Sicario
+2015|Michael Giacchino|Bundle of Joy|x3|Alles steht Kopf=Inside Out
+2015|Ryuichi Sakamoto|The Revenant Main Theme|x3|The Revenant=The Revenant – Der Rückkehrer
+2015|Ennio Morricone|L'ultima diligenza di Red Rock|x3|The Hateful Eight
+2015|N.W.A.|Straight Outta Compton|x2|Straight Outta Compton
+2015|Jessie J|Flashlight|x2|Pitch Perfect 2=Pitch Perfect
+2015|Meghan Trainor|Better When I'm Dancin'|x3|Die Peanuts – Der Film=The Peanuts Movie=Peanuts
+2016|Ryan Gosling|City of Stars|x1|La La Land
+2016|Justin Hurwitz|Mia & Sebastian's Theme|x1|La La Land
+2016|Twenty One Pilots|Heathens|x1|Suicide Squad
+2016|Auli'i Cravalho|How Far I'll Go|x1|Vaiana=Moana=Vaiana – Das Paradies hat einen Haken
+2016|Dwayne Johnson|You're Welcome|x1|Vaiana=Moana=Vaiana – Das Paradies hat einen Haken
+2016|Justin Timberlake|Can't Stop the Feeling!|x1|Trolls
+2016|Shakira|Try Everything|x1|Zoomania=Zootopia
+2016|P!nk|Just Like Fire|x3|Alice im Wunderland: Hinter den Spiegeln=Alice Through the Looking Glass=Alice im Wunderland 2
+2016|DMX|X Gon' Give It to Ya|x1|Deadpool
+2016|RADWIMPS|Zenzenzense|x3|Your Name.=Kimi no Na wa
+2016|Bibi und Tina|Mädchen gegen Jungs|x2|Bibi & Tina: Mädchen gegen Jungs=Bibi & Tina=Mädchen gegen Jungs=Bibi und Tina 3
+2016|Stevie Wonder|Faith|x3|Sing
+2016|Sia|Never Give Up|x3|Lion=Lion – Der lange Weg nach Hause
+2017|ZAYN|I Don't Wanna Live Forever|x2|Fifty Shades of Grey – Gefährliche Liebe=Fifty Shades Darker=Fifty Shades of Grey 2=Fifty Shades of Grey=Gefährliche Liebe
+2017|Hugh Jackman|The Greatest Show|x1|Greatest Showman=The Greatest Showman
+2017|Keala Settle|This Is Me|x1|Greatest Showman=The Greatest Showman
+2017|Zac Efron|Rewrite the Stars|x1|Greatest Showman=The Greatest Showman
+2017|Sufjan Stevens|Mystery of Love|x2|Call Me by Your Name|Call Me by Your Name
+2017|The Jon Spencer Blues Explosion|Bellbottoms|x2|Baby Driver
+2017|Miguel|Remember Me|x1|Coco=Coco – Lebendiger als das Leben!
+2017|Hans Zimmer|Supermarine|x3|Dunkirk
+2017|Alexandre Desplat|The Shape of Water|x3|Shape of Water – Das Flüstern des Wassers=The Shape of Water=Shape of Water
+2017|Led Zeppelin|Immigrant Song|x2|Thor: Tag der Entscheidung=Thor: Ragnarok=Thor 3=Thor
+2017|Electric Light Orchestra|Mr. Blue Sky|x2|Guardians of the Galaxy Vol. 2=Guardians of the Galaxy 2=Guardians of the Galaxy
+2018|Lady Gaga|Shallow|x1|A Star Is Born
+2018|Lady Gaga|Always Remember Us This Way|x1|A Star Is Born
+2018|Post Malone|Sunflower|x1|Spider-Man: A New Universe=Spider-Man: Into the Spider-Verse=Spider-Man
+2018|Kendrick Lamar|All the Stars|x2|Black Panther
+2018|Ludwig Göransson|Wakanda|x3|Black Panther
+2018|Queen|Don't Stop Me Now|x2|Bohemian Rhapsody
+2018|Liam Payne|For You|x2|Fifty Shades of Grey – Befreite Lust=Fifty Shades Freed=Fifty Shades of Grey 3=Fifty Shades of Grey=Befreite Lust
+2018|Cher|Fernando|x1|Mamma Mia! Here We Go Again=Mamma Mia 2=Mamma Mia
+2018|Céline Dion|Ashes|x2|Deadpool 2=Deadpool
+2018|Justin Hurwitz|The Landing|x3|Aufbruch zum Mond=First Man
+2018|Eminem|Venom|x2|Venom
+2018|Kina Grannis|Can't Help Falling in Love|x3|Crazy Rich Asians=Crazy Rich
+2018|Imagine Dragons|Zero|x3|Chaos im Netz=Ralph Breaks the Internet=Ralph reichts 2=Wreck-It Ralph 2
+2019|Hildur Guðnadóttir|Bathroom Dance|x2|Joker
+2019|Frank Sinatra|That's Life|x3|Joker
+2019|Idina Menzel|Into the Unknown|x1|Die Eiskönigin 2=Frozen 2=Frozen II=Eiskönigin
+2019|Elton John|(I'm Gonna) Love Me Again|x2|Rocketman
+2019|Thomas Newman|The Night Window|x3|1917
+2019|Alan Silvestri|Portals|x2|Avengers: Endgame=Avengers 4=Endgame=Avengers
+2019|Jung Jaeil|The Belt of Faith|x3|Parasite
+2019|Himesh Patel|Yesterday|x2|Yesterday
+2019|Ariana Grande|Don't Call Me Angel|x2|3 Engel für Charlie=Charlie's Angels
+2019|Zara Larsson|Invisible|x3|Klaus
+2020|Travis Scott|The Plan|x2|Tenet
+2020|Jon Batiste|It's All Right|x3|Soul
+2020|Will Ferrell|Husavik|x2|Eurovision Song Contest: The Story of Fire Saga=The Story of Fire Saga=Eurovision Song Contest=Fire Saga
+2020|Will Ferrell|Volcano Man|x2|Eurovision Song Contest: The Story of Fire Saga=The Story of Fire Saga=Eurovision Song Contest=Fire Saga
+2020|The Black Eyed Peas|RITMO|x2|Bad Boys for Life=Bad Boys 3=Bad Boys
+2020|SZA|The Other Side|x3|Trolls World Tour=Trolls 2=Trolls
+2020|Scarlet Pleasure|What a Life|x2|Der Rausch=Druk=Another Round
+2021|Billie Eilish|No Time to Die|x1|Keine Zeit zu sterben=No Time to Die
+2021|Carolina Gaitán|We Don't Talk About Bruno|x1|Encanto
+2021|Jessica Darrow|Surface Pressure|x2|Encanto
+2021|Hans Zimmer|Paul's Dream|x2|Dune
+2021|Ariana Grande|Just Look Up|x2|Don't Look Up
+2021|Andrew Garfield|30/90|x3|tick, tick... BOOM!
+2021|Emilia Jones|Both Sides Now|x3|Coda
+2021|Florence + The Machine|Call me Cruella|x3|Cruella
+2022|Nirvana|Something in the Way|x2|The Batman=Batman
+2022|Michael Giacchino|The Batman|x3|The Batman=Batman
+2022|Lady Gaga|Hold My Hand|x1|Top Gun: Maverick=Top Gun 2=Maverick=Top Gun
+2022|OneRepublic|I Ain't Worried|x1|Top Gun: Maverick=Top Gun 2=Maverick=Top Gun
+2022|Rihanna|Lift Me Up|x2|Black Panther: Wakanda Forever=Wakanda Forever=Black Panther 2=Black Panther
+2022|Rahul Sipligunj|Naatu Naatu|x2|RRR
+2022|Doja Cat|Vegas|x2|Elvis
+2022|Volker Bertelmann|Remains|x2|Im Westen nichts Neues=All Quiet on the Western Front
+2022|Taylor Swift|Carolina|x3|Der Gesang der Flusskrebse=Where the Crawdads Sing
+2022|Justin Hurwitz|Voodoo Mama|x3|Babylon=Babylon – Rausch der Ekstase
+2022|The Weeknd|Nothing Is Lost|x3|Avatar: The Way of Water=Avatar 2=Avatar
+2023|Billie Eilish|What Was I Made For?|x1|Barbie
+2023|Ryan Gosling|I'm Just Ken|x1|Barbie
+2023|Dua Lipa|Dance the Night|x1|Barbie
+2023|Ludwig Göransson|Can You Hear the Music|x2|Oppenheimer
+2023|Jack Black|Peaches|x1|Der Super Mario Bros. Film=The Super Mario Bros. Movie=Super Mario=Super Mario Bros.
+2023|Bacao Rhythm & Steel Band|P.I.M.P.|x2|Anatomie eines Falls=Anatomie d'une chute=Anatomy of a Fall
+2023|Sophie Ellis-Bextor|Murder on the Dancefloor|x2|Saltburn
+2023|Olivia Rodrigo|Can't Catch Me Now|x2|Die Tribute von Panem – The Ballad of Songbirds & Snakes=The Ballad of Songbirds and Snakes=Die Tribute von Panem 5=Die Tribute von Panem=Panem
+2023|Timothée Chalamet|Pure Imagination|x2|Wonka
+2023|Metro Boomin|Am I Dreaming|x2|Spider-Man: Across the Spider-Verse=Across the Spider-Verse=Spider-Man
+2023|Ariana DeBose|This Wish|x3|Wish
+2023|Joe Hisaishi|Ask Me Why|x3|Der Junge und der Reiher=The Boy and the Heron
+2023|Lou Reed|Perfect Day|x2|Perfect Days
+2023|Natasha Bedingfield|Unwritten|x2|Wo die Lüge hinfällt=Anyone But You
+2024|Cynthia Erivo|Defying Gravity|x1|Wicked
+2024|Ariana Grande|Popular|x1|Wicked
+2024|Hans Zimmer|A Time of Quiet Between the Storms|x2|Dune: Part Two=Dune 2=Dune
+2024|Trent Reznor|Challengers|x2|Challengers – Rivalen=Challengers
+2024|Maren Morris|Kiss the Sky|x3|Der wilde Roboter=The Wild Robot
+2024|Zoe Saldaña|El Mal|x3|Emilia Pérez
+2024|Luke Combs|Ain't No Love in Oklahoma|x3|Twisters
+2024|*NSYNC|Bye Bye Bye|x1|Deadpool & Wolverine=Deadpool 3=Deadpool
+2024|Robbie Williams|Forbidden Road|x3|Better Man=Better Man – Die Robbie Williams Story
+2024|Take That|Greatest Day|x2|Anora
+2024|Daniel Blumberg|Overture (Ship)|x3|Der Brutalist=The Brutalist
+2025|HUNTR/X|Golden|x1|KPop Demon Hunters
+2025|Saja Boys|Soda Pop|x1|KPop Demon Hunters
+2025|Miles Caton|I Lied to You|x2|Blood & Sinners=Sinners
+2025|Don Toliver|Lose My Mind|x2|F1=F1 – Der Film=F1: The Movie=Formel 1
+2025|Cynthia Erivo|For Good|x2|Wicked: Teil 2=Wicked: For Good=Wicked 2=Wicked
+2025|Jack Black|Steve's Lava Chicken|x1|Ein Minecraft Film=A Minecraft Movie=Minecraft
+2025|Shakira|Zoo|x2|Zoomania 2=Zootopia 2=Zoomania
+2025|Nine Inch Nails|As Alive As You Need Me To Be|x3|Tron: Ares=Tron`;
 
 /* ---------- Daten ---------- */
 const all = []; let pack = '';
 for (const l of SONGS.trim().split('\n')) {
   if (l[0] === '#') { pack = l[1]; continue; }
-  const [y, a, t, g] = l.split('|'); all.push({ y: +y, a, t, p: pack, g: g[0], d: g[1] - 1 });
+  const [y, a, t, g, f, q] = l.split('|'); all.push({ y: +y, a, t, p: pack, g: g[0], d: g[1] - 1, f: f && f.split('='), q });
 }
 const GENS = [['p', 'Pop'], ['r', 'Rock'], ['m', 'Metal'], ['e', 'Dance'], ['h', 'Hip-Hop'], ['s', 'Soul'], ['l', 'Latin'], ['f', 'Folk'], ['v', 'Schlager']];
 /* sec: Länge der Hörprobe, plays: wie oft hören, tol: erlaubte Abweichung in Jahren, need: 1 Titel oder Interpret, 2 beides */
@@ -1185,15 +1880,21 @@ const LEVELS = [
   { n: 'Normal', t: 'Die Stelle muss genau stimmen. Du hörst den Song nur einmal, 30 Sekunden lang.', sec: 30, plays: 1, tol: 0, need: 0, chips: 2, bonus: 'Titel und Interpret' },
   { n: 'Schwer', t: '15 Sekunden, höchstens zweimal. Die Karte zählt nur, wenn auch Titel oder Interpret stimmt.', sec: 15, plays: 2, tol: 0, need: 1, chips: 2, bonus: 'Titel und Interpret' },
   { n: 'Profi', t: '10 Sekunden, nur einmal. Die Karte zählt nur mit richtigem Titel und Interpret.', sec: 10, plays: 1, tol: 0, need: 2, chips: 2, bonus: 'das genaue Jahr' }];
+/* Filmmusik: Es zählt das Jahr des Films. f enthält den angezeigten Filmtitel und danach weitere Titel, die als Antwort gelten. */
+const FILMLV = ['Bis 3 Jahre daneben zählt noch. Nach dem ersten Hören erfährst du als Tipp, von wem die Musik ist.', 'Die Stelle muss genau stimmen. Du hörst die Musik nur einmal, 30 Sekunden lang.', '15 Sekunden, höchstens zweimal. Die Karte zählt nur, wenn du auch den Film nennst.', '10 Sekunden, nur einmal. Die Karte zählt nur, wenn du auch den Film nennst.'].map((t, i) => ({ ...LEVELS[i], t, need: i > 1 ? 1 : 0, bonus: 'den Film' }));
+const levels = c => c.film ? FILMLV : LEVELS;
 const NEED = ['', 'Titel oder Interpret', 'Titel und Interpret'];
-const VER = '4.' + SONGS.length;
+const VER = '5.' + SONGS.length;
 /* Schwierigkeit der Songs: je bekannter, desto leichter. Die Zahlen in MIXES sind Gewichte für leicht, mittel, schwer. */
 const MIX = [['Leicht', 'kennen fast alle', 'leichte'], ['Mittel', 'kennen viele', 'mittlere'], ['Schwer', 'kennen wenige', 'schwere']];
 const MIXES = [['Leicht', [10, 0, 0]], ['Mittel', [0, 10, 0]], ['Schwer', [0, 0, 10]], ['Gemischt', [5, 3, 2]]];
 const PACKS = [['w', 'Welthits'], ['d', 'Deutsch'], ['c', 'Schweiz']];
 const DECS = [[1950, '50er', '#ffb3c1'], [1960, '60er', '#ff9a52'], [1970, '70er', '#ffe08a'], [1980, '80er', '#ff8abf'], [1990, '90er', '#5fd6ca'], [2000, '00er', '#8fbfff'], [2010, '10er', '#c3acff'], [2020, '20er', '#9be086']];
-const col = y => DECS.find(d => d[0] === Math.floor(y / 10) * 10)[2];
+const col = y => DECS.find(d => d[0] === decade(y))[2];
 const RULES = `<ol><li>Alle starten mit einer Karte und 2 Chips (auf Leicht 3). Das Handy liegt in der Mitte.</li><li>Wer dran ist, spielt den Song ab und tippt auf die Lücke in der eigenen Zeitleiste, in die er gehört. Stimmt die Stelle, bleibt die Karte. Wie oft du ihn hören kannst, hängt von der Schwierigkeit ab. Anhalten und weiterhören zählt nicht als zweites Mal.</li><li>Einspruch: Wer die Stelle für falsch hält, setzt 1 Chip und wählt eine andere. Liegt nur der Einspruch richtig, wandert die Karte dorthin.</li><li>Auf Schwer und Profi musst du vor dem Auflösen auch Titel oder Interpret nennen, auf Profi beides. Sonst ist die Karte weg.</li><li>Chips gibt es für richtig genannte Titel und Interpreten, auf Profi für das genaue Jahr (höchstens 5).</li><li>1 Chip tauscht den Song, 3 Chips kaufen eine Karte ohne Raten.</li><li>Erreicht jemand das Kartenziel, spielen alle die Runde fertig, damit alle gleich viele Züge haben. Wer dann am meisten Karten hat, gewinnt.</li><li>Stechen bei Gleichstand: Die Gleichplatzierten schätzen das Jahr desselben Songs. Am nächsten dran gewinnt.</li><li>Auf mehreren Handys: Alle sehen dieselbe Zeitleiste und hören den Song mit. Titel und Interpret tippst du ein, während die anderen über einen Einspruch entscheiden.</li></ol><p class="note">Es zählt das Jahr, in dem die bekannte Aufnahme zum ersten Mal erschien. Bei gleichem Jahr sind beide Seiten richtig.</p>`;
+
+const RULES_FILM = `<ol><li>Alle starten mit einer Karte und 2 Chips (auf Leicht 3). Das Handy liegt in der Mitte.</li><li>Wer dran ist, spielt die Filmmusik ab und tippt auf die Lücke in der eigenen Zeitleiste, in die der Film gehört. Stimmt die Stelle, bleibt die Karte. Wie oft du die Musik hören kannst, hängt von der Schwierigkeit ab. Anhalten und weiterhören zählt nicht als zweites Mal.</li><li>Einspruch: Wer die Stelle für falsch hält, setzt 1 Chip und wählt eine andere. Liegt nur der Einspruch richtig, wandert die Karte dorthin.</li><li>Wer dran ist und vor dem Auflösen den Film richtig nennt, bekommt 1 Chip (höchstens 5), auch wenn die Stelle falsch ist.</li><li>Auf Schwer und Profi zählt die Karte nur, wenn du auch den Film nennst.</li><li>1 Chip tauscht den Film, 3 Chips kaufen eine Karte ohne Raten.</li><li>Erreicht jemand das Kartenziel, spielen alle die Runde fertig, damit alle gleich viele Züge haben. Wer dann am meisten Karten hat, gewinnt.</li><li>Stechen bei Gleichstand: Die Gleichplatzierten schätzen das Jahr desselben Films. Am nächsten dran gewinnt.</li><li>Auf mehreren Handys: Alle sehen dieselbe Zeitleiste und hören die Musik mit. Den Film tippst du ein, während die anderen über einen Einspruch entscheiden. Der deutsche und der originale Titel gelten.</li></ol><p class="note">Es zählt das Jahr, in dem der Film zum ersten Mal herauskam, nicht das Jahr des Songs. Bei gleichem Jahr sind beide Seiten richtig.</p>`;
+const rules = c => c.film ? RULES_FILM : RULES;
 
 const $ = i => document.getElementById(i);
 const esc = s => String(s).replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
@@ -1212,21 +1913,23 @@ const jsonp = url => new Promise((ok, no) => {
 });
 const norm = s => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/ß/g, 'ss').replace(/\bpart\b/g, 'pt').replace(/^the /, '').replace(/[^a-z0-9]/g, '');
 const BAD = /karaoke|tribute|cover|\blive\b|remix|instrumental|made famous|re-?record|version|mix\b|medley|acoustic|unplugged|edit\b|sped|slowed|sessions?\b|piano|strings/i;
+/* «Leaving Home (From Superman)» ist nicht das Stück «Superman». */
+const base = t => t.replace(/[([]from\b.*$/i, '');
 const choose = (list, s) => {
   const A = norm(s.a), T = norm(s.t);
   return list.filter(c => {
-    const x = norm(c.a), y = norm(c.t);
+    const x = norm(c.a), y = norm(base(c.t));
     return /^https:/.test(c.url || '') && (x.includes(A) || (x.length > 3 && A.includes(x))) && y.includes(T);
   }).map(c => ({
-    c, n: (BAD.test(c.t) ? 10 : 0) + (/\blive\b|karaoke|unplugged|tribute/i.test(c.al) ? 6 : 0) + (norm(c.t) === T ? 0 : 2) + (c.y ? Math.min(Math.abs(c.y - s.y), 5) * .5 : 0)
+    c, n: (BAD.test(c.t.replace(/(soundtrack|album|movie|original|single|studio|pop) version/i, '')) && !BAD.test(s.t) ? 10 : 0) + (/\blive\b|karaoke|unplugged|tribute/i.test(c.al) ? 6 : 0) + (norm(base(c.t)) === T ? 0 : 2) + (s.q && !norm(c.al).includes(norm(s.q)) ? 8 : 0) + (c.y ? Math.min(Math.abs(c.y - s.y), 5) * .5 : 0)
   })).sort((p, q) => p.n - q.n)[0] || null;
 };
 const itunes = async s => {
-  const r = await jsonp('https://itunes.apple.com/search?media=music&entity=song&country=CH&limit=25&term=' + encodeURIComponent(s.a + ' ' + s.t));
+  const r = await jsonp('https://itunes.apple.com/search?media=music&entity=song&country=CH&limit=25&term=' + encodeURIComponent(s.a + ' ' + s.t + (s.q ? ' ' + s.q : '')));
   return choose((r.results || []).map(t => ({ a: t.artistName || '', t: t.trackName || '', al: t.collectionName || '', y: parseInt(t.releaseDate), url: t.previewUrl, art: (t.artworkUrl100 || '').replace('100x100', '400x400'), link: t.trackViewUrl, src: 'Apple Music' })), s);
 };
 const deezer = async s => {
-  const r = await jsonp('https://api.deezer.com/search?output=jsonp&limit=25&q=' + encodeURIComponent(s.a + ' ' + s.t));
+  const r = await jsonp('https://api.deezer.com/search?output=jsonp&limit=25&q=' + encodeURIComponent(s.a + ' ' + s.t + (s.q ? ' ' + s.q : '')));
   if (r.error) throw new Error('net');
   return choose((r.data || []).map(t => ({ a: t.artist?.name || '', t: t.title || '', al: t.album?.title || '', url: t.preview, art: t.album?.cover_big || '', link: t.link, src: 'Deezer' })), s);
 };
@@ -1237,7 +1940,7 @@ const find = (i, skipApple) => {
   const p = (async () => {
     let net = 0;
     let best = null;
-    for (const f of skipApple ? [deezer] : [itunes, deezer]) { try { const m = await f(all[i]); if (m && (!best || m.n < best.n)) best = m; if (best && best.n < 6) break; } catch { net++; } }
+    for (const f of skipApple ? [deezer] : all[i].f ? [deezer, itunes] : [itunes, deezer]) { try { const m = await f(all[i]); if (m && (!best || m.n < best.n)) best = m; if (best && best.n < 6) break; } catch { net++; } }
     if (!best && net === (skipApple ? 1 : 2)) throw new Error('net');
     return best && best.c;
   })();
@@ -1248,13 +1951,15 @@ const find = (i, skipApple) => {
    Jede Aktion ist [Name, Spieler-ID, Angaben]. Am selben Handy wird sie direkt ausgeführt,
    online läuft dieselbe Liste von Aktionen auf allen Handys durch. Ungültiges gibt false zurück. */
 const DECKMAX = 200;
-const lvOf = S => LEVELS[S.cfg.lv];
-const decade = y => Math.floor(y / 10) * 10;
-const inPool = (c, s, gens = c.gens) => c.packs.includes(s.p) && gens.includes(s.g) && c.decs.includes(decade(s.y)) && c.mix[s.d] > 0;
+const lvOf = S => levels(S.cfg)[S.cfg.lv];
+const decade = y => Math.max(1950, Math.floor(y / 10) * 10);
+const inPool = (c, s, gens = c.gens) => (c.film ? !!s.f : c.packs.includes(s.p) && gens.includes(s.g)) && c.decs.includes(decade(s.y)) && c.mix[s.d] > 0;
 const poolOf = c => all.map((s, i) => i).filter(i => inPool(c, all[i]));
 /* Stapel in der gewünschten Mischung: In jedem Zehnerblock stimmen die Anteile, die Reihenfolge darin ist zufällig. Gezogen wird von hinten. */
 const deckOf = (c, used = new Set()) => {
-  const pool = poolOf(c).filter(i => !used.has(i)), g = [0, 1, 2].map(d => shuffle(pool.filter(i => all[i].d === d))), due = [0, 0, 0], out = [];
+  /* Jeder Film kommt höchstens einmal vor, sonst verrät die eigene Zeitleiste das Jahr. */
+  const key = i => all[i].f ? all[i].f[0] + all[i].y : i, seen = new Set([...used].map(key));
+  const pool = shuffle(poolOf(c)).filter(i => !seen.has(key(i)) && seen.add(key(i))), g = [0, 1, 2].map(d => shuffle(pool.filter(i => all[i].d === d))), due = [0, 0, 0], out = [];
   while (out.length < DECKMAX) {
     const open = [0, 1, 2].filter(d => g[d].length); if (!open.length) break;
     for (const d of open) due[d] += c.mix[d];
@@ -1279,7 +1984,7 @@ const deal = (S, deck) => {
   startTurn(S);
 };
 const blank = (cfg, players, on) => ({ v: VER, on, phase: 'lobby', t: 0, snd: { k: 0, on: false, at: 0 }, goal: cfg.goal, deck: [], song: null,
-  cfg: { lv: cfg.lv, packs: cfg.packs, gens: cfg.gens, decs: cfg.decs, goal: cfg.goal, mix: [0, 1, 2].map(d => Math.max(0, +cfg.mix[d] || 0)) }, players: players.map(p => ({ id: String(p.id), n: String(p.n).slice(0, 14), chips: 0, tl: [] })) });
+  cfg: { lv: cfg.lv, packs: cfg.packs, gens: cfg.gens, decs: cfg.decs, goal: cfg.goal, film: !!cfg.film, mix: [0, 1, 2].map(d => Math.max(0, +cfg.mix[d] || 0)) }, players: players.map(p => ({ id: String(p.id), n: String(p.n).slice(0, 14), chips: 0, tl: [] })) });
 const book = S => { if (S.win !== null) insert(S.players[S.win], S.song); else if (isSolo(S)) S.lives--; };
 const doReveal = S => {
   const s = all[S.song], p = S.players[S.cur], l = lvOf(S);
@@ -1294,7 +1999,7 @@ const doReveal = S => {
 };
 const enough = S => { const n = lvOf(S).need; return n === 0 || (n === 1 ? S.ok.t || S.ok.a : S.ok.t && S.ok.a); };
 const reward = S => {
-  const p = S.players[S.cur], o = S.ok, l = lvOf(S), won = l.need === 2 ? o.y : l.tip ? (S.heard ? o.t : o.t || o.a) : o.t && o.a;
+  const p = S.players[S.cur], o = S.ok, l = lvOf(S), won = S.cfg.film ? o.t : l.need === 2 ? o.y : l.tip ? (S.heard ? o.t : o.t || o.a) : o.t && o.a;
   if (won && !S.known && p.chips < 5) { S.known = true; p.chips++; }
 };
 const reached = S => !isSolo(S) && alive(S).some(i => S.players[i].tl.length >= S.goal);
@@ -1323,7 +2028,20 @@ const hit = (input, list) => {
   const x = clean(input); if (!x) return false;
   return list.some(c => { const y = clean(c); return y && (x === y || (x.length > 3 && y.length > 3 && (lev(x, y) <= Math.max(1, Math.floor(y.length / 5)) || (y.includes(x) && x.length >= y.length * .3) || x.includes(y)))); });
 };
+/* Filmtitel prüfen: Tippfehler, fehlende Artikel und klare Kurzformen zählen. Wer genau einen anderen Film nennt (Teil 4 statt Teil 3), liegt falsch. */
+const ROMAN = { i: '1', ii: '2', iii: '3', iv: '4', vii: '7' }, SMALL = ['der', 'die', 'das', 'the', 'a', 'an', 'und', 'and', 'of', 'le', 'la', 'les'];
+const words = t => { const w = String(t || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f’']/g, '').replace(/ß/g, 'ss').replace(/([aou])e/g, '$1').replace(/[^a-z0-9]+/g, ' ').trim().split(' ').map(p => ROMAN[p] || p), k = w.filter(p => !SMALL.includes(p)); return k.length ? k : w; };
+const digits = t => t.replace(/\D/g, '').replace(/^1$/, '');
+const near = (a, b) => a === b || digits(a) === digits(b) && Math.min(a.length, b.length) > 4 && lev(a, b) <= Math.max(1, Math.floor(b.length / 7));
+const filmHit = (input, s) => {
+  const w = words(input), x = w.join(''), full = o => o.f.some(n => near(x, words(n).join(''))); if (!x) return false;
+  if (full(s)) return true;
+  if (all.some(o => o.f && o.f[0] !== s.f[0] && full(o))) return false;
+  const inside = (a, b) => a.every(p => b.some(q => p === q || p.length > 5 && q.length > 5 && lev(p, q) < 2));
+  return s.f.some(n => { const v = words(n), y = v.join(''); return digits(x) === digits(y) && (x.length > 3 && x.length >= y.length * .45 && inside(w, v) || y.length > 3 && y.length >= x.length * .5 && inside(v, w)); });
+};
 const judge = S => {
+  if (S.cfg.film) { const ok = filmHit(S.ans.t, all[S.song]); return { t: ok, a: ok, y: false }; }
   const s = all[S.song], c = S.clip || {}, bare = t => String(t || '').replace(/[([].*?[)\]]/g, ' '), feat = /feat\.? ([^)\]]+)/i.exec(c.t || '');
   const artists = [s.a, c.a, feat && feat[1]].filter(Boolean).flatMap(a => [a, ...a.split(/ & | und | and |, /)]);
   return { t: hit(S.ans.t, [s.t, bare(s.t), bare(c.t)]), a: hit(S.ans.a, artists), y: +S.ans.y === s.y };
@@ -1350,7 +2068,7 @@ const R = {
   pass(S, i) { if (S.phase !== 'chal' || !pending(S).includes(i)) return false; S.pass.push(i); settle(S); },
   ans(S, i, a) { if (S.phase !== 'chal' || i !== S.cur || S.ans) return false; S.ans = { t: String(a.t || '').slice(0, 60), a: String(a.a || '').slice(0, 60), y: String(a.y || '').slice(0, 4) }; settle(S); },
   reveal(S, i) { if (S.phase !== 'chal' || (S.on && !(S.ans && i === S.cur))) return false; doReveal(S); },
-  named(S, i, ok) { if (S.phase !== 'reveal' || !S.ask) return false; S.ask = false; if (!ok) { S.win = null; S.fail = true; } book(S); },
+  named(S, i, ok) { if (S.phase !== 'reveal' || !S.ask) return false; S.ask = false; if (!ok) { S.win = null; S.fail = true; } book(S); const p = S.players[S.cur]; if (ok && S.cfg.film && p.chips < 5) { S.known = true; p.chips++; } },
   known(S) { const p = S.players[S.cur]; if (S.on || S.phase !== 'reveal' || S.ask || (!S.known && p.chips >= 5)) return false; S.known = !S.known; p.chips += S.known ? 1 : -1; },
   allow(S, i) { if (!S.on || S.phase !== 'reveal' || i < 0 || i === S.cur || S.ok.t && S.ok.a) return false; S.ok.t = S.ok.a = true; if (S.fail) { S.fail = false; S.win = S.cur; book(S); } reward(S); },
   next(S, i, t) {
@@ -1373,7 +2091,7 @@ const R = {
 const apply = (S, act) => { try { const [type, id, a] = act; return !!R[type] && (!!S.phase || type === 'new') && S.phase !== 'old' && R[type](S, id == null ? -1 : idx(S, id), a) !== false; } catch { return false; } };
 
 /* ---------- Ansicht auf diesem Handy ---------- */
-const cfg = Object.assign({ mode: 'one', names: ['', ''], lv: 1, packs: PACKS.map(p => p[0]), gens: GENS.map(g => g[0]), decs: DECS.map(d => d[0]), goal: 10, mix: [5, 3, 2] }, store.get('cfg') || {});
+const cfg = Object.assign({ mode: 'one', names: ['', ''], lv: 1, packs: PACKS.map(p => p[0]), gens: GENS.map(g => g[0]), decs: DECS.map(d => d[0]), goal: 10, mix: [5, 3, 2], film: false }, store.get('cfg') || {});
 let S = {};
 const ui = { page: '', pick: null, by: null, peek: false, blocked: false, sound: store.get('ton') !== false, key: '', clipT: -1, loadT: -1, snd: 0, heard: 0, free: false };
 const lv = () => lvOf(S);
@@ -1446,7 +2164,7 @@ const open = code => {
   listen(); beat();
 };
 const create = async () => {
-  const c = cfg, players = c.names.map((n, i) => ({ id: rid(), n: n.trim() || 'Name ' + (i + 1) })), act = JSON.stringify(['new', null, { v: VER, cfg: { lv: c.lv, packs: c.packs, gens: c.gens, decs: c.decs, goal: c.goal, mix: c.mix }, players }]);
+  const c = cfg, players = c.names.map((n, i) => ({ id: rid(), n: n.trim() || 'Name ' + (i + 1) })), act = JSON.stringify(['new', null, { v: VER, cfg: { lv: c.lv, packs: c.packs, gens: c.gens, decs: c.decs, goal: c.goal, mix: c.mix, film: c.film }, players }]);
   for (let k = 0; k < 5; k++) {
     net.code = Array.from({ length: 5 }, () => 'ABCDEFGHJKLMNPQRSTUVWXYZ'[Math.floor(Math.random() * 24)]).join('');
     let r; try { r = await put('/a/n0000', act); } catch { break; }
@@ -1482,7 +2200,7 @@ const sound = () => {
   if (!ready) return;
   const on = !au.paused && !au.ended; clearTimeout(timer);
   $('game').classList.toggle('playing', on);
-  $('deck').setAttribute('aria-label', on ? 'Song anhalten' : 'Song abspielen');
+  $('deck').setAttribute('aria-label', on ? 'Musik anhalten' : 'Musik abspielen');
   label(on ? 'pause' : !au.currentTime && left() < 1 ? 'off' : 'play');
   if (on) tick(); else { if (!au.currentTime) arm(4.6); hint(); }
 };
@@ -1492,7 +2210,7 @@ au.addEventListener('error', async () => {
   const t = S.t, i = S.song; ready = false; label('load'); $('sub').textContent = 'Andere Quelle wird versucht';
   if (!retried) { retried = true; try { const c = await find(i, true); if (c && S.t === t) return useClip(c); } catch { } }
   if (S.t !== t) return;
-  if (leads()) send('redo', null, t); else $('sub').textContent = 'Der Song lädt auf diesem Handy nicht';
+  if (leads()) send('redo', null, t); else $('sub').textContent = 'Die Musik lädt auf diesem Handy nicht';
 });
 const stop = () => { ready = false; au.pause(); au.removeAttribute('src'); au.load(); arm(4.6); $('game').classList.remove('playing'); clearTimeout(timer); };
 const useClip = c => { clip = c; if (!/^https:/.test(c.url || '')) return; au.src = c.url; ready = true; label(left() < 1 ? 'off' : 'play'); hint(); };
@@ -1504,7 +2222,7 @@ const unlock = () => {
 };
 const begin = () => {
   au.muted = false; au.play().then(() => { ui.free = false; }, () => { ui.blocked = true; if (leads() && !au.currentTime) ui.free = true; sound(); });
-  try { navigator.mediaSession.metadata = new MediaMetadata({ title: 'Geheimer Song', artist: 'Jahrgang' }); } catch { }
+  try { navigator.mediaSession.metadata = new MediaMetadata({ title: S.cfg.film ? 'Geheimer Film' : 'Geheimer Song', artist: 'Jahrgang' }); } catch { }
   try { navigator.wakeLock?.request('screen').catch(() => { }); } catch { }
 };
 const toggle = () => {
@@ -1553,7 +2271,7 @@ const react = live => {
   }
   if (S.phase === 'end') { if (ui.page !== 'end') { stop(); floor(); } return paintEnd(); }
   show('game');
-  if (ui.clipT !== S.t && ui.key.split(':')[0] !== String(S.t)) { stop(); retried = false; clip = null; label('load'); ui.snd = S.snd.k; ui.heard = 0; ui.free = false; floor(); if (S.phase === 'duel') year(1990); }
+  if (ui.clipT !== S.t && ui.key.split(':')[0] !== String(S.t)) { stop(); retried = false; clip = null; label('load'); ui.snd = S.snd.k; ui.heard = 0; ui.free = false; floor(); if (S.phase === 'duel') { $('ys').min = S.cfg.film ? 1930 : 1950; year(1990); } }
   const k = S.t + ':' + S.phase; if (ui.key !== k) { ui.key = k; ui.pick = ui.by = null; ui.peek = ui.blocked = false; }
   if (S.song !== null && ui.clipT !== S.t) { ui.clipT = S.t; if (S.clip) useClip(S.clip); }
   if (S.song === null && loader()) load();
@@ -1570,29 +2288,36 @@ const setup = () => {
   $('wl').textContent = many ? 'Wer spielt an diesem Handy?' : 'Wer spielt?';
   $('names').innerHTML = cfg.names.map((v, i) => `<div><input id="n${i}" data-n="${i}" value="${esc(v)}" maxlength="14" autocomplete="off" aria-label="Name ${i + 1}" placeholder="Name ${i + 1}">${n > 1 ? `<button data-act="delp" data-i="${i}" aria-label="Name ${i + 1} entfernen">×</button>` : ''}</div>`).join('');
   $('addp').hidden = n >= 8;
-  const best = bests()[cfg.lv];
-  $('solo').textContent = many ? 'Die anderen kommen danach über den Link oder den Code dazu.' : n === 1 ? 'Allein spielst du mit 3 Leben um deinen Rekord' + (best ? ` auf ${LEVELS[cfg.lv].n}: bisher ${best} Karten.` : '.') : '';
+  const film = cfg.film, best = bests()[recKey(cfg)];
+  $('kinds').innerHTML = [['0', 'Songs'], ['1', 'Filmmusik']].map(([k, v]) => `<button class="tog" role="radio" data-act="kind" data-i="${k}" aria-checked="${film === (k === '1')}">${v}</button>`).join('');
+  $('kindt').hidden = !film; $('packbox').hidden = $('genbox').hidden = film; $('ml').textContent = film ? 'Schwierigkeit der Filmmusik' : 'Schwierigkeit der Songs'; $('rules').innerHTML = rules(cfg);
+  $('solo').textContent = many ? 'Die anderen kommen danach über den Link oder den Code dazu.' : n === 1 ? 'Allein spielst du mit 3 Leben um deinen Rekord' + (best ? ` auf ${LEVELS[cfg.lv].n}${film ? ' mit Filmmusik' : ''}: bisher ${best} Karten.` : '.') : '';
   $('lvs').innerHTML = LEVELS.map((l, i) => `<button class="tog" role="radio" data-act="lv" data-i="${i}" aria-checked="${cfg.lv === i}">${l.n}</button>`).join('');
-  $('lvt').textContent = LEVELS[cfg.lv].t;
+  $('lvt').textContent = levels(cfg)[cfg.lv].t;
   const sum = cfg.mix.reduce((a, b) => a + b), num = MIX.map((m, d) => all.filter(s => s.d === d && inPool({ ...cfg, mix: [1, 1, 1] }, s)).length);
   $('mixs').innerHTML = MIXES.map(([v, m], i) => `<button class="tog" role="radio" data-act="mix" data-i="${i}" aria-checked="${m.every((w, d) => w === cfg.mix[d])}">${v}</button>`).join('');
-  MIX.forEach((m, d) => { const p = share(cfg.mix, d); if (+$('m' + d).value !== cfg.mix[d]) $('m' + d).value = cfg.mix[d]; $('m' + d).setAttribute('aria-valuetext', p + ' Prozent'); $('p' + d).textContent = p + ' %'; $('c' + d).textContent = num[d] + (num[d] === 1 ? ' Song' : ' Songs'); $('b' + d).style.flexGrow = cfg.mix[d]; });
+  MIX.forEach((m, d) => { const p = share(cfg.mix, d); if (+$('m' + d).value !== cfg.mix[d]) $('m' + d).value = cfg.mix[d]; $('m' + d).setAttribute('aria-valuetext', p + ' Prozent'); $('p' + d).textContent = p + ' %'; $('c' + d).textContent = num[d] + ' ' + pieces(cfg, num[d]); $('b' + d).style.flexGrow = cfg.mix[d]; });
   $('packs').innerHTML = PACKS.map(([k, v]) => `<button class="tog" data-act="pack" data-i="${k}" ${on(cfg.packs, k)}>${v}</button>`).join('');
   $('gens').innerHTML = GENS.map(([k, v]) => `<button class="tog" data-act="gen" data-i="${k}" ${on(cfg.gens, k)}>${esc(v)}<small>${all.filter(s => inPool(cfg, s, [k])).length}</small></button>`).join('');
-  $('decs').innerHTML = DECS.map(([y, v, c]) => `<button class="tog" style="--c:${c}" data-act="dec" data-i="${y}" ${on(cfg.decs, y)}>${v}</button>`).join('');
+  $('decs').innerHTML = DECS.map(([y, v, c]) => `<button class="tog" style="--c:${c}" data-act="dec" data-i="${y}" ${on(cfg.decs, y)}>${film && y === 1950 ? 'bis 50er' : v}</button>`).join('');
   $('allg').textContent = cfg.gens.length === GENS.length ? 'Alle abwählen' : 'Alle auswählen';
   $('alld').textContent = cfg.decs.length === DECS.length ? 'Alle abwählen' : 'Alle auswählen';
   $('goal').innerHTML = [5, 7, 10].map(v => `<button class="tog" role="radio" data-act="goal" data-i="${v}" aria-checked="${cfg.goal === v}">${v} Karten</button>`).join('');
   $('goalbox').hidden = n === 1 && !many;
   const have = poolOf(cfg).length, need = n === 1 && !many ? 20 : Math.max(20, Math.max(n, many ? 4 : 2) * (cfg.goal + 1) + 5);
   const rare = MIX.filter((m, d) => cfg.mix[d] && num[d] < need * cfg.mix[d] / sum).map(m => m[2]);
-  $('mixn').textContent = !sum ? 'Stelle mindestens einen Regler höher als 0.' : have >= need && rare.length ? `In deiner Auswahl gibt es wenig ${and(rare)} Songs. Sind sie aufgebraucht, kommen mehr andere.` : '';
-  $('pool').textContent = !sum ? 'Keine Songs ausgewählt' : have < need ? `Nur ${have} Songs ausgewählt, es braucht mindestens ${need}. Wähle mehr Musikrichtungen, Jahrzehnte oder Stufen.` : `${have} Songs ausgewählt`;
+  $('mixn').textContent = !sum ? 'Stelle mindestens einen Regler höher als 0.' : have >= need && rare.length ? `In deiner Auswahl gibt es wenig ${and(rare)} ${pieces(cfg)}. Sind sie aufgebraucht, kommen mehr andere.` : '';
+  $('pool').textContent = !sum ? `Keine ${pieces(cfg)} ausgewählt` : have < need ? `Nur ${have} ${pieces(cfg, have)} ausgewählt, es braucht mindestens ${need}. Wähle mehr ${film ? '' : 'Musikrichtungen, '}Jahrzehnte oder Stufen.` : `${have} ${pieces(cfg)} ausgewählt`;
   $('start').textContent = many ? 'Raum eröffnen' : 'Spiel starten';
   $('start').disabled = have < need || many && !DB;
   store.set('cfg', cfg);
 };
 const share = (m, d) => { const s = m[0] + m[1] + m[2]; return s ? Math.round(m[d] / s * 100) : 0; };
+/* Wörter, die sich zwischen Songs und Filmmusik unterscheiden */
+const pieces = (c, n = 2) => c.film ? n === 1 ? 'Stück' : 'Stücke' : n === 1 ? 'Song' : 'Songs';
+const thing = () => S.cfg.film ? 'Film' : 'Song', tune = () => S.cfg.film ? 'die Musik' : 'den Song';
+const need = l => S.cfg.film ? 'den Film' : NEED[l.need], bonusOf = l => l.tip && S.heard && !S.cfg.film ? 'den Titel' : l.bonus;
+const recKey = c => (c.film ? 'f' : '') + c.lv;
 const bests = () => { const b = store.get('best'); return typeof b === 'number' ? { 1: b } : b || {}; };
 const home = () => { stop(); S = {}; ui.key = ''; ui.clipT = ui.loadT = -1; floor(); show('setup'); setup(); $('resume').hidden = !saved(); };
 const floor = c => { document.documentElement.style.setProperty('--floor', c || 'var(--sun)'); document.querySelector('meta[name=theme-color]').content = c || '#ffc21a'; };
@@ -1614,7 +2339,7 @@ const paintLobby = () => {
   <div><p class="lab">Dabei sind</p><ul class="in">${S.players.map(p => `<li><b>${esc(p.n)}</b>${net.ids.includes(p.id) ? `<span>an diesem Handy</span>` : ''}${net.ids.includes(p.id) && n > 1 || host ? `<button data-act="kick" data-i="${esc(p.id)}" aria-label="${esc(p.n)} entfernen">×</button>` : ''}</li>`).join('')}</ul>
   ${n < 8 ? '<button class="alt" data-act="more">Weitere Person an diesem Handy</button>' : ''}</div>
   <div>${ton()}<p class="note">Sitzt ihr im selben Raum? Dann lasst den Ton nur auf einem Handy an.</p></div>
-  <p class="note"><b>${LEVELS[c.lv].n}</b>, ${c.goal} Karten, Songs ${and(MIX.map((m, d) => c.mix[d] ? `zu ${share(c.mix, d)}\u00a0% ${m[0].toLowerCase()}` : '').filter(Boolean))}, ${c.gens.length === GENS.length ? 'alle Musikrichtungen' : esc(and(GENS.filter(g => c.gens.includes(g[0])).map(g => g[1])))}, ${poolOf(c).length} Songs</p>
+  <p class="note"><b>${c.film ? 'Filmmusik, ' : ''}${LEVELS[c.lv].n}</b>, ${c.goal} Karten, ${pieces(c)} ${and(MIX.map((m, d) => c.mix[d] ? `zu ${share(c.mix, d)}\u00a0% ${m[0].toLowerCase()}` : '').filter(Boolean))}, ${c.film ? '' : (c.gens.length === GENS.length ? 'alle Musikrichtungen' : esc(and(GENS.filter(g => c.gens.includes(g[0])).map(g => g[1])))) + ', '}${poolOf(c).length} ${pieces(c)}</p>
   ${host ? `<button class="big" data-act="go" ${n < 2 ? 'disabled' : ''}>${n < 2 ? 'Warten auf die anderen' : 'Alle da, Spiel starten'}</button>` : `<p class="lead">Sobald alle da sind, startet ${esc(S.players.find(p => p.id === S.host)?.n || 'jemand')} das Spiel.</p>`}
   <button class="alt" data-act="leave">Raum verlassen</button>`);
 };
@@ -1631,7 +2356,7 @@ const year = v => { const i = $('ys'); i.value = v; $('yv').textContent = i.valu
 const guesser = () => S.duel.ps.find(p => S.duel.g[p] == null && mine(p));
 
 /* ---------- Anzeige ---------- */
-const card = (i, cls = '') => { const s = all[i]; return `<div class="card ${cls}" style="--c:${col(s.y)}"><span class="num">${s.y}</span><p>${esc(s.t)}</p><small>${esc(s.a)}</small></div>`; };
+const card = (i, cls = '') => { const s = all[i]; return `<div class="card ${cls}" style="--c:${col(s.y)}"><span class="num">${s.y}</span>${s.f ? `<p class="film">${esc(s.f[0])}</p>` : `<p>${esc(s.t)}</p><small>${esc(s.a)}</small>`}</div>`; };
 const role = () => {
   if (!S.on || S.phase !== 'chal') return null;
   if (mine(S.cur) && !S.ans) return { kind: 'answer', i: S.cur };
@@ -1640,19 +2365,19 @@ const role = () => {
 const hint = () => {
   if (!guessing() || ready && !au.paused) return;
   const l = lv(), lead = leads(), r = role();
-  $('sub').textContent = !ready ? 'Song wird geladen'
+  $('sub').textContent = !ready ? (S.cfg.film ? 'Musik' : 'Song') + ' wird geladen'
     : ui.blocked ? (leads() ? 'Das hat nicht geklappt, tippe nochmals auf die Platte' : 'Platte antippen zum Mithören')
     : S.phase === 'duel' ? left() < 1 && !au.currentTime ? 'Fertig gehört, jetzt schätzen' : (S.on ? 'Am nächsten dran gewinnt' : 'Am nächsten dran gewinnt, die anderen schauen weg')
-    : l.tip && S.heard && S.song !== null ? 'Tipp: Das ist von ' + all[S.song].a
+    : l.tip && S.heard && S.song !== null ? (S.cfg.film ? 'Tipp: Die Musik ist von ' : 'Tipp: Das ist von ') + all[S.song].a
     : S.phase === 'chal' ? (r?.kind === 'answer' ? (left() < 1 ? 'Fertig gehört' : 'Platte antippen zum Nochmals-Hören') : 'Stimmt die Stelle?')
-    : !lead ? (S.snd.on || S.plays ? 'Würdest du ihn auch dort einordnen?' : me().n + ' startet den Song')
-    : S.pick !== null || ui.pick !== null ? (l.need && !S.on ? `Nenne ${NEED[l.need]}, dann festlegen` : au.currentTime ? 'Weiterhören oder festlegen' : left() < 1 ? 'Fertig gehört, jetzt festlegen' : S.plays ? 'Nochmals hören oder festlegen' : 'Platte antippen oder festlegen')
+    : !lead ? (S.snd.on || S.plays ? 'Würdest du ihn auch dort einordnen?' : me().n + ' startet ' + tune())
+    : S.pick !== null || ui.pick !== null ? (l.need && !S.on ? `Nenne ${need(l)}, dann festlegen` : au.currentTime ? 'Weiterhören oder festlegen' : left() < 1 ? 'Fertig gehört, jetzt festlegen' : S.plays ? 'Nochmals hören oder festlegen' : 'Platte antippen oder festlegen')
     : au.currentTime ? 'Pause, Platte antippen zum Weiterhören'
     : left() < 1 ? 'Fertig gehört, wähle eine Lücke'
-    : S.plays && l.plays < 9 ? `Noch ${left()}-mal hören oder Lücke wählen` : l.plays < 2 ? 'Platte antippen, du hörst den Song nur einmal' : 'Platte antippen, dann eine Lücke wählen';
+    : S.plays && l.plays < 9 ? `Noch ${left()}-mal hören oder Lücke wählen` : l.plays < 2 ? `Platte antippen, du hörst ${tune()} nur einmal` : 'Platte antippen, dann eine Lücke wählen';
 };
-const sleeve = () => `<button class="sleeve" data-act="play" aria-label="Song abspielen oder anhalten"><svg viewBox="0 0 200 200" aria-hidden="true"><use href="#vinyl"/></svg>${clip && /^https:/.test(clip.art) ? `<img src="${esc(clip.art)}" alt="" onerror="this.remove()">` : '<span class="noart num">♪</span>'}</button>`;
-const board = (msg, s) => `<h2 class="verdict">${msg}</h2>${sleeve()}<div class="num year">${s.y}</div><p class="song">${esc(s.t)}<span>${esc(s.a)}</span></p>${clip && /^https:/.test(clip.link || '') ? `<p class="src">Hörprobe: <a href="${esc(clip.link)}" target="_blank" rel="noopener">ganzer Song bei ${esc(clip.src)}</a></p>` : ''}`;
+const sleeve = () => `<button class="sleeve" data-act="play" aria-label="Musik abspielen oder anhalten"><svg viewBox="0 0 200 200" aria-hidden="true"><use href="#vinyl"/></svg>${clip && /^https:/.test(clip.art) ? `<img src="${esc(clip.art)}" alt="" onerror="this.remove()">` : '<span class="noart num">♪</span>'}</button>`;
+const board = (msg, s) => `<h2 class="verdict">${msg}</h2>${sleeve()}<div class="num year">${s.y}</div><p class="song">${s.f ? `${esc(s.f[0])}<span>${esc(s.t)}, ${esc(s.a)}</span>` : `${esc(s.t)}<span>${esc(s.a)}</span>`}</p>${clip && /^https:/.test(clip.link || '') ? `<p class="src">Hörprobe: <a href="${esc(clip.link)}" target="_blank" rel="noopener">${s.f ? 'ganzes Stück' : 'ganzer Song'} bei ${esc(clip.src)}</a></p>` : ''}`;
 const paintWho = () => {
   const d = S.duel, act = S.phase === 'duel' ? (S.on ? -2 : guesser()) : S.phase === 'duelrev' ? -1 : S.cur, was = $('who')._h;
   setHtml($('who'), S.players.map((q, i) => q.out ? '' : `<div class="pl ${S.on && mine(i) ? 'own' : ''} ${away(i) ? 'away' : ''}" data-p="${i}" aria-current="${i === act || act === -2 && d.ps.includes(i) && d.g[i] == null}"><b>${esc(q.n)}</b><span class="num">${q.tl.length}${solo() ? '' : '/' + S.goal}</span><span class="chips" role="img" aria-label="${q.chips} Chips${away(i) ? ', nicht verbunden' : ''}">${[0, 1, 2, 3, 4].map(k => `<i class="${k < q.chips ? '' : 'off'}"></i>`).join('')}</span></div>`).join('') + (solo() ? `<div class="pl"><b>Leben</b><span class="num">${S.lives}</span></div>` : ''));
@@ -1689,8 +2414,8 @@ const paintTurn = (s, rev) => {
   const own = S.on && S.players.findIndex((q, i) => mine(i) && i !== S.cur), peek = ui.peek && own >= 0 && !rev, shown = peek ? S.players[own].tl : rev ? S.before : p.tl;
   const sel = S.phase === 'turn' && lead ? ui.pick : S.pick;
   if (S.phase === 'turn') {
-    $('ask').textContent = !lead ? p.n + ' ist dran' : reached(S) ? `Letzte Runde${solo() ? '' : ', ' + p.n}!` : solo() || one ? 'Wo gehört der Song hin?' : p.n + ', wo gehört er hin?';
-    acts = lead ? `<button class="big" data-act="lock" ${sel === null || s === null ? 'disabled' : ''}>${sel === null ? 'Lücke antippen' : 'Hier festlegen'}</button><div class="two"><button class="alt" data-act="skip" aria-label="Song tauschen für 1 Chip" ${p.chips < 1 || !s ? 'disabled' : ''}>Song tauschen<span><i></i></span></button><button class="alt" data-act="buy" aria-label="Karte kaufen für 3 Chips" ${p.chips < 3 || !s || !S.deck.length ? 'disabled' : ''}>Karte kaufen<span><i></i><i></i><i></i></span></button></div>`
+    $('ask').textContent = !lead ? p.n + ' ist dran' : reached(S) ? `Letzte Runde${solo() ? '' : ', ' + p.n}!` : solo() || one ? `Wo gehört der ${thing()} hin?` : p.n + (S.cfg.film ? ', wohin mit dem Film?' : ', wo gehört er hin?');
+    acts = lead ? `<button class="big" data-act="lock" ${sel === null || s === null ? 'disabled' : ''}>${sel === null ? 'Lücke antippen' : 'Hier festlegen'}</button><div class="two"><button class="alt" data-act="skip" aria-label="${thing()} tauschen für 1 Chip" ${p.chips < 1 || !s ? 'disabled' : ''}>${thing()} tauschen<span><i></i></span></button><button class="alt" data-act="buy" aria-label="Karte kaufen für 3 Chips" ${p.chips < 3 || !s || !S.deck.length ? 'disabled' : ''}>Karte kaufen<span><i></i><i></i><i></i></span></button></div>`
       : waiting([S.cur]) + (own >= 0 ? `<button class="alt" data-act="peek">${peek ? 'Zeitleiste von ' + name : 'Eigene Zeitleiste'} ansehen</button>` : '');
   }
   if (S.phase === 'chal' && !S.on) {
@@ -1699,8 +2424,8 @@ const paintTurn = (s, rev) => {
   }
   if (r) {
     const open = (S.ans ? [] : [S.cur]).concat(pending(S));
-    $('ask').textContent = r.kind === 'answer' ? (one ? 'Welcher Song ist das?' : p.n + ', welcher Song ist das?') : r.kind === 'judge' ? (one ? `Liegt ${p.n} richtig?` : `${S.players[r.i].n}: Liegt ${p.n} richtig?`) : 'Gleich wird aufgelöst';
-    acts = r.kind === 'answer' ? `<form data-form="ans"><p>${l.need ? `Ohne ${NEED[l.need]} ist die Karte weg` : `Für ${l.tip && S.heard ? 'den Titel' : l.bonus} gibt es 1 Chip`}</p><div class="duo"><input class="field" id="at" maxlength="60" placeholder="Titel" aria-label="Titel" autocomplete="off" autocorrect="off" spellcheck="false"><input class="field" id="aa" maxlength="60" placeholder="Interpret" aria-label="Interpret" autocomplete="off" autocorrect="off" spellcheck="false"></div>${l.need === 2 ? '<input class="field" id="ay" maxlength="4" inputmode="numeric" placeholder="Genaues Jahr" aria-label="Genaues Jahr" autocomplete="off">' : ''}<button class="big" id="asend">Weiss ich nicht</button></form>`
+    $('ask').textContent = r.kind === 'answer' ? (one ? `Welcher ${thing()} ist das?` : `${p.n}, welcher ${thing()} ist das?`) : r.kind === 'judge' ? (one ? `Liegt ${p.n} richtig?` : `${S.players[r.i].n}: Liegt ${p.n} richtig?`) : 'Gleich wird aufgelöst';
+    acts = r.kind === 'answer' ? `<form data-form="ans"><p>${l.need ? `Ohne ${need(l)} ist die Karte weg` : `Für ${bonusOf(l)} gibt es 1 Chip`}</p>${S.cfg.film ? '<input class="field" id="at" maxlength="60" placeholder="Film" aria-label="Film" autocomplete="off" autocorrect="off" spellcheck="false">' : `<div class="duo"><input class="field" id="at" maxlength="60" placeholder="Titel" aria-label="Titel" autocomplete="off" autocorrect="off" spellcheck="false"><input class="field" id="aa" maxlength="60" placeholder="Interpret" aria-label="Interpret" autocomplete="off" autocorrect="off" spellcheck="false"></div>`}${l.need === 2 ? '<input class="field" id="ay" maxlength="4" inputmode="numeric" placeholder="Genaues Jahr" aria-label="Genaues Jahr" autocomplete="off">' : ''}<button class="big" id="asend">Weiss ich nicht</button></form>`
       : r.kind === 'judge' ? (ui.pick === null ? `<p>Falsch? Tippe auf die Lücke, die stimmt.</p><button class="big" data-act="pass">Kein Einspruch</button>` : `<div class="two"><button class="alt" data-act="nochal">Doch nicht</button><button class="alt on" data-act="object">Einspruch<span><i></i></span></button></div>`)
       : waiting(open) + (lead ? '<button class="alt" data-act="reveal">Ohne sie auflösen</button>' : '');
   }
@@ -1728,17 +2453,17 @@ const paintTurn = (s, rev) => {
   }
   if (rev) {
     const w = S.win, you = solo() ? '' : ', ' + name, a = after(S);
-    const msg = S.ask ? 'Die Stelle stimmt' : S.fail ? 'Stelle richtig, Song nicht erkannt' : S.right ? (S.near ? 'Knapp daneben, zählt' + you : solo() ? 'Richtig eingeordnet' : 'Richtig' + you + '!') : w !== null ? esc(S.players[w].n) + ' schnappt die Karte' : solo() ? (S.lives ? 'Daneben' : 'Daneben, das war’s') : 'Leider falsch';
+    const msg = S.ask ? 'Die Stelle stimmt' : S.fail ? `Stelle richtig, ${thing()} nicht erkannt` : S.right ? (S.near ? 'Knapp daneben, zählt' + you : solo() ? 'Richtig eingeordnet' : 'Richtig' + you + '!') : w !== null ? esc(S.players[w].n) + ' schnappt die Karte' : solo() ? (S.lives ? 'Daneben' : 'Daneben, das war’s') : 'Leider falsch';
     setHtml($('rev'), board(msg, s));
     if (S.on) {
       const said = [S.ans?.t, S.ans?.a, l.need === 2 && S.ans?.y].filter(Boolean).map(v => '«' + esc(v) + '»'), full = S.ok.t && S.ok.a;
-      acts = `<p>${said.length ? `${name} tippte ${and(said)}: ${full ? 'richtig' : S.ok.t ? 'Titel richtig' : S.ok.a ? 'Interpret richtig' : 'falsch'}` : name + ' hat keinen Titel genannt'}${S.known ? ', +1 Chip' : ''}</p>`
+      acts = `<p>${said.length ? `${name} tippte ${and(said)}: ${full ? 'richtig' : S.ok.t ? 'Titel richtig' : S.ok.a ? 'Interpret richtig' : 'falsch'}` : `${name} hat keinen ${S.cfg.film ? 'Film' : 'Titel'} genannt`}${S.known ? ', +1 Chip' : ''}</p>`
         + (said.length && !full && S.players.some((q, i) => i !== S.cur && mine(i)) ? '<button class="alt" data-act="allow">Antwort gelten lassen</button>' : '')
         + (a.turn === undefined ? `<button class="big" data-act="next">${a.duel ? 'Zum Stechen' : 'Zum Ergebnis'}</button>` : mine(a.turn) ? `<button class="big" data-act="next">${one ? 'Ich bin dran' : esc(S.players[a.turn].n) + ' ist dran'}</button>` : waiting([a.turn]));
     } else {
-      const bonus = l.tip && S.heard ? 'den Titel' : l.bonus;
-      acts = S.ask ? `<p>${solo() ? 'Hattest du' : 'Hat ' + name} ${NEED[l.need]} richtig genannt?</p><div class="two"><button class="alt" data-act="named" data-i="0">Nein, Karte weg</button><button class="alt on" data-act="named" data-i="1">Ja, Karte behalten</button></div>`
-        : `<button class="alt ${S.known ? 'on' : ''}" data-act="known" aria-pressed="${S.known}" ${!S.known && p.chips >= 5 || S.fail && l.need === 1 ? 'disabled' : ''}>${S.known ? '+1 Chip für ' + bonus : solo() ? 'Ich wusste ' + bonus : name + ' wusste ' + bonus}</button><button class="big" data-act="next">${a.duel ? 'Zum Stechen' : a.end ? 'Zum Ergebnis' : solo() ? 'Nächster Song' : esc(S.players[a.turn].n) + ' ist dran'}</button>`;
+      const bonus = bonusOf(l);
+      acts = S.ask ? `<p>${solo() ? 'Hattest du' : 'Hat ' + name} ${need(l)} richtig genannt?</p><div class="two"><button class="alt" data-act="named" data-i="0">Nein, Karte weg</button><button class="alt on" data-act="named" data-i="1">Ja, Karte behalten</button></div>`
+        : `<button class="alt ${S.known ? 'on' : ''}" data-act="known" aria-pressed="${S.known}" ${!S.known && p.chips >= 5 || S.fail && l.need === 1 ? 'disabled' : ''}>${S.known ? '+1 Chip für ' + bonus : solo() ? 'Ich wusste ' + bonus : name + ' wusste ' + bonus}</button><button class="big" data-act="next">${a.duel ? 'Zum Stechen' : a.end ? 'Zum Ergebnis' : solo() ? 'Nächster ' + thing() : esc(S.players[a.turn].n) + ' ist dran'}</button>`;
     }
   }
   setHtml($('acts'), acts);
@@ -1747,7 +2472,7 @@ const paintEnd = () => {
   if (ui.page === 'end') return;
   const r = S.players.map((p, i) => ({ ...p, w: i === S.winner })).filter(p => !p.out).sort((a, b) => b.w - a.w || b.tl.length - a.tl.length || b.chips - a.chips), n = r[0].tl.length;
   let head = esc(r[0].n) + ' gewinnt', txt = (S.duel ? 'Im Stechen, mit ' : 'Mit ') + n + ' Karten in der Zeitleiste.';
-  if (solo()) { const b = bests(), l = S.cfg.lv, o = b[l] || 0; head = n + (n === 1 ? ' Karte' : ' Karten'); txt = n > o ? `Dein neuer Rekord auf ${lv().n}.` : `Dein Rekord auf ${lv().n} liegt bei ${o}.`; if (n > o) { b[l] = n; store.set('best', b); } }
+  if (solo()) { const b = bests(), l = recKey(S.cfg), o = b[l] || 0, w = lv().n + (S.cfg.film ? ' mit Filmmusik' : ''); head = n + (n === 1 ? ' Karte' : ' Karten'); txt = n > o ? `Dein neuer Rekord auf ${w}.` : `Dein Rekord auf ${w} liegt bei ${o}.`; if (n > o) { b[l] = n; store.set('best', b); } }
   $('end').innerHTML = `<h2>${head}</h2><p style="margin:0;font-size:18px">${txt}</p><div class="rank">${r.map(p => `<div><span>${esc(p.n)}</span><span class="num">${p.tl.length}</span><div class="strip">${p.tl.map(i => `<span style="--c:${col(all[i].y)}">${all[i].y}</span>`).join('')}</div></div>`).join('')}</div>${S.on && r.length < 2 ? '' : '<button class="big" data-act="start">Nochmals spielen</button>'}<button class="alt" data-act="${S.on ? 'leave' : 'home'}">${S.on ? 'Raum verlassen' : 'Einstellungen ändern'}</button>`;
   show('end');
 };
@@ -1763,6 +2488,7 @@ const ACT = {
   addp() { cfg.names.push(''); setup(); $('n' + (cfg.names.length - 1)).focus(); },
   delp(i) { cfg.names.splice(+i, 1); setup(); },
   lv(i) { cfg.lv = +i; setup(); }, pack(i) { flip(cfg.packs, i); setup(); }, gen(i) { flip(cfg.gens, i); setup(); }, dec(i) { flip(cfg.decs, +i); setup(); }, goal(i) { cfg.goal = +i; setup(); },
+  kind(i) { cfg.film = i === '1'; setup(); },
   mix(i) { cfg.mix = MIXES[+i][1].slice(); setup(); },
   allg() { cfg.gens = cfg.gens.length === GENS.length ? [] : GENS.map(g => g[0]); setup(); }, alld() { cfg.decs = cfg.decs.length === DECS.length ? [] : DECS.map(d => d[0]); setup(); },
   start, resume, home, leave, play: toggle,
@@ -1788,11 +2514,11 @@ const ACT = {
   skip() { send('skip', cur()); },
   async buy() {
     const i = S.deck[S.deck.length - 1], s = all[i]; if (!s || !await send('buy', cur())) return; ui.pick = null; paint();
-    dialog(`<h2>Karte gekauft</h2><p style="margin:0"><b>${s.y}</b>: ${esc(s.t)} von ${esc(s.a)} liegt jetzt in der Zeitleiste. Du bist weiter dran.</p><div class="btns"><button class="big" data-act="close">Weiter</button></div>`);
+    dialog(`<h2>Karte gekauft</h2><p style="margin:0"><b>${s.y}</b>: ${s.f ? esc(s.f[0]) : `${esc(s.t)} von ${esc(s.a)}`} liegt jetzt in der Zeitleiste. Du bist weiter dran.</p><div class="btns"><button class="big" data-act="close">Weiter</button></div>`);
   },
   menu() {
     if (!S.on) au.pause();
-    dialog(`<h2>${S.on ? 'Raum ' + net.code : 'Pause'}</h2><p style="margin:0 0 12px"><b>${lv().n}</b>: ${lv().t}</p>${S.on ? ton() + `<ul class="in menu-in">${S.players.map((p, i) => p.out || mine(i) ? '' : `<li><b>${esc(p.n)}</b><span>${away(i) ? 'nicht verbunden' : 'verbunden'}</span>${away(i) ? `<button class="alt" data-act="seat" data-i="${esc(p.id)}">Hier weiterspielen</button>` : ''}<button class="alt" data-act="drop" data-i="${esc(p.id)}">Entfernen</button></li>`).join('')}</ul>` : ''}<details><summary>So geht’s</summary>${RULES}</details><div class="btns"><button class="big" data-act="close">Weiterspielen</button><button class="alt" data-act="${S.on ? 'leave' : 'quit'}">${S.on ? 'Raum verlassen' : 'Spiel beenden'}</button></div>`);
+    dialog(`<h2>${S.on ? 'Raum ' + net.code : 'Pause'}</h2><p style="margin:0 0 12px"><b>${S.cfg.film ? 'Filmmusik, ' : ''}${lv().n}</b>: ${lv().t}</p>${S.on ? ton() + `<ul class="in menu-in">${S.players.map((p, i) => p.out || mine(i) ? '' : `<li><b>${esc(p.n)}</b><span>${away(i) ? 'nicht verbunden' : 'verbunden'}</span>${away(i) ? `<button class="alt" data-act="seat" data-i="${esc(p.id)}">Hier weiterspielen</button>` : ''}<button class="alt" data-act="drop" data-i="${esc(p.id)}">Entfernen</button></li>`).join('')}</ul>` : ''}<details><summary>So geht’s</summary>${rules(S.cfg)}</details><div class="btns"><button class="big" data-act="close">Weiterspielen</button><button class="alt" data-act="${S.on ? 'leave' : 'quit'}">${S.on ? 'Raum verlassen' : 'Spiel beenden'}</button></div>`);
   },
   close() { $('dlg').close(); }, quit() { $('dlg').close(); store.set('game', null); home(); }
 };
@@ -1801,7 +2527,7 @@ const enter = (id, n) => { net.ids.push(id); net.wait.add(id); send('join', null
 const FORM = {
   join() { const n = $('jn').value.trim(), id = rid(); if (!n) return; cfg.names[0] = n; store.set('cfg', cfg); enter(id, n); },
   more() { const n = $('mn').value.trim(), id = rid(); if (!n) return; $('dlg').close(); enter(id, n); },
-  ans() { send('ans', cur(), { t: $('at').value.trim(), a: $('aa').value.trim(), y: $('ay')?.value.trim() || '' }); },
+  ans() { send('ans', cur(), { t: $('at').value.trim(), a: $('aa')?.value.trim() || '', y: $('ay')?.value.trim() || '' }); },
   code() { const c = $('code').value.toUpperCase().replace(/[^A-Z]/g, ''); if (c.length === 5) open(c); else note('Der Code hat 5 Buchstaben.'); }
 };
 document.addEventListener('click', e => { const b = e.target.closest('[data-act]'); if ((net.code || cfg.mode === 'many') && b?.dataset.act !== 'play') unlock(); if (b && !b.disabled) { if (b.dataset.act === 'leave' && $('dlg').open) $('dlg').close(); ACT[b.dataset.act](b.dataset.i, b); } });
@@ -1815,7 +2541,7 @@ const route = () => { const c = location.hash.slice(1).toUpperCase(); if (DB && 
 addEventListener('hashchange', route);
 
 $('grooves').innerHTML = [128, 119, 110, 101, 92, 83, 74, 65, 57].map(r => `<circle cx="158" cy="152" r="${r}"/>`).join('');
-$('ys').max = new Date().getFullYear(); $('rules').innerHTML = RULES; label('load'); home(); route();
+$('ys').max = new Date().getFullYear(); label('load'); home(); route();
 }
 </script>
 </body>
