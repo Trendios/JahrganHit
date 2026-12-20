@@ -186,7 +186,7 @@ dialog .alt{width:100%}
     <button class="alt" data-act="addp" id="addp" style="margin-top:8px">Person oder Team hinzufügen</button>
     <p class="note" id="solo"></p>
   </fieldset>
-  <fieldset><legend>Womit spielt ihr?</legend><div class="duo" id="kinds" role="radiogroup" aria-label="Songs oder Filmmusik"></div><p class="note" id="kindt" hidden>Soundtracks und Titelsongs, die für den Film entstanden sind. Es zählt das Jahr, in dem der Film herauskam. Wer den Film richtig nennt, bekommt 1 Chip.</p></fieldset>
+  <fieldset><legend>Womit spielt ihr?</legend><div class="duo" id="kinds" role="radiogroup" aria-label="Songs oder Filmmusik"></div><p class="note" id="kindt" hidden>Soundtracks und Songs, die man mit dem Film verbindet. Es zählt das Jahr, in dem der Film herauskam. Wer den Film richtig nennt, bekommt 1 Chip.</p></fieldset>
   <fieldset><legend>Schwierigkeit des Spiels</legend><div class="four" id="lvs" role="radiogroup" aria-label="Schwierigkeit"></div><p class="note" id="lvt" aria-live="polite" style="font-size:15px;min-height:3em"></p></fieldset>
   <div role="group" aria-labelledby="ml"><p class="lab" id="ml" style="margin-top:0">Schwierigkeit der Songs</p><div class="four" id="mixs" role="radiogroup" aria-label="Vorgaben"></div>
     <div class="bar" aria-hidden="true"><i id="b0"></i><i id="b1"></i><i id="b2"></i></div>
@@ -1174,227 +1174,175 @@ const SONGS = `#w
 2024|Nemo|The Code|p1
 2025|Zoë Më|Voyage|p2
 #f
-1930|Marlene Dietrich|Ich bin von Kopf bis Fuss auf Liebe eingestellt|x2|Der blaue Engel=The Blue Angel
-1933|Max Steiner|King Kong|x3|King Kong und die weisse Frau=King Kong
-1936|Charlie Chaplin|Smile|x2|Moderne Zeiten=Modern Times
-1938|Erich Wolfgang Korngold|Robin Hood|x3|Robin Hood, König der Vagabunden=The Adventures of Robin Hood=Robin Hood
+1930|Marlene Dietrich|Ich bin von Kopf bis Fuss auf Liebe eingestellt|x3|Der blaue Engel=The Blue Angel
+1930|Comedian Harmonists|Ein Freund, ein guter Freund|x2|Die Drei von der Tankstelle
+1937|Adriana Caselotti|Someday My Prince Will Come|x3|Schneewittchen und die sieben Zwerge=Snow White and the Seven Dwarfs=Schneewittchen
 1939|Max Steiner|Tara's Theme|x2|Vom Winde verweht=Gone with the Wind
+1939|Judy Garland|Over the Rainbow|x1|Der Zauberer von Oz=The Wizard of Oz
 1940|Cliff Edwards|When You Wish Upon a Star|x2|Pinocchio
-1949|Anton Karas|The Third Man Theme|x1|Der dritte Mann=The Third Man
-1952|Charlie Chaplin|Terry's Theme|x3|Rampenlicht=Limelight
-1952|Tex Ritter|High Noon|x2|Zwölf Uhr mittags=High Noon=12 Uhr mittags
-1954|Akira Ifukube|Godzilla|x2|Godzilla=Gojira
-1954|Nino Rota|La strada|x3|La Strada=La Strada – Das Lied der Strasse
-1955|Elmer Bernstein|The Man with the Golden Arm|x3|Der Mann mit dem goldenen Arm=The Man with the Golden Arm
-1956|Elmer Bernstein|The Ten Commandments|x3|Die zehn Gebote=The Ten Commandments
+1942|Dooley Wilson|As Time Goes By|x1|Casablanca
+1949|Anton Karas|The Third Man Theme|x2|Der dritte Mann=The Third Man
+1952|Gene Kelly|Singin' in the Rain|x1|Singin' in the Rain=Du sollst mein Glücksstern sein
+1953|Marilyn Monroe|Diamonds Are a Girl's Best Friend|x1|Blondinen bevorzugt=Gentlemen Prefer Blondes
+1954|Akira Ifukube|Godzilla|x3|Godzilla=Gojira
 1956|Doris Day|Que Sera, Sera|x2|Der Mann, der zuviel wusste=The Man Who Knew Too Much
-1957|Malcolm Arnold|River Kwai March|x1|Die Brücke am Kwai=The Bridge on the River Kwai
+1957|Malcolm Arnold|River Kwai March|x2|Die Brücke am Kwai=The Bridge on the River Kwai
 1957|Elvis Presley|Jailhouse Rock|x2|Jailhouse Rock=Rhythmus hinter Gittern
-1958|Bernard Herrmann|Prelude and Rooftop|x3|Vertigo=Aus dem Reich der Toten
 1958|Miles Davis|Générique|x3|Fahrstuhl zum Schafott=Ascenseur pour l'échafaud=Elevator to the Gallows
-1958|Henry Mancini|Touch of Evil|x3|Im Zeichen des Bösen=Touch of Evil
-1958|Elvis Presley|King Creole|x3|King Creole=Mein Leben ist der Rhythmus
-1959|Miklós Rózsa|Parade of the Charioteers|x3|Ben Hur
-1959|Bernard Herrmann|Overture|x2|Der unsichtbare Dritte=North by Northwest|North by Northwest
+1959|Marilyn Monroe|I Wanna Be Loved by You|x1|Manche mögen's heiss=Some Like It Hot
 1960|Bernard Herrmann|The Murder|x1|Psycho
 1960|Elmer Bernstein|The Magnificent Seven|x1|Die glorreichen Sieben=The Magnificent Seven
 1960|Bernard Herrmann|Prelude|x1|Psycho|Psycho
 1960|Nino Rota|La dolce vita|x2|Das süsse Leben=La Dolce Vita
-1960|Alex North|Spartacus - Love Theme|x3|Spartacus
-1960|Ernest Gold|Theme of Exodus|x2|Exodus
 1960|Melina Mercouri|Ta Pedia Tou Pirea|x2|Sonntags... nie!=Never on Sunday
-1961|Ron Goodwin|Murder She Said|x1|16 Uhr 50 ab Paddington=Miss Marple=Murder She Said
-1961|Henry Mancini|Breakfast at Tiffany's|x2|Frühstück bei Tiffany=Breakfast at Tiffany's
-1961|Dimitri Tiomkin|The Guns of Navarone|x3|Die Kanonen von Navarone=The Guns of Navarone
-1961|Miklós Rózsa|El Cid|x3|El Cid
+1961|Ron Goodwin|Murder She Said|x2|16 Uhr 50 ab Paddington=Miss Marple=Murder She Said
 1961|Audrey Hepburn|Moon River|x1|Frühstück bei Tiffany=Breakfast at Tiffany's
-1962|John Barry|James Bond Theme|x1|James Bond jagt Dr. No=Dr. No=James Bond=007 jagt Dr. No
+1961|Leonard Bernstein|America|x1|West Side Story
+1962|John Barry|James Bond Theme|x2|James Bond jagt Dr. No=Dr. No=James Bond=007 jagt Dr. No
 1962|Maurice Jarre|Overture|x2|Lawrence von Arabien=Lawrence of Arabia|Lawrence
-1962|Martin Böttcher|Old Shatterhand Melodie|x1|Der Schatz im Silbersee=Winnetou
+1962|Martin Böttcher|Old Shatterhand Melodie|x2|Der Schatz im Silbersee=Winnetou
 1962|Henry Mancini|Baby Elephant Walk|x1|Hatari!
-1962|Elmer Bernstein|To Kill a Mockingbird|x3|Wer die Nachtigall stört=To Kill a Mockingbird
-1962|Alfred Newman|How the West Was Won|x2|Das war der Wilde Westen=How the West Was Won
-1962|Georges Delerue|Jules et Jim|x3|Jules und Jim=Jules et Jim
 1963|Martin Böttcher|Winnetou Melodie|x1|Winnetou=Winnetou 1
 1963|Henry Mancini|The Pink Panther Theme|x1|Der rosarote Panther=The Pink Panther
 1963|Elmer Bernstein|The Great Escape - Main Title|x2|Gesprengte Ketten=The Great Escape
-1963|Henry Mancini|Charade|x2|Charade
 1963|Georges Delerue|Camille|x3|Die Verachtung=Le Mépris=Contempt|Mépris
-1963|Nino Rota|La Passerella d'Addio|x3|Achteinhalb=8½=Otto e mezzo|Otto e Mezzo
 1963|Matt Monro|From Russia with Love|x2|Liebesgrüsse aus Moskau=From Russia with Love
 1964|Mikis Theodorakis|Zorba's Dance|x1|Alexis Sorbas=Zorba the Greek=Zorbas
-1964|Ennio Morricone|A Fistful of Dollars|x1|Für eine Handvoll Dollar=A Fistful of Dollars=Per un pugno di dollari
-1964|Henry Mancini|A Shot in the Dark|x3|Ein Schuss im Dunkeln=A Shot in the Dark
+1964|Ennio Morricone|A Fistful of Dollars|x2|Für eine Handvoll Dollar=A Fistful of Dollars=Per un pugno di dollari
 1964|Raymond Lefèvre|Marche des gendarmes|x2|Der Gendarm von Saint Tropez=Le Gendarme de Saint-Tropez
-1964|Peter Thomas|Der Hexer|x3|Der Hexer
 1964|Shirley Bassey|Goldfinger|x1|Goldfinger
 1964|The Beatles|A Hard Day's Night|x2|A Hard Day's Night=Yeah! Yeah! Yeah!
 1964|Elvis Presley|Viva Las Vegas|x2|Viva Las Vegas=Tolle Nächte in Las Vegas
+1964|Julie Andrews|Supercalifragilisticexpialidocious|x1|Mary Poppins
+1964|Marni Nixon|I Could Have Danced All Night|x3|My Fair Lady
 1965|Ennio Morricone|For a Few Dollars More|x2|Für ein paar Dollar mehr=For a Few Dollars More=Per qualche dollaro in più
-1965|Maurice Jarre|Lara's Theme|x1|Doktor Schiwago=Doctor Zhivago=Dr. Schiwago
+1965|Maurice Jarre|Lara's Theme|x2|Doktor Schiwago=Doctor Zhivago=Dr. Schiwago
 1965|Tom Jones|Thunderball|x2|Feuerball=Thunderball
 1965|The Beatles|Help!|x2|Help!=Hi-Hi-Hilfe!
+1965|Julie Andrews|My Favorite Things|x2|The Sound of Music=Meine Lieder, meine Träume
 1966|Ennio Morricone|The Good, the Bad and the Ugly|x1|Zwei glorreiche Halunken=The Good, the Bad and the Ugly=Il buono, il brutto, il cattivo
 1966|Ennio Morricone|The Ecstasy of Gold|x1|Zwei glorreiche Halunken=The Good, the Bad and the Ugly=Il buono, il brutto, il cattivo
-1966|John Barry|Born Free|x3|Frei geboren – Königin der Wildnis=Born Free=Frei geboren
-1966|Georges Auric|Rendez-vous au Guignol|x3|Die grosse Sause=La Grande Vadrouille
 1966|Francis Lai|Un homme et une femme|x2|Ein Mann und eine Frau=Un homme et une femme
 1966|Luis Bacalov|Django|x2|Django
-1967|François de Roubaix|Le samouraï|x3|Der eiskalte Engel=Le Samouraï
 1967|Simon & Garfunkel|Mrs. Robinson|x1|Die Reifeprüfung=The Graduate
 1967|Nancy Sinatra|You Only Live Twice|x2|Man lebt nur zweimal=You Only Live Twice
 1967|Dusty Springfield|The Look of Love|x3|Casino Royale
-1967|Ray Charles|In the Heat of the Night|x3|In der Hitze der Nacht=In the Heat of the Night
+1967|Edgar Ott|Probier's mal mit Gemütlichkeit|x1|Das Dschungelbuch=The Jungle Book
+1967|Louis Prima|I Wan'na Be Like You|x1|Das Dschungelbuch=The Jungle Book
 1968|Ennio Morricone|The Man with the Harmonica|x1|Spiel mir das Lied vom Tod=Once Upon a Time in the West=C'era una volta il West
 1968|Ennio Morricone|Once Upon a Time in the West|x1|Spiel mir das Lied vom Tod=Once Upon a Time in the West=C'era una volta il West
 1968|Ennio Morricone|L'arena|x3|Mercenario – Der Gefürchtete=Il mercenario=The Mercenary
-1968|Jerry Goldsmith|Main Title|x3|Planet der Affen=Planet of the Apes|Planet of the Apes
 1968|Lalo Schifrin|Bullitt|x2|Bullitt
 1968|Nino Rota|Love Theme|x2|Romeo und Julia=Romeo and Juliet|Romeo and Juliet
-1968|Neal Hefti|The Odd Couple|x2|Ein seltsames Paar=The Odd Couple
-1968|Krzysztof Komeda|Lullaby|x2|Rosemaries Baby=Rosemary's Baby|Rosemary
 1968|Piero Umiliani|Mah Nà Mah Nà|x2|Schweden – Hölle oder Paradies?=Svezia, inferno e paradiso=Sweden: Heaven and Hell
-1968|Henry Mancini|The Party|x3|Der Partyschreck=The Party
-1968|Bent Fabricius-Bjerre|Olsen Banden|x2|Die Olsenbande=Olsen-banden
 1968|Noel Harrison|The Windmills of Your Mind|x2|Thomas Crown ist nicht zu fassen=The Thomas Crown Affair
-1968|Dick Van Dyke|Chitty Chitty Bang Bang|x2|Tschitti Tschitti Bäng Bäng=Chitty Chitty Bang Bang
+1968|Herbert von Karajan|Also sprach Zarathustra|x1|2001: Odyssee im Weltraum=2001: A Space Odyssey=Odyssee im Weltraum
 1969|John Barry|On Her Majesty's Secret Service|x2|Im Geheimdienst Ihrer Majestät=On Her Majesty's Secret Service
 1969|John Barry|Midnight Cowboy|x2|Asphalt-Cowboy=Midnight Cowboy
 1969|Ennio Morricone|Le clan des Siciliens|x2|Der Clan der Sizilianer=Le Clan des Siciliens=The Sicilian Clan
 1969|B.J. Thomas|Raindrops Keep Fallin' on My Head|x1|Butch Cassidy und Sundance Kid=Zwei Banditen=Butch Cassidy and the Sundance Kid
 1969|Louis Armstrong|We Have All the Time in the World|x2|Im Geheimdienst Ihrer Majestät=On Her Majesty's Secret Service
+1969|Steppenwolf|Born to Be Wild|x1|Easy Rider
+1969|Harry Nilsson|Everybody's Talkin'|x2|Asphalt-Cowboy=Midnight Cowboy
 1970|Francis Lai|Theme from Love Story|x1|Love Story
 1970|Claude Bolling|Borsalino|x2|Borsalino
-1970|Jerry Goldsmith|Patton|x3|Patton – Rebell in Uniform=Patton
 1970|Franco Micalizzi|Trinity|x2|Die rechte und die linke Hand des Teufels=Lo chiamavano Trinità=They Call Me Trinity
+1970|Scatman Crothers|Ev'rybody Wants to Be a Cat|x1|Aristocats=The Aristocats
 1971|Isaac Hayes|Theme from Shaft|x2|Shaft
 1971|Ennio Morricone|Giù la testa|x2|Todesmelodie=Giù la testa=Duck, You Sucker
-1971|Michel Legrand|The Summer Knows|x3|Sommer '42=Summer of '42
-1971|Roy Budd|Carter Takes a Train|x3|Get Carter=Jack rechnet ab
-1971|Lalo Schifrin|Dirty Harry|x3|Dirty Harry
 1971|Shirley Bassey|Diamonds Are Forever|x1|Diamantenfieber=Diamonds Are Forever
 1971|Ennio Morricone|Here's to You|x3|Sacco und Vanzetti=Sacco e Vanzetti
+1971|Gene Wilder|Pure Imagination|x2|Charlie und die Schokoladenfabrik=Willy Wonka & the Chocolate Factory=Willy Wonka
 1972|Nino Rota|Love Theme from The Godfather|x1|Der Pate=The Godfather
-1972|Vladimir Cosma|Danse roumaine|x2|Der grosse Blonde mit dem schwarzen Schuh=Le grand blond avec une chaussure noire
 1972|Nino Rota|The Godfather Waltz|x1|Der Pate=The Godfather
-1972|Gato Barbieri|Last Tango in Paris|x3|Der letzte Tango in Paris=Last Tango in Paris
-1972|Popol Vuh|Aguirre I|x3|Aguirre, der Zorn Gottes=Aguirre, the Wrath of God=Aguirre
 1972|Curtis Mayfield|Superfly|x3|Super Fly
-1972|Jimmy Cliff|The Harder They Come|x3|The Harder They Come
-1973|Ennio Morricone|My Name Is Nobody|x1|Mein Name ist Nobody=Il mio nome è Nessuno=My Name Is Nobody
-1973|Lalo Schifrin|Enter the Dragon|x3|Der Mann mit der Todeskralle=Enter the Dragon
-1973|Jerry Goldsmith|Papillon|x3|Papillon
+1972|Liza Minnelli|Cabaret|x1|Cabaret
+1972|Eric Weissberg|Dueling Banjos|x2|Beim Sterben ist jeder der Erste=Deliverance
+1973|Ennio Morricone|My Name Is Nobody|x2|Mein Name ist Nobody=Il mio nome è Nessuno=My Name Is Nobody
 1973|Nino Rota|Amarcord|x2|Amarcord
 1973|Vladimir Cosma|Rabbi Jacob|x2|Die Abenteuer des Rabbi Jacob=Les Aventures de Rabbi Jacob=Rabbi Jacob
 1973|Paul McCartney|Live and Let Die|x1|Leben und sterben lassen=Live and Let Die
 1973|Bob Dylan|Knockin' on Heaven's Door|x2|Pat Garrett jagt Billy the Kid=Pat Garrett and Billy the Kid
 1973|Ella Endlich|Küss mich, halt mich, lieb mich|x1|Drei Haselnüsse für Aschenbrödel=Drei Nüsse für Aschenbrödel
 1973|Barbra Streisand|The Way We Were|x3|So wie wir waren=The Way We Were
-1974|Jerry Goldsmith|Love Theme from Chinatown|x3|Chinatown
-1974|Nino Rota|Main Title|x3|Der Pate – Teil II=The Godfather Part II=Der Pate 2|Godfather Part II
+1973|Marvin Hamlisch|The Entertainer|x1|Der Clou=The Sting
+1973|Mike Oldfield|Tubular Bells|x1|Der Exorzist=The Exorcist
+1973|Yvonne Elliman|I Don't Know How to Love Him|x2|Jesus Christ Superstar
+1973|Roger Miller|Oo-De-Lally|x2|Robin Hood
 1974|Oliver Onions|Dune Buggy|x1|Zwei wie Pech und Schwefel=Altrimenti ci arrabbiamo=Watch Out, We're Mad
 1974|Pierre Bachelet|Emmanuelle|x2|Emmanuelle
-1975|John Williams|Main Title (Theme from Jaws)|x1|Der weisse Hai=Jaws|Jaws
-1975|Goblin|Profondo rosso|x3|Rosso – Farbe des Todes=Profondo rosso=Deep Red
-1975|Jack Nitzsche|One Flew Over the Cuckoo's Nest|x3|Einer flog über das Kuckucksnest=One Flew Over the Cuckoo's Nest
-1975|Dave Grusin|Condor|x3|Die drei Tage des Condor=Three Days of the Condor
+1975|John Williams|Main Title (Theme from Jaws)|x2|Der weisse Hai=Jaws|Jaws
+1975|Tim Curry|Sweet Transvestite|x1|The Rocky Horror Picture Show=Rocky Horror Show
+1975|Richard O'Brien|Time Warp|x1|The Rocky Horror Picture Show=Rocky Horror Show
 1976|Bill Conti|Gonna Fly Now|x1|Rocky
-1976|Bernard Herrmann|Taxi Driver|x2|Taxi Driver
-1976|Jerry Goldsmith|Ave Satani|x2|Das Omen=The Omen
 1976|Bill Conti|Going the Distance|x1|Rocky
-1976|Ennio Morricone|Romanzo|x3|1900=Novecento
 1976|Vladimir Cosma|L'aile ou la cuisse|x3|Brust oder Keule=L'Aile ou la Cuisse
-1976|John Carpenter|Assault on Precinct 13|x3|Assault – Anschlag bei Nacht=Assault on Precinct 13=Das Ende
 1976|Rose Royce|Car Wash|x2|Car Wash
 1976|Barbra Streisand|Evergreen|x3|A Star Is Born
 1977|John Williams|Main Title|x1|Krieg der Sterne=Star Wars=Eine neue Hoffnung=A New Hope=Star Wars Episode 4=Star Wars 4|A New Hope
 1977|John Williams|Cantina Band|x1|Krieg der Sterne=Star Wars=Eine neue Hoffnung=A New Hope=Star Wars Episode 4=Star Wars 4
-1977|Goblin|Suspiria|x3|Suspiria
 1977|John Williams|The Throne Room|x2|Krieg der Sterne=Star Wars=Eine neue Hoffnung=A New Hope=Star Wars Episode 4=Star Wars 4|Star Wars
-1977|John Williams|Wild Signals|x3|Unheimliche Begegnung der dritten Art=Close Encounters of the Third Kind
-1977|Marvin Hamlisch|Bond 77|x3|Der Spion, der mich liebte=The Spy Who Loved Me
-1977|David Shire|Manhattan Skyline|x3|Saturday Night Fever=Nur Samstag Nacht
-1977|John Williams|Princess Leia's Theme|x2|Krieg der Sterne=Star Wars=Eine neue Hoffnung=A New Hope=Star Wars Episode 4=Star Wars 4
 1977|Bee Gees|Stayin' Alive|x1|Saturday Night Fever=Nur Samstag Nacht
 1977|Bee Gees|How Deep Is Your Love|x2|Saturday Night Fever=Nur Samstag Nacht
 1977|Carly Simon|Nobody Does It Better|x2|Der Spion, der mich liebte=The Spy Who Loved Me
 1977|Liza Minnelli|New York, New York|x2|New York, New York
-1978|John Williams|Superman - Main Theme|x1|Superman
+1978|John Williams|Superman - Main Theme|x2|Superman
 1978|John Carpenter|Halloween Theme|x1|Halloween
 1978|Giorgio Moroder|Chase|x2|12 Uhr nachts=Midnight Express
 1978|Stanley Myers|Cavatina|x2|Die durch die Hölle gehen=The Deer Hunter
-1978|Goblin|L'alba dei morti viventi|x3|Zombie=Dawn of the Dead
 1978|Frankie Valli|Grease|x2|Grease
 1978|Art Garfunkel|Bright Eyes|x2|Unten am Fluss=Watership Down
 1978|Donna Summer|Last Dance|x3|Gottseidank es ist Freitag=Thank God It's Friday
-1979|Jerry Goldsmith|Star Trek: The Motion Picture|x2|Star Trek: Der Film=Star Trek=Star Trek: The Motion Picture
+1978|John Travolta|You're the One That I Want|x1|Grease
+1978|John Travolta|Summer Nights|x1|Grease
 1979|Jerry Goldsmith|Main Title|x2|Alien=Alien – Das unheimliche Wesen aus einer fremden Welt|Alien
 1979|Monty Python|Always Look on the Bright Side of Life|x1|Das Leben des Brian=Life of Brian
 1979|Kermit|Rainbow Connection|x2|Muppet Movie=The Muppet Movie=Muppets
 1979|Shirley Bassey|Moonraker|x2|Moonraker
 1979|Bette Midler|The Rose|x2|The Rose
+1979|The Doors|The End|x2|Apocalypse Now
+1979|Galt MacDermot|Aquarius|x1|Hair
 1980|John Williams|The Imperial March|x1|Das Imperium schlägt zurück=The Empire Strikes Back=Star Wars=Star Wars 5=Star Wars Episode 5
 1980|Wendy Carlos|The Shining|x2|Shining=The Shining|Shining
 1980|John Williams|Yoda's Theme|x2|Das Imperium schlägt zurück=The Empire Strikes Back=Star Wars=Star Wars 5=Star Wars Episode 5
-1980|John Carpenter|The Fog|x3|The Fog=The Fog – Nebel des Grauens
-1980|John Barry|Somewhere in Time|x3|Ein tödlicher Traum=Somewhere in Time
-1980|Harry Manfredini|Overlay of Evil|x3|Freitag der 13.=Friday the 13th
-1980|Basil Poledouris|The Blue Lagoon|x3|Die blaue Lagune=The Blue Lagoon
 1980|Irene Cara|Fame|x1|Fame=Fame – Der Weg zum Ruhm
 1980|Richard Sanderson|Reality|x1|La Boum=Die Fete=La Boum – Die Fete
-1980|Olivia Newton-John|Xanadu|x2|Xanadu
+1980|Olivia Newton-John|Xanadu|x3|Xanadu
 1980|Queen|Flash|x2|Flash Gordon
 1980|Blondie|Call Me|x2|Ein Mann für gewisse Stunden=American Gigolo
 1980|Dolly Parton|9 to 5|x3|Warum eigentlich... bringen wir den Chef nicht um?=9 to 5=Nine to Five
-1980|Kenny Loggins|I'm Alright|x3|Caddyshack=Wahnsinn ohne Handicap
+1980|The Blues Brothers|Everybody Needs Somebody to Love|x1|Blues Brothers=The Blues Brothers
+1980|The Blues Brothers|Gimme Some Lovin'|x1|Blues Brothers=The Blues Brothers
 1981|Vangelis|Chariots of Fire|x1|Die Stunde des Siegers=Chariots of Fire
 1981|John Williams|Raiders March|x1|Jäger des verlorenen Schatzes=Indiana Jones=Raiders of the Lost Ark
-1981|Klaus Doldinger|Das Boot|x1|Das Boot|Meisterwerke
+1981|Klaus Doldinger|Das Boot|x2|Das Boot|Meisterwerke
 1981|Ennio Morricone|Chi Mai|x2|Der Profi=Le Professionnel=The Professional
-1981|John Carpenter|Escape from New York|x3|Die Klapperschlange=Escape from New York
 1981|Raymond Lefèvre|La soupe aux choux|x2|Louis und seine ausserirdischen Kohlköpfe=La Soupe aux choux
-1981|Vladimir Cosma|Promenade sentimentale|x3|Diva
-1981|Ennio Morricone|Le vent, le cri|x3|Der Profi=Le Professionnel=The Professional
+1981|Ennio Morricone|Le vent, le cri|x2|Der Profi=Le Professionnel=The Professional
 1981|Sheena Easton|For Your Eyes Only|x2|In tödlicher Mission=For Your Eyes Only
 1981|Christopher Cross|Arthur's Theme (Best That You Can Do)|x3|Arthur – Kein Kind von Traurigkeit=Arthur
-1981|Diana Ross|Endless Love|x2|Endlose Liebe=Endless Love
 1982|John Williams|Flying Theme|x1|E.T. – Der Ausserirdische=E.T.=ET
 1982|Vangelis|Blade Runner (End Titles)|x2|Blade Runner
 1982|Basil Poledouris|Anvil of Crom|x2|Conan der Barbar=Conan the Barbarian=Conan
-1982|Ennio Morricone|Humanity|x3|Das Ding aus einer anderen Welt=The Thing=Das Ding
-1982|James Horner|Main Title|x3|Star Trek II – Der Zorn des Khan=Star Trek II: The Wrath of Khan=Star Trek 2=Der Zorn des Khan=Star Trek|Wrath of Khan
-1982|Jerry Goldsmith|Carol Anne's Theme|x3|Poltergeist
 1982|Philip Glass|Koyaanisqatsi|x2|Koyaanisqatsi
-1982|Michael Nyman|Chasing Sheep|x3|Der Kontrakt des Zeichners=The Draughtsman's Contract|Draughtsman
-1982|Jerry Goldsmith|Home Coming|x3|Rambo=First Blood
 1982|Survivor|Eye of the Tiger|x1|Rocky III=Rocky 3=Rocky III – Das Auge des Tigers=Rocky
 1982|Joe Cocker|Up Where We Belong|x1|Ein Offizier und Gentleman=An Officer and a Gentleman
 1982|Vladimir Cosma|Your Eyes|x2|La Boum 2=Die Fete geht weiter
-1982|Jerry Goldsmith|It's a Long Road|x3|Rambo=First Blood
 1982|America|The Last Unicorn|x1|Das letzte Einhorn=The Last Unicorn
 1982|David Bowie|Cat People|x3|Katzenmenschen=Cat People
 1983|Ryuichi Sakamoto|Merry Christmas Mr. Lawrence|x2|Furyo=Merry Christmas, Mr. Lawrence=Furyo – Merry Christmas, Mr. Lawrence
 1983|Mark Knopfler|Going Home|x3|Local Hero
-1983|John Williams|Luke and Leia|x3|Die Rückkehr der Jedi-Ritter=Return of the Jedi=Star Wars=Star Wars 6=Star Wars Episode 6
 1983|Giorgio Moroder|Tony's Theme|x2|Scarface
-1983|Tangerine Dream|Love on a Real Train|x3|Lockere Geschäfte=Risky Business
 1983|Helen St. John|Love Theme from Flashdance|x2|Flashdance
-1983|John Carpenter|Christine Attacks|x3|Christine
 1983|Irene Cara|Flashdance|x1|Flashdance
 1983|Paul Engemann|Push It to the Limit|x2|Scarface
-1983|Rita Coolidge|All Time High|x3|Octopussy
 1983|Frank Stallone|Far from Over|x3|Staying Alive
-1983|Lindsey Buckingham|Holiday Road|x3|Die schrillen Vier auf Achse=National Lampoon's Vacation=Vacation
+1983|Michael Sembello|Maniac|x1|Flashdance
+1983|Bob Seger|Old Time Rock & Roll|x2|Lockere Geschäfte=Risky Business
 1984|Harold Faltermeyer|Axel F|x1|Beverly Hills Cop=Beverly Hills Cop – Ich lös' den Fall auf jeden Fall
 1984|Brad Fiedel|The Terminator|x1|Terminator=The Terminator
-1984|Ennio Morricone|Deborah's Theme|x2|Es war einmal in Amerika=Once Upon a Time in America|America
-1984|Toto|Main Title|x3|Der Wüstenplanet=Dune|Dune
 1984|Ry Cooder|Paris, Texas|x3|Paris, Texas
-1984|Jerry Goldsmith|The Gremlin Rag|x3|Gremlins=Gremlins – Kleine Monster
 1984|Klaus Doldinger|Bastian's Happy Flight|x2|Die unendliche Geschichte=The NeverEnding Story
-1984|John Williams|Parade of the Slave Children|x3|Indiana Jones und der Tempel des Todes=Indiana Jones and the Temple of Doom=Indiana Jones 2=Indiana Jones
-1984|Bill Conti|Training Hard|x3|Karate Kid=The Karate Kid
-1984|Charles Bernstein|Main Title|x2|Nightmare – Mörderische Träume=A Nightmare on Elm Street=Nightmare|Nightmare on Elm Street
 1984|Joe Hisaishi|Nausicaä|x3|Nausicaä aus dem Tal der Winde=Nausicaä of the Valley of the Wind=Nausicaä
 1984|Ray Parker Jr.|Ghostbusters|x1|Ghostbusters=Ghostbusters – Die Geisterjäger
 1984|Limahl|The NeverEnding Story|x1|Die unendliche Geschichte=The NeverEnding Story
@@ -1402,15 +1350,13 @@ const SONGS = `#w
 1984|Kenny Loggins|Footloose|x1|Footloose
 1984|Prince|Purple Rain|x1|Purple Rain
 1984|Stevie Wonder|I Just Called to Say I Love You|x1|Die Frau in Rot=The Woman in Red
-1984|Philip Oakey|Together in Electric Dreams|x3|Electric Dreams
 1984|Phil Collins|Against All Odds|x2|Gegen jede Chance=Against All Odds
+1984|Bonnie Tyler|Holding Out for a Hero|x2|Footloose
+1984|Joe "Bean" Esposito|You're the Best|x2|Karate Kid=The Karate Kid
 1985|Alan Silvestri|Back to the Future|x1|Zurück in die Zukunft=Back to the Future
 1985|John Barry|Main Title (I Had a Farm in Africa)|x1|Jenseits von Afrika=Out of Africa
 1985|Vince DiCola|Training Montage|x2|Rocky IV=Rocky 4=Rocky IV – Der Kampf des Jahrhunderts=Rocky
-1985|Maurice Jarre|Building the Barn|x2|Der einzige Zeuge=Witness
-1985|Harold Faltermeyer|Fletch Theme|x3|Fletch – Der Troublemaker=Fletch
 1985|Dave Grusin|Fratelli Chase|x2|Die Goonies=The Goonies
-1985|Bruce Broughton|Main Title|x3|Silverado|Silverado
 1985|Huey Lewis|The Power of Love|x1|Zurück in die Zukunft=Back to the Future
 1985|Simple Minds|Don't You|x1|The Breakfast Club=Der Frühstücksclub=Breakfast Club
 1985|Duran Duran|A View to a Kill|x2|Im Angesicht des Todes=A View to a Kill
@@ -1422,119 +1368,86 @@ const SONGS = `#w
 1985|Madonna|Into the Groove|x2|Susan... verzweifelt gesucht=Desperately Seeking Susan
 1986|Harold Faltermeyer|Top Gun Anthem|x1|Top Gun
 1986|Ennio Morricone|Gabriel's Oboe|x2|Mission=The Mission
-1986|Gabriel Yared|Betty et Zorg|x3|Betty Blue=37,2° le matin=Betty Blue – 37,2 Grad am Morgen
-1986|James Horner|Bishop's Countdown|x3|Aliens – Die Rückkehr=Aliens=Alien 2
-1986|James Horner|Main Titles|x3|Der Name der Rose=The Name of the Rose|Name
-1986|Joe Hisaishi|The Girl Who Fell from the Sky|x3|Das Schloss im Himmel=Castle in the Sky=Laputa
-1986|Jean-Claude Petit|Jean de Florette|x3|Jean de Florette
-1986|John Carpenter|Pork Chop Express|x3|Big Trouble in Little China
+1986|Joe Hisaishi|The Girl Who Fell from the Sky|x2|Das Schloss im Himmel=Castle in the Sky=Laputa
 1986|Berlin|Take My Breath Away|x1|Top Gun
 1986|Kenny Loggins|Danger Zone|x1|Top Gun
 1986|Queen|Who Wants to Live Forever|x1|Highlander=Highlander – Es kann nur einen geben
 1986|Queen|Princes of the Universe|x2|Highlander=Highlander – Es kann nur einen geben
 1986|Peter Cetera|Glory of Love|x3|Karate Kid II=Karate Kid 2=Karate Kid
-1986|Linda Ronstadt|Somewhere Out There|x3|Feivel, der Mauswanderer=An American Tail=Feivel
-1987|Ennio Morricone|The Untouchables|x2|The Untouchables=Die Unbestechlichen=The Untouchables – Die Unbestechlichen
-1987|Alan Silvestri|Predator|x3|Predator
-1987|Ryuichi Sakamoto|The Last Emperor|x3|Der letzte Kaiser=The Last Emperor
-1987|Basil Poledouris|Main Title|x2|RoboCop|RoboCop
-1987|Christopher Young|Hellraiser|x3|Hellraiser=Hellraiser – Das Tor zur Hölle
-1987|John Williams|The Dance of the Witches|x3|Die Hexen von Eastwick=The Witches of Eastwick
-1987|Eric Clapton|Amanda|x3|Lethal Weapon=Lethal Weapon – Zwei stahlharte Profis|Lethal Weapon
-1987|Mark Knopfler|Once Upon a Time|x3|Die Braut des Prinzen=The Princess Bride|Princess Bride
+1986|Ben E. King|Stand by Me|x1|Stand by Me=Stand by Me – Das Geheimnis eines Sommers
+1986|Yello|Oh Yeah|x2|Ferris macht blau=Ferris Bueller's Day Off=Ferris Bueller
 1987|Bill Medley|The Time of My Life|x1|Dirty Dancing
 1987|Starship|Nothing's Gonna Stop Us Now|x2|Mannequin
 1987|a-ha|The Living Daylights|x2|Der Hauch des Todes=The Living Daylights
-1987|Bob Seger|Shakedown|x3|Beverly Hills Cop II=Beverly Hills Cop 2=Beverly Hills Cop
-1987|Jevetta Steele|Calling You|x2|Out of Rosenheim=Bagdad Cafe
-1987|G Tom Mac|Cry Little Sister|x3|The Lost Boys=Lost Boys
+1987|Eric Carmen|Hungry Eyes|x1|Dirty Dancing
+1987|Patrick Swayze|She's Like the Wind|x1|Dirty Dancing
+1987|Los Lobos|La Bamba|x1|La Bamba
 1988|Éric Serra|The Big Blue Overture|x2|Im Rausch der Tiefe=Le grand bleu=The Big Blue
 1988|Ennio Morricone|Cinema Paradiso|x2|Cinema Paradiso=Nuovo Cinema Paradiso
-1988|Ira Newborn|The Naked Gun|x2|Die nackte Kanone=The Naked Gun
 1988|Danny Elfman|Main Titles|x2|Beetlejuice|Beetlejuice
 1988|Joe Hisaishi|The Path of the Wind|x2|Mein Nachbar Totoro=My Neighbor Totoro=Totoro
-1988|James Horner|Elora Danan|x3|Willow
-1988|Alan Silvestri|Valiant & Valiant|x3|Falsches Spiel mit Roger Rabbit=Who Framed Roger Rabbit=Roger Rabbit
 1988|Hans Zimmer|Leaving Wallbrook|x3|Rain Man
-1988|John Carpenter|Coming to L.A.|x3|Sie leben=They Live
 1988|The Beach Boys|Kokomo|x1|Cocktail
+1988|Bette Midler|Wind Beneath My Wings|x3|Freundinnen=Beaches
 1989|Danny Elfman|The Batman Theme|x1|Batman|Batman
-1989|Maurice Jarre|Keating's Triumph|x3|Der Club der toten Dichter=Dead Poets Society
-1989|Hans Zimmer|Driving|x3|Miss Daisy und ihr Chauffeur=Driving Miss Daisy|Driving Miss Daisy
-1989|John Williams|Scherzo for Motorcycle|x3|Indiana Jones und der letzte Kreuzzug=Indiana Jones and the Last Crusade=Indiana Jones 3=Indiana Jones
 1989|Joe Hisaishi|A Town with an Ocean View|x2|Kikis kleiner Lieferservice=Kiki's Delivery Service=Kiki
-1989|Michael Nyman|Memorial|x3|Der Koch, der Dieb, seine Frau und ihr Liebhaber=The Cook, the Thief, His Wife & Her Lover
-1989|Bobby Brown|On Our Own|x3|Ghostbusters II=Ghostbusters 2=Ghostbusters
 1989|Public Enemy|Fight the Power|x3|Do the Right Thing
 1989|Gladys Knight|Licence to Kill|x3|Lizenz zum Töten=Licence to Kill
+1989|Samuel E. Wright|Under the Sea|x1|Arielle, die Meerjungfrau=The Little Mermaid=Arielle
 1990|John Barry|The John Dunbar Theme|x1|Der mit dem Wolf tanzt=Dances with Wolves
 1990|John Williams|Somewhere in My Memory|x1|Kevin – Allein zu Haus=Home Alone=Kevin allein zu Haus
 1990|Danny Elfman|Ice Dance|x2|Edward mit den Scherenhänden=Edward Scissorhands
 1990|Basil Poledouris|Hymn to Red October|x2|Jagd auf Roter Oktober=The Hunt for Red October
-1990|Jerry Goldsmith|The Dream|x3|Total Recall=Total Recall – Die totale Erinnerung|Total Recall
-1990|Maurice Jarre|Ghost|x2|Ghost – Nachricht von Sam=Ghost=Nachricht von Sam
-1990|Ryuichi Sakamoto|The Sheltering Sky|x3|Himmel über der Wüste=The Sheltering Sky|Sheltering Sky
-1990|Éric Serra|The Dark Side of Time|x3|Nikita=La Femme Nikita
-1990|Carter Burwell|Opening Titles|x3|Miller's Crossing|Miller
 1990|John Williams|Holiday Flight|x2|Kevin – Allein zu Haus=Home Alone=Kevin allein zu Haus
 1990|Torfrock|Beinhart|x2|Werner – Beinhart!=Werner
 1990|Jon Bon Jovi|Blaze of Glory|x3|Blaze of Glory – Flammender Ruhm=Young Guns II=Young Guns 2
 1990|Maria McKee|Show Me Heaven|x2|Tage des Donners=Days of Thunder
+1990|The Righteous Brothers|Unchained Melody|x1|Ghost – Nachricht von Sam=Ghost=Nachricht von Sam
+1990|Roxette|It Must Have Been Love|x1|Pretty Woman
+1990|Roy Orbison|Oh, Pretty Woman|x1|Pretty Woman
+1990|Cher|The Shoop Shoop Song|x2|Meerjungfrauen küssen besser=Mermaids
 1991|Brad Fiedel|Main Title|x1|Terminator 2=Terminator 2 – Tag der Abrechnung=Terminator|Terminator 2
-1991|Hans Zimmer|Thunderbird|x3|Thelma & Louise=Thelma und Louise
-1991|John Williams|Prologue|x3|JFK – Tatort Dallas=JFK|JFK
-1991|Howard Shore|Main Title|x2|Das Schweigen der Lämmer=The Silence of the Lambs|Silence of the Lambs
-1991|Michael Kamen|Overture and a Prisoner of the Crusades|x2|Robin Hood – König der Diebe=Robin Hood: Prince of Thieves=Robin Hood
-1991|John Williams|The Flight to Neverland|x3|Hook
 1991|Bryan Adams|I Do It for You|x1|Robin Hood – König der Diebe=Robin Hood: Prince of Thieves=Robin Hood
 1991|Angela Lansbury|Beauty and the Beast|x1|Die Schöne und das Biest=Beauty and the Beast
-1991|MC Hammer|Addams Groove|x3|Die Addams Family=The Addams Family=Addams Family
-1992|Trevor Jones|Main Title|x2|Der letzte Mohikaner=The Last of the Mohicans|Mohicans
+1991|Guns N' Roses|You Could Be Mine|x1|Terminator 2=Terminator 2 – Tag der Abrechnung=Terminator
+1991|The Temptations|My Girl|x2|My Girl – Meine erste Liebe=My Girl
 1992|Vangelis|Conquest of Paradise|x1|1492 – Die Eroberung des Paradieses=1492: Conquest of Paradise
 1992|Wojciech Kilar|The Beginning|x2|Bram Stoker's Dracula=Dracula|Dracula
-1992|Trevor Jones|Promentory|x1|Der letzte Mohikaner=The Last of the Mohicans
-1992|Jerry Goldsmith|Main Title|x2|Basic Instinct|Basic Instinct
-1992|Danny Elfman|Birth of a Penguin|x3|Batmans Rückkehr=Batman Returns=Batman 2=Batman
-1992|Gabriel Yared|The Lover|x3|Der Liebhaber=L'Amant=The Lover
-1992|Angelo Badalamenti|Fire Walk with Me|x3|Twin Peaks – Der Film=Twin Peaks: Fire Walk with Me=Twin Peaks
-1992|Philip Glass|Music Box|x3|Candymans Fluch=Candyman
-1992|John Barry|Chaplin|x3|Chaplin
+1992|Trevor Jones|Promentory|x2|Der letzte Mohikaner=The Last of the Mohicans
 1992|Whitney Houston|I Have Nothing|x2|Bodyguard=The Bodyguard
 1992|Peabo Bryson|A Whole New World|x1|Aladdin
 1992|Boyz II Men|End of the Road|x3|Boomerang
-1992|Annie Lennox|Love Song for a Vampire|x3|Bram Stoker's Dracula=Dracula
+1992|Whitney Houston|I Will Always Love You|x1|Bodyguard=The Bodyguard
+1992|Stealers Wheel|Stuck in the Middle with You|x2|Reservoir Dogs
+1992|Robin Williams|Friend Like Me|x1|Aladdin
+1992|Queen|Bohemian Rhapsody|x2|Wayne's World
+1992|The Tango Project|Por una Cabeza|x3|Der Duft der Frauen=Scent of a Woman
+1992|Deloris & The Sisters|I Will Follow Him|x1|Sister Act
 1993|John Williams|Theme from Jurassic Park|x1|Jurassic Park
 1993|John Williams|Theme from Schindler's List|x1|Schindlers Liste=Schindler's List
 1993|Michael Nyman|The Heart Asks Pleasure First|x2|Das Piano=The Piano
 1993|Hans Zimmer|You're So Cool|x3|True Romance
 1993|John Williams|Journey to the Island|x1|Jurassic Park
-1993|Zbigniew Preisner|Song for the Unification of Europe|x3|Drei Farben: Blau=Trois couleurs: Bleu=Three Colors: Blue=Drei Farben Blau
-1993|Trevor Jones|Cliffhanger Theme|x3|Cliffhanger=Cliffhanger – Nur die Starken überleben
-1993|Randy Edelman|Dragon Theme|x3|Dragon – Die Bruce Lee Story=Dragon: The Bruce Lee Story
-1993|Patrick Doyle|Carlito's Way|x3|Carlito's Way
-1993|Hans Zimmer|The House of the Spirits|x3|Das Geisterhaus=The House of the Spirits
-1993|Danny Elfman|Overture|x3|Nightmare Before Christmas=The Nightmare Before Christmas|Nightmare Before Christmas
 1993|Bruce Springsteen|Streets of Philadelphia|x1|Philadelphia
 1993|Bryan Adams|All for Love|x2|Die drei Musketiere=The Three Musketeers
+1993|Danny Elfman|This Is Halloween|x1|Nightmare Before Christmas=The Nightmare Before Christmas
+1993|Michael Jackson|Will You Be There|x1|Free Willy=Free Willy – Ruf der Freiheit
+1993|Sonny & Cher|I Got You Babe|x2|Und täglich grüsst das Murmeltier=Groundhog Day
+1993|Jimmy Cliff|I Can See Clearly Now|x2|Cool Runnings
 1994|Alan Silvestri|Forrest Gump Suite|x1|Forrest Gump
-1994|Thomas Newman|Shawshank Redemption|x3|Die Verurteilten=The Shawshank Redemption
-1994|Luis Bacalov|Il postino|x3|Der Postmann=Il Postino=Il postino
 1994|Hans Zimmer|This Land|x1|Der König der Löwen=The Lion King
-1994|Éric Serra|Noon|x2|Léon – Der Profi=Léon=Der Profi=Leon the Professional
 1994|James Horner|The Ludlows|x2|Legenden der Leidenschaft=Legends of the Fall
 1994|Elton John|Can You Feel the Love Tonight|x1|Der König der Löwen=The Lion King
 1994|Carmen Twillie|Circle of Life|x1|Der König der Löwen=The Lion King
-1994|Billy Idol|Speed|x3|Speed
 1994|The Cure|Burn|x3|The Crow=The Crow – Die Krähe=Die Krähe
+1994|Nathan Lane|Hakuna Matata|x1|Der König der Löwen=The Lion King
+1994|Chuck Berry|You Never Can Tell|x1|Pulp Fiction
+1994|Dick Dale|Misirlou|x1|Pulp Fiction
+1994|Urge Overkill|Girl, You'll Be a Woman Soon|x2|Pulp Fiction
+1994|Wet Wet Wet|Love Is All Around|x1|Vier Hochzeiten und ein Todesfall=Four Weddings and a Funeral
+1994|Sting|Shape of My Heart|x2|Léon – Der Profi=Léon=Der Profi=Leon the Professional
 1995|James Horner|For the Love of a Princess|x1|Braveheart
-1995|Hans Zimmer|Roll Tide|x3|Crimson Tide=Crimson Tide – In tiefster Gefahr
-1995|James Horner|The Launch|x3|Apollo 13|Apollo 13
 1995|James Horner|Casper's Lullaby|x2|Casper
-1995|James Horner|Jumanji|x3|Jumanji
-1995|Kenji Kawai|Making of Cyborg|x3|Ghost in the Shell
-1995|Patrick Doyle|My Father's Favourite|x3|Sinn und Sinnlichkeit=Sense and Sensibility
-1995|John Debney|Morgan's Ride|x3|Die Piratenbraut=Cutthroat Island
-1995|A.R. Rahman|Bombay Theme|x3|Bombay
 1995|U2|Hold Me, Thrill Me, Kiss Me, Kill Me|x3|Batman Forever=Batman
 1995|Coolio|Gangsta's Paradise|x1|Dangerous Minds=Dangerous Minds – Wilde Gedanken
 1995|Tina Turner|GoldenEye|x1|GoldenEye
@@ -1542,33 +1455,23 @@ const SONGS = `#w
 1995|Vanessa Williams|Colors of the Wind|x1|Pocahontas
 1995|Antonio Banderas|Canción del Mariachi|x2|Desperado
 1995|Goran Bregović|Kalašnjikov|x2|Underground
-1995|Whitney Houston|Exhale|x3|Warten auf Mr. Right=Waiting to Exhale
-1996|David Arnold|Independence Day|x3|Independence Day
-1996|Carter Burwell|Fargo|x3|Fargo
-1996|Nick Glennie-Smith|Hummell Gets the Rockets|x3|The Rock=The Rock – Fels der Entscheidung
+1995|Seal|Kiss from a Rose|x2|Batman Forever=Batman
 1996|Randy Edelman|To the Stars|x3|Dragonheart
-1996|Gabriel Yared|The English Patient|x3|Der englische Patient=The English Patient
-1996|Craig Armstrong|Balcony Scene|x2|Romeo + Julia=Romeo + Juliet=Romeo und Julia
-1996|Marco Beltrami|Sidney's Lament|x3|Scream=Scream – Schrei!
-1996|Rachel Portman|Main Titles|x3|Emma|Emma
-1996|Jerry Goldsmith|First Contact|x3|Star Trek: Der erste Kontakt=Star Trek: First Contact=Star Trek 8=Star Trek
 1996|Danny Elfman|Mission: Impossible|x1|Mission: Impossible
-1996|Niki Reiser|Jenseits der Stille|x3|Jenseits der Stille=Beyond Silence
 1996|Des'ree|Kissing You|x2|Romeo + Julia=Romeo + Juliet=Romeo und Julia
 1996|Quad City DJ's|Space Jam|x1|Space Jam
 1996|The Wonders|That Thing You Do!|x3|That Thing You Do!
+1996|Iggy Pop|Lust for Life|x2|Trainspotting=Trainspotting – Neue Helden
+1996|Underworld|Born Slippy|x2|Trainspotting=Trainspotting – Neue Helden
+1996|The Cardigans|Lovefool|x2|Romeo + Julia=Romeo + Juliet=Romeo und Julia
+1996|Madonna|Don't Cry for Me Argentina|x1|Evita
 1997|James Horner|Hymn to the Sea|x1|Titanic
 1997|Éric Serra|The Diva Dance|x2|Das fünfte Element=The Fifth Element
 1997|Nicola Piovani|La vita è bella|x1|Das Leben ist schön=La vita è bella=Life Is Beautiful
 1997|James Horner|Southampton|x1|Titanic
 1997|James Horner|Rose|x1|Titanic|Titanic
-1997|Danny Elfman|M.I.B. Main Theme|x2|Men in Black
-1997|Basil Poledouris|Klendathu Drop|x3|Starship Troopers
 1997|Joe Hisaishi|The Legend of Ashitaka|x2|Prinzessin Mononoke=Princess Mononoke=Mononoke
 1997|Michael Nyman|The Departure|x3|Gattaca
-1997|Danny Elfman|Main Title|x3|Good Will Hunting|Good Will Hunting
-1997|John Williams|Seven Years in Tibet|x3|Sieben Jahre in Tibet=Seven Years in Tibet
-1997|Trevor Rabin|Con Air Theme|x3|Con Air
 1997|Céline Dion|My Heart Will Go On|x1|Titanic
 1997|Will Smith|Men in Black|x1|Men in Black
 1997|Sheryl Crow|Tomorrow Never Dies|x3|Der MORGEN stirbt nie=Tomorrow Never Dies
@@ -1576,55 +1479,49 @@ const SONGS = `#w
 1997|Elliott Smith|Miss Misery|x3|Good Will Hunting
 1997|Boyzone|Picture of You|x3|Bean=Bean – Der ultimative Katastrophenfilm
 1997|Michael Bolton|Go the Distance|x2|Hercules
+1997|Hot Chocolate|You Sexy Thing|x1|Ganz oder gar nicht=The Full Monty
+1997|Selig|Knockin' on Heaven's Door|x1|Knockin' on Heaven's Door
+1997|Quincy Jones|Soul Bossa Nova|x1|Austin Powers=Austin Powers – Das Schärfste, was Ihre Majestät zu bieten hat
+1997|Liz Callaway|Once Upon a December|x2|Anastasia
 1998|Hans Zimmer|Journey to the Line|x3|Der schmale Grat=The Thin Red Line
-1998|James Horner|The Ride|x3|Die Maske des Zorro=The Mask of Zorro=Zorro|Zorro
 1998|John Williams|Hymn to the Fallen|x2|Der Soldat James Ryan=Saving Private Ryan
 1998|Philip Glass|Truman Sleeps|x2|Die Truman Show=The Truman Show
 1998|Thomas Newman|That Next Place|x2|Rendezvous mit Joe Black=Meet Joe Black
 1998|Trevor Rabin|Armageddon Suite|x2|Armageddon=Armageddon – Das jüngste Gericht
-1998|Ennio Morricone|Playing Love|x3|Die Legende vom Ozeanpianisten=The Legend of 1900
-1998|Stephen Warbeck|The Beginning of the Partnership|x3|Shakespeare in Love
-1998|Eleni Karaindrou|Eternity and a Day|x3|Die Ewigkeit und ein Tag=Eternity and a Day
-1998|Lalo Schifrin|Rush Hour|x3|Rush Hour
-1998|Vladimir Cosma|Le dîner de cons|x3|Dinner für Spinner=Le Dîner de cons
 1998|Aerosmith|I Don't Want to Miss a Thing|x1|Armageddon=Armageddon – Das jüngste Gericht
 1998|Goo Goo Dolls|Iris|x1|Stadt der Engel=City of Angels
 1998|Mariah Carey|When You Believe|x2|Der Prinz von Ägypten=The Prince of Egypt
 1998|Pras|Ghetto Supastar|x3|Bulworth
+1998|Donny Osmond|I'll Make a Man Out of You|x2|Mulan
 1999|Thomas Newman|Any Other Name|x2|American Beauty
 1999|John Williams|Duel of the Fates|x1|Star Wars: Episode I – Die dunkle Bedrohung=Die dunkle Bedrohung=The Phantom Menace=Star Wars=Star Wars 1
 1999|Thomas Newman|Dead Already|x1|American Beauty
-1999|Don Davis|Trinity Infinity|x3|Matrix=The Matrix
 1999|Joe Hisaishi|Summer|x2|Kikujiros Sommer=Kikujiro|Kikujiro
-1999|Danny Elfman|Introduction|x3|Sleepy Hollow|Sleepy Hollow
-1999|James Newton Howard|The Sixth Sense|x3|The Sixth Sense=Der sechste Sinn
-1999|Gabriel Yared|Italia|x3|Der talentierte Mr. Ripley=The Talented Mr. Ripley
 1999|Air|Highschool Lover|x2|The Virgin Suicides=Verlorene Jugend
-1999|Thomas Newman|The Green Mile|x3|The Green Mile
-1999|Wojciech Kilar|Vocalise|x3|Die neun Pforten=The Ninth Gate
-1999|Jerry Goldsmith|The Sand Volcano|x3|Die Mumie=The Mummy
 1999|Phil Collins|You'll Be in My Heart|x1|Tarzan
 1999|Garbage|The World Is Not Enough|x3|Die Welt ist nicht genug=The World Is Not Enough
-1999|Madonna|Beautiful Stranger|x3|Austin Powers – Spion in geheimer Missionarsstellung=Austin Powers 2=The Spy Who Shagged Me=Austin Powers
 1999|Will Smith|Wild Wild West|x2|Wild Wild West|Willennium
 1999|Aimee Mann|Save Me|x3|Magnolia
-1999|R.E.M.|The Great Beyond|x3|Der Mondmann=Man on the Moon
 1999|Air|Playground Love|x3|The Virgin Suicides=Verlorene Jugend
+1999|Rob Dougan|Clubbed to Death|x1|Matrix=The Matrix
+1999|Pixies|Where Is My Mind?|x1|Fight Club
+1999|Elvis Costello|She|x1|Notting Hill
+1999|Ronan Keating|When You Say Nothing at All|x1|Notting Hill
+1999|Buena Vista Social Club|Chan Chan|x1|Buena Vista Social Club
+1999|Sixpence None the Richer|Kiss Me|x2|Eine wie keine=She's All That
 2000|Hans Zimmer|Now We Are Free|x1|Gladiator
 2000|Clint Mansell|Lux Aeterna|x1|Requiem for a Dream
 2000|Hans Zimmer|The Battle|x1|Gladiator|Gladiator
-2000|Hans Zimmer|Hijack|x3|Mission: Impossible 2=M:I-2=Mission: Impossible II=Mission: Impossible|Mission
-2000|Yo-Yo Ma|The Eternal Vow|x2|Tiger & Dragon=Crouching Tiger, Hidden Dragon|Crouching
 2000|Rachel Portman|Main Title|x2|Chocolat=Chocolat – Ein kleiner Biss genügt|Chocolat
-2000|John Powell|Main Titles|x2|Chicken Run=Hennen rennen|Chicken Run
-2000|Ennio Morricone|Malèna|x3|Der Zauber von Malèna=Malèna
-2000|James Newton Howard|The Egg Travels|x3|Dinosaurier=Dinosaur
 2000|Destiny's Child|Independent Women, Pt. 1|x2|3 Engel für Charlie=Charlie's Angels
 2000|Limp Bizkit|Take a Look Around|x1|Mission: Impossible 2=M:I-2=Mission: Impossible II=Mission: Impossible
 2000|LeAnn Rimes|Can't Fight the Moonlight|x1|Coyote Ugly
 2000|All Saints|Pure Shores|x2|The Beach
 2000|Aaliyah|Try Again|x3|Romeo Must Die
 2000|Faith Hill|Where Are You, Christmas?|x2|Der Grinch=The Grinch=How the Grinch Stole Christmas
+2000|Soggy Bottom Boys|I Am a Man of Constant Sorrow|x2|O Brother, Where Art Thou?=O Brother
+2000|Shigeru Umebayashi|Yumeji's Theme|x3|In the Mood for Love
+2000|Elton John|Tiny Dancer|x3|Almost Famous=Almost Famous – Fast berühmt
 2001|Howard Shore|Concerning Hobbits|x1|Der Herr der Ringe: Die Gefährten=The Lord of the Rings=Die Gefährten=Herr der Ringe
 2001|John Williams|Hedwig's Theme|x1|Harry Potter und der Stein der Weisen=Harry Potter and the Philosopher's Stone=Harry Potter=Der Stein der Weisen
 2001|Yann Tiersen|Comptine d'un autre été|x1|Die fabelhafte Welt der Amélie=Amélie=Le fabuleux destin d'Amélie Poulain
@@ -1635,17 +1532,16 @@ const SONGS = `#w
 2001|Harry Gregson-Williams|Fairytale|x1|Shrek=Shrek – Der tollkühne Held
 2001|Randy Newman|Monsters, Inc.|x1|Die Monster AG=Monsters, Inc.
 2001|Hans Zimmer|Tennessee|x2|Pearl Harbor
-2001|David Holmes|Tess|x3|Ocean's Eleven=Ocean's 11|Ocean
-2001|Angelo Badalamenti|Mulholland Drive|x3|Mulholland Drive
-2001|Alejandro Amenábar|The Others|x3|The Others
-2001|Mark Mothersbaugh|Mothersbaugh's Canon|x3|Die Royal Tenenbaums=The Royal Tenenbaums
-2001|Niki Reiser|Nirgendwo in Afrika|x3|Nirgendwo in Afrika=Nowhere in Africa
-2001|Alan Silvestri|A Gift and a Curse|x3|Die Mumie kehrt zurück=The Mummy Returns
-2001|Michael Andrews|Liquid Spear Waltz|x3|Donnie Darko
 2001|Howard Shore|The Breaking of the Fellowship|x2|Der Herr der Ringe: Die Gefährten=The Lord of the Rings=Die Gefährten=Herr der Ringe
 2001|Enya|May It Be|x1|Der Herr der Ringe: Die Gefährten=The Lord of the Rings=Die Gefährten=Herr der Ringe
 2001|Faith Hill|There You'll Be|x2|Pearl Harbor
 2001|Gabrielle|Out of Reach|x2|Bridget Jones – Schokolade zum Frühstück=Bridget Jones's Diary=Bridget Jones=Schokolade zum Frühstück
+2001|Christina Aguilera|Lady Marmalade|x1|Moulin Rouge
+2001|Ewan McGregor|Your Song|x2|Moulin Rouge
+2001|Nicole Kidman|Come What May|x2|Moulin Rouge|Moulin Rouge
+2001|Smash Mouth|All Star|x1|Shrek=Shrek – Der tollkühne Held
+2001|Rufus Wainwright|Hallelujah|x2|Shrek=Shrek – Der tollkühne Held
+2001|Gary Jules|Mad World|x2|Donnie Darko
 2002|John Williams|Catch Me If You Can|x2|Catch Me If You Can
 2002|John Murphy|In the House - In a Heartbeat|x2|28 Days Later
 2002|Howard Shore|The Riders of Rohan|x1|Der Herr der Ringe: Die zwei Türme=The Two Towers=Die zwei Türme=Herr der Ringe=The Lord of the Rings=Herr der Ringe 2
@@ -1653,164 +1549,130 @@ const SONGS = `#w
 2002|Danny Elfman|Main Title|x2|Spider-Man=Spiderman|Spider-Man
 2002|Philip Glass|Morning Passages|x3|The Hours=The Hours – Von Ewigkeit zu Ewigkeit
 2002|John Williams|Fawkes the Phoenix|x2|Harry Potter und die Kammer des Schreckens=Harry Potter and the Chamber of Secrets=Harry Potter=Harry Potter 2=Die Kammer des Schreckens
-2002|Tan Dun|Hero: Overture|x3|Hero
-2002|Hans Zimmer|Run Free|x3|Spirit – Der wilde Mustang=Spirit: Stallion of the Cimarron=Spirit
-2002|Thomas Newman|Road to Perdition|x3|Road to Perdition
-2002|James Newton Howard|Main Titles|x3|Signs=Signs – Zeichen|Signs
+2002|Hans Zimmer|Run Free|x2|Spirit – Der wilde Mustang=Spirit: Stallion of the Cimarron=Spirit
 2002|Alberto Iglesias|Hable con ella|x3|Sprich mit ihr=Hable con ella=Talk to Her
 2002|Eminem|Lose Yourself|x1|8 Mile
 2002|Madonna|Die Another Day|x2|Stirb an einem anderen Tag=Die Another Day
 2002|Chad Kroeger|Hero|x1|Spider-Man=Spiderman
 2002|Emilíana Torrini|Gollum's Song|x3|Der Herr der Ringe: Die zwei Türme=The Two Towers=Die zwei Türme=Herr der Ringe=The Lord of the Rings=Herr der Ringe 2
 2002|Bryan Adams|Here I Am|x2|Spirit – Der wilde Mustang=Spirit: Stallion of the Cimarron=Spirit
+2002|Catherine Zeta-Jones|All That Jazz|x1|Chicago
+2002|Moby|Extreme Ways|x2|Die Bourne Identität=The Bourne Identity=Bourne
 2003|Klaus Badelt|He's a Pirate|x1|Fluch der Karibik=Pirates of the Caribbean
 2003|Craig Armstrong|Glasgow Love Theme|x2|Tatsächlich... Liebe=Love Actually
 2003|Yann Tiersen|Summer 78|x1|Good Bye, Lenin!
-2003|Hans Zimmer|A Way of Life|x3|Last Samurai=The Last Samurai
+2003|Hans Zimmer|A Way of Life|x2|Last Samurai=The Last Samurai
 2003|Howard Shore|Minas Tirith|x1|Der Herr der Ringe: Die Rückkehr des Königs=The Return of the King=Die Rückkehr des Königs=Herr der Ringe=The Lord of the Rings=Herr der Ringe 3
 2003|Klaus Badelt|The Black Pearl|x1|Fluch der Karibik=Pirates of the Caribbean
 2003|Thomas Newman|Nemo Egg|x2|Findet Nemo=Finding Nemo
-2003|Don Davis|Neodämmerung|x3|Matrix Revolutions=The Matrix Revolutions=Matrix 3=Matrix
-2003|Alexandre Desplat|Girl with a Pearl Earring|x3|Das Mädchen mit dem Perlenohrring=Girl with a Pearl Earring
-2003|Danny Elfman|Sandra's Theme|x3|Big Fish
-2003|John Ottman|Suite from X2|x3|X-Men 2=X2
 2003|John Debney|Main Title|x3|Buddy – Der Weihnachtself=Elf=Buddy=Der Weihnachtself|Elf
 2003|Annie Lennox|Into the West|x2|Der Herr der Ringe: Die Rückkehr des Königs=The Return of the King=Die Rückkehr des Königs=Herr der Ringe=The Lord of the Rings=Herr der Ringe 3
-2003|Murphy Lee|Shake Ya Tailfeather|x3|Bad Boys II=Bad Boys 2=Bad Boys
 2003|Ludacris|Act a Fool|x3|2 Fast 2 Furious=Fast and Furious 2
+2003|Billy Mack|Christmas Is All Around|x1|Tatsächlich... Liebe=Love Actually
+2003|Nancy Sinatra|Bang Bang|x1|Kill Bill: Vol. 1=Kill Bill=Kill Bill 1
+2003|Tomoyasu Hotei|Battle Without Honor or Humanity|x1|Kill Bill: Vol. 1=Kill Bill=Kill Bill 1
+2003|The 5.6.7.8's|Woo Hoo|x2|Kill Bill: Vol. 1=Kill Bill=Kill Bill 1
 2004|Bruno Coulais|Vois sur ton chemin|x1|Die Kinder des Monsieur Mathieu=Les Choristes
 2004|Michael Giacchino|The Incredits|x2|Die Unglaublichen=The Incredibles=The Incredibles – Die Unglaublichen
 2004|Charlie Clouser|Hello Zepp|x2|Saw
 2004|Joe Hisaishi|Merry-Go-Round of Life|x2|Das wandelnde Schloss=Howl's Moving Castle
 2004|John Williams|A Window to the Past|x2|Harry Potter und der Gefangene von Askaban=Harry Potter and the Prisoner of Azkaban=Harry Potter=Harry Potter 3=Der Gefangene von Askaban
-2004|John Debney|Resurrection|x2|Die Passion Christi=The Passion of the Christ|Passion
 2004|Jon Brion|Theme|x3|Vergiss mein nicht!=Eternal Sunshine of the Spotless Mind|Eternal Sunshine
-2004|Jan A.P. Kaczmarek|The Park|x3|Wenn Träume fliegen lernen=Finding Neverland|Neverland
 2004|Harald Kloser|The Day After Tomorrow|x3|The Day After Tomorrow
-2004|Trevor Rabin|National Treasure|x3|Das Vermächtnis der Tempelritter=National Treasure
-2004|Shigeru Umebayashi|2046|x3|2046
-2004|John Williams|The Tale of Viktor Navorski|x3|Terminal=The Terminal
 2004|Alan Silvestri|Suite from The Polar Express|x2|Der Polarexpress=The Polar Express
 2004|Counting Crows|Accidentally in Love|x1|Shrek 2=Shrek 2 – Der tollkühne Held kehrt zurück=Shrek
-2004|Josh Groban|Remember|x3|Troja=Troy
-2004|Dashboard Confessional|Vindicated|x3|Spider-Man 2=Spider-Man
 2004|Josh Groban|Believe|x2|Der Polarexpress=The Polar Express
 2004|Stefan Raab|Space Taxi|x1|(T)Raumschiff Surprise – Periode 1=Traumschiff Surprise=Raumschiff Surprise
-2004|Mick Jagger|Old Habits Die Hard|x3|Alfie
+2004|Emmy Rossum|The Phantom of the Opera|x1|Das Phantom der Oper=The Phantom of the Opera
 2005|Jean-Yves Thibaudet|Dawn|x2|Stolz und Vorurteil=Pride & Prejudice|Pride
 2005|Gustavo Santaolalla|The Wings|x2|Brokeback Mountain
 2005|John Williams|Battle of the Heroes|x2|Star Wars: Episode III – Die Rache der Sith=Die Rache der Sith=Revenge of the Sith=Star Wars=Star Wars 3=Star Wars Episode 3
-2005|Danny Elfman|Victor's Piano Solo|x3|Corpse Bride=Corpse Bride – Hochzeit mit einer Leiche
 2005|Patrick Doyle|Harry in Winter|x2|Harry Potter und der Feuerkelch=Harry Potter and the Goblet of Fire=Harry Potter=Harry Potter 4=Der Feuerkelch
 2005|John Williams|Sayuri's Theme|x3|Die Geisha=Memoirs of a Geisha
 2005|James Newton Howard|Molossus|x2|Batman Begins=Batman
-2005|Harry Gregson-Williams|The Battle|x3|Die Chroniken von Narnia=The Chronicles of Narnia=Narnia|Narnia
+2005|Harry Gregson-Williams|The Battle|x2|Die Chroniken von Narnia=The Chronicles of Narnia=Narnia|Narnia
 2005|Steve Jablonsky|My Name Is Lincoln|x2|Die Insel=The Island
 2005|Danny Elfman|Main Titles|x2|Charlie und die Schokoladenfabrik=Charlie and the Chocolate Factory|Chocolate Factory
-2005|Julian Nott|Wallace & Gromit|x2|Wallace & Gromit – Auf der Jagd nach dem Riesenkaninchen=Wallace & Gromit: The Curse of the Were-Rabbit=Wallace & Gromit
+2005|Reel 2 Real|I Like to Move It|x1|Madagascar
 2006|Hans Zimmer|Chevaliers de Sangreal|x2|The Da Vinci Code – Sakrileg=The Da Vinci Code=Sakrileg=Da Vinci Code
 2006|Javier Navarrete|Long, Long Time Ago|x3|Pans Labyrinth=Pan's Labyrinth=El laberinto del fauno
 2006|Hans Zimmer|Maestro|x2|Liebe braucht keine Ferien=The Holiday
 2006|Hans Zimmer|Davy Jones|x2|Pirates of the Caribbean – Fluch der Karibik 2=Fluch der Karibik 2=Fluch der Karibik=Dead Man's Chest
-2006|DeVotchKa|The Winner Is|x3|Little Miss Sunshine
+2006|DeVotchKa|The Winner Is|x2|Little Miss Sunshine
 2006|Clint Mansell|Death Is the Road to Awe|x3|The Fountain
-2006|Howard Shore|Cops or Criminals|x3|Departed – Unter Feinden=The Departed
-2006|Alexandre Desplat|The Queen|x3|Die Queen=The Queen
-2006|Alan Silvestri|Night at the Museum|x3|Nachts im Museum=Night at the Museum
-2006|Philip Glass|The Illusionist|x3|The Illusionist
 2006|Chris Cornell|You Know My Name|x1|Casino Royale
+2006|Beyoncé|Listen|x2|Dreamgirls
+2006|KT Tunstall|Suddenly I See|x2|Der Teufel trägt Prada=The Devil Wears Prada
+2006|Rascal Flatts|Life Is a Highway|x2|Cars
+2006|Teriyaki Boyz|Tokyo Drift|x1|The Fast and the Furious: Tokyo Drift=Tokyo Drift=Fast and Furious 3=Fast and Furious
+2006|Dropkick Murphys|I'm Shipping Up to Boston|x2|Departed – Unter Feinden=The Departed
 2007|Steve Jablonsky|Arrival to Earth|x2|Transformers
 2007|Hans Zimmer|One Day|x2|Pirates of the Caribbean – Am Ende der Welt=Fluch der Karibik 3=Fluch der Karibik=At World's End=Am Ende der Welt
-2007|Tyler Bates|Returns a King|x3|300
-2007|Dario Marianelli|Briony|x2|Abbitte=Atonement
-2007|Nicholas Hooper|Fireworks|x3|Harry Potter und der Orden des Phönix=Harry Potter and the Order of the Phoenix=Harry Potter=Harry Potter 5=Der Orden des Phönix
-2007|Hans Zimmer|Simpsons Theme|x1|Die Simpsons – Der Film=The Simpsons Movie=Simpsons
-2007|Nick Cave|Song for Bob|x3|Die Ermordung des Jesse James durch den Feigling Robert Ford=The Assassination of Jesse James by the Coward Robert Ford=Jesse James
-2007|Jonny Greenwood|Open Spaces|x3|There Will Be Blood
+2007|Nicholas Hooper|Fireworks|x2|Harry Potter und der Orden des Phönix=Harry Potter and the Order of the Phoenix=Harry Potter=Harry Potter 5=Der Orden des Phönix
+2007|Hans Zimmer|Simpsons Theme|x2|Die Simpsons – Der Film=The Simpsons Movie=Simpsons
 2007|Michael Giacchino|Ratatouille Main Theme|x2|Ratatouille
-2007|James Newton Howard|My Name Is Robert Neville|x3|I Am Legend
-2007|Alexandre Desplat|Wong Chia Chi's Theme|x3|Gefahr und Begierde=Lust, Caution
-2007|Ilan Eshkeri|Coronation|x3|Der Sternwanderer=Stardust
 2007|Hans Zimmer|Drink Up Me Hearties|x2|Pirates of the Caribbean – Am Ende der Welt=Fluch der Karibik 3=Fluch der Karibik=At World's End=Am Ende der Welt
 2007|Glen Hansard|Falling Slowly|x2|Once
 2007|Eddie Vedder|Guaranteed|x3|Into the Wild
-2007|Camille|Le Festin|x2|Ratatouille
-2007|Hugh Grant|PoP! Goes My Heart|x2|Mitten ins Herz=Music and Lyrics=Mitten ins Herz – Ein Song für dich
+2007|Eddie Vedder|Society|x2|Into the Wild
+2007|Linkin Park|What I've Done|x1|Transformers
+2007|Hans Zimmer|Spider Pig|x1|Die Simpsons – Der Film=The Simpsons Movie=Simpsons
+2007|Nikki Blonsky|Good Morning Baltimore|x2|Hairspray
+2007|OneRepublic|Apologize|x2|Keinohrhasen
 2008|Carter Burwell|Bella's Lullaby|x1|Twilight – Biss zum Morgengrauen=Twilight=Biss zum Morgengrauen
 2008|Hans Zimmer|Why So Serious?|x2|The Dark Knight=Batman
-2008|Thomas Newman|Define Dancing|x3|WALL-E=WALL-E – Der Letzte räumt die Erde auf
 2008|Hans Zimmer|A Dark Knight|x1|The Dark Knight=Batman
 2008|Hans Zimmer|Oogway Ascends|x2|Kung Fu Panda
-2008|A.R. Rahman|Mausam & Escape|x3|Slumdog Millionär=Slumdog Millionaire
-2008|Philippe Rombi|Bienvenue chez les Ch'tis|x2|Willkommen bei den Sch'tis=Bienvenue chez les Ch'tis
-2008|Alexandre Desplat|Postcards|x3|Der seltsame Fall des Benjamin Button=The Curious Case of Benjamin Button=Benjamin Button
-2008|Johan Söderqvist|Eli's Theme|x3|So finster die Nacht=Let the Right One In
-2008|Max Richter|The Haunted Ocean|x3|Waltz with Bashir
-2008|Joe Hisaishi|Deep Sea Pastures|x3|Ponyo=Ponyo – Das grosse Abenteuer am Meer
 2008|A.R. Rahman|Jai Ho|x1|Slumdog Millionär=Slumdog Millionaire
-2008|Bruce Springsteen|The Wrestler|x3|The Wrestler=The Wrestler – Ruhm, Liebe, Schmerz
 2008|Jack White|Another Way to Die|x2|Ein Quantum Trost=Quantum of Solace
 2008|Paramore|Decode|x2|Twilight – Biss zum Morgengrauen=Twilight=Biss zum Morgengrauen
 2008|Paul Kalkbrenner|Sky and Sand|x1|Berlin Calling
+2008|M.I.A.|Paper Planes|x2|Slumdog Millionär=Slumdog Millionaire
+2008|Meryl Streep|Mamma Mia|x1|Mamma Mia!=Mamma Mia! Der Film
+2008|Dominic Cooper|Lay All Your Love on Me|x1|Mamma Mia!=Mamma Mia! Der Film
+2008|Muse|Supermassive Black Hole|x1|Twilight – Biss zum Morgengrauen=Twilight=Biss zum Morgengrauen
+2008|Cee-Lo|Kung Fu Fighting|x1|Kung Fu Panda
 2009|Michael Giacchino|Married Life|x1|Oben=Up
 2009|Hans Zimmer|Discombobulate|x2|Sherlock Holmes
-2009|Michael Giacchino|Enterprising Young Men|x3|Star Trek
 2009|James Horner|Jake's First Flight|x2|Avatar=Avatar – Aufbruch nach Pandora
 2009|Hans Zimmer|160 BPM|x2|Illuminati=Angels & Demons
 2009|Nicholas Hooper|Dumbledore's Farewell|x2|Harry Potter und der Halbblutprinz=Harry Potter and the Half-Blood Prince=Harry Potter=Harry Potter 6=Der Halbblutprinz
-2009|Clint Mansell|Welcome to Lunar Industries|x3|Moon
 2009|Alexandre Desplat|The Meadow|x2|New Moon – Biss zur Mittagsstunde=New Moon=Twilight 2=Twilight=Biss zur Mittagsstunde
-2009|Alexandre Desplat|Mr. Fox in the Fields|x3|Der fantastische Mr. Fox=Fantastic Mr. Fox
-2009|Steve Jablonsky|Prime|x3|Transformers – Die Rache=Transformers: Revenge of the Fallen=Transformers 2=Transformers|Revenge of the Fallen
-2009|Bruno Coulais|Coraline|x3|Coraline
 2009|Leona Lewis|I See You|x1|Avatar=Avatar – Aufbruch nach Pandora
-2009|Karen O|All Is Love|x3|Wo die wilden Kerle wohnen=Where the Wild Things Are
 2009|Miley Cyrus|The Climb|x2|Hannah Montana – Der Film=Hannah Montana: The Movie=Hannah Montana
+2009|The Temper Trap|Sweet Disposition|x2|(500) Days of Summer=500 Days of Summer
 2010|Hans Zimmer|Time|x1|Inception
 2010|Trent Reznor|Hand Covers Bruise|x3|The Social Network=Social Network
 2010|Daft Punk|Derezzed|x2|Tron: Legacy=Tron
-2010|Clint Mansell|A Swan Is Born|x3|Black Swan
 2010|John Powell|Test Drive|x2|Drachenzähmen leicht gemacht=How to Train Your Dragon
 2010|Alexandre Desplat|Obliviate|x3|Harry Potter und die Heiligtümer des Todes – Teil 1=Harry Potter and the Deathly Hallows=Harry Potter=Die Heiligtümer des Todes=Harry Potter 7
 2010|Hans Zimmer|Dream Is Collapsing|x1|Inception
 2010|Danny Elfman|Alice's Theme|x2|Alice im Wunderland=Alice in Wonderland
-2010|Alexandre Desplat|Lionel and Bertie|x3|The King's Speech=The King's Speech – Die Rede des Königs
 2010|Alan Menken|Kingdom Dance|x2|Rapunzel – Neu verföhnt=Tangled=Rapunzel
-2010|Joseph Bishara|Insidious|x3|Insidious
-2010|Carter Burwell|The Wicked Flee|x3|True Grit
 2010|John Powell|Romantic Flight|x2|Drachenzähmen leicht gemacht=How to Train Your Dragon
 2010|Avril Lavigne|Alice|x3|Alice im Wunderland=Alice in Wonderland
-2010|Eddie Vedder|Better Days|x3|Eat Pray Love
 2010|Muse|Neutron Star Collision|x3|Eclipse – Biss zum Abendrot=Eclipse=Biss zum Abendrot=Twilight 3=Twilight
 2010|Justin Bieber|Never Say Never|x3|Karate Kid=The Karate Kid
+2010|Christina Aguilera|Show Me How You Burlesque|x3|Burlesque
+2010|Mandy Moore|I See the Light|x1|Rapunzel – Neu verföhnt=Tangled=Rapunzel
 2011|Alexandre Desplat|Lily's Theme|x2|Harry Potter und die Heiligtümer des Todes – Teil 2=Harry Potter and the Deathly Hallows=Harry Potter=Die Heiligtümer des Todes=Harry Potter 8
-2011|Cliff Martinez|Bride of Deluxe|x3|Drive
-2011|Patrick Doyle|Sons of Odin|x3|Thor
 2011|Henry Jackman|First Class|x3|X-Men: Erste Entscheidung=X-Men: First Class
-2011|Alan Silvestri|Captain America March|x3|Captain America: The First Avenger=Captain America
-2011|John Williams|The Adventures of Tintin|x3|Die Abenteuer von Tim und Struppi – Das Geheimnis der Einhorn=The Adventures of Tintin=Tim und Struppi
-2011|Alberto Iglesias|George Smiley|x3|Dame, König, As, Spion=Tinker Tailor Soldier Spy
-2011|Howard Shore|The Thief|x3|Hugo Cabret=Hugo|Hugo
-2011|Hans Zimmer|Mermaids|x3|Pirates of the Caribbean – Fremde Gezeiten=Pirates of the Caribbean: On Stranger Tides=Fluch der Karibik 4=Fluch der Karibik|Stranger Tides
-2011|Brian Tyler|Fast Five|x3|Fast & Furious Five=Fast Five=Fast and Furious 5=Fast and Furious
 2011|Christina Perri|A Thousand Years|x1|Breaking Dawn – Biss zum Ende der Nacht=Breaking Dawn=Biss zum Ende der Nacht=Twilight 4=Twilight
 2011|Bruno Mars|It Will Rain|x2|Breaking Dawn – Biss zum Ende der Nacht=Breaking Dawn=Biss zum Ende der Nacht=Twilight 4=Twilight
+2011|Kavinsky|Nightcall|x2|Drive
+2011|College|A Real Hero|x2|Drive
+2011|Ludovico Einaudi|Una mattina|x1|Ziemlich beste Freunde=Intouchables=The Intouchables
+2011|Earth, Wind & Fire|September|x2|Ziemlich beste Freunde=Intouchables=The Intouchables
+2011|Don Omar|Danza Kuduro|x1|Fast & Furious Five=Fast Five=Fast and Furious 5=Fast and Furious
 2012|Alan Silvestri|The Avengers|x1|The Avengers=Marvel's The Avengers=Avengers
-2012|Hans Zimmer|Gotham's Reckoning|x3|The Dark Knight Rises=Batman
-2012|Tom Tykwer|Cloud Atlas|x3|Cloud Atlas=Der Wolkenatlas
 2012|Howard Shore|Over Hill|x2|Der Hobbit – Eine unerwartete Reise=The Hobbit: An Unexpected Journey=Der Hobbit=The Hobbit=Eine unerwartete Reise
-2012|Thomas Newman|Grand Bazaar, Istanbul|x3|Skyfall
-2012|Dan Romer|Once There Was a Hushpuppy|x3|Beasts of the Southern Wild
-2012|James Horner|Main Title|x3|The Amazing Spider-Man=Spider-Man|Amazing Spider-Man
-2012|Dario Marianelli|Dance with Me|x3|Anna Karenina
-2012|Henry Jackman|Wreck-It Ralph|x3|Ralph reicht's=Wreck-It Ralph
 2012|Adele|Skyfall|x1|Skyfall
 2012|Taylor Swift|Safe & Sound|x2|Die Tribute von Panem – The Hunger Games=The Hunger Games=Die Tribute von Panem=Panem
-2012|Julie Fowlis|Touch the Sky|x3|Merida – Legende der Highlands=Brave=Merida
+2012|Anne Hathaway|I Dreamed a Dream|x1|Les Misérables
+2012|Richard Armitage|Misty Mountains|x1|Der Hobbit – Eine unerwartete Reise=The Hobbit: An Unexpected Journey=Der Hobbit=The Hobbit=Eine unerwartete Reise
+2012|Anna Kendrick|Cups|x1|Pitch Perfect
 2013|Hans Zimmer|Flight|x2|Man of Steel=Superman
-2013|Hans Zimmer|Solomon|x3|12 Years a Slave
 2013|Hans Zimmer|Lost but Won|x2|Rush=Rush – Alles für den Sieg
-2013|Brian Tyler|Now You See Me|x3|Die Unfassbaren=Now You See Me=Die Unfassbaren – Now You See Me
 2013|Christophe Beck|Vuelie|x2|Die Eiskönigin – Völlig unverfroren=Frozen=Die Eiskönigin=Eiskönigin
 2013|Ramin Djawadi|Pacific Rim|x2|Pacific Rim
 2013|Steven Price|Gravity|x3|Gravity|Gravity
@@ -1818,66 +1680,47 @@ const SONGS = `#w
 2013|Brian Tyler|Iron Man 3|x2|Iron Man 3=Iron Man
 2013|M83|StarWaves|x3|Oblivion
 2013|Joe Hisaishi|A Journey|x3|Wie der Wind sich hebt=The Wind Rises|Wind Rises
-2013|Jóhann Jóhannsson|The Candlelight Vigil|x3|Prisoners
-2013|Mica Levi|Love|x3|Under the Skin|Under the Skin
-2013|Annette Focks|Ostwind|x3|Ostwind=Ostwind – Zusammen sind wir frei
 2013|Lana Del Rey|Young and Beautiful|x1|Der grosse Gatsby=The Great Gatsby
 2013|Pharrell Williams|Happy|x1|Ich – Einfach unverbesserlich 2=Despicable Me 2=Einfach unverbesserlich=Despicable Me
 2013|Ed Sheeran|I See Fire|x1|Der Hobbit – Smaugs Einöde=The Hobbit: The Desolation of Smaug=Der Hobbit=The Hobbit=Smaugs Einöde=Der Hobbit 2
 2013|Coldplay|Atlas|x3|Die Tribute von Panem – Catching Fire=Catching Fire=Die Tribute von Panem 2=Die Tribute von Panem=Panem
-2013|Karen O|The Moon Song|x3|Her
 2013|Adam Levine|Lost Stars|x2|Can a Song Save Your Life?=Begin Again
+2013|Idina Menzel|Let It Go|x1|Die Eiskönigin – Völlig unverfroren=Frozen=Die Eiskönigin=Eiskönigin
+2013|Kristen Bell|Do You Want to Build a Snowman?|x1|Die Eiskönigin – Völlig unverfroren=Frozen=Die Eiskönigin=Eiskönigin
 2014|Hans Zimmer|Cornfield Chase|x1|Interstellar
 2014|Hans Zimmer|No Time for Caution|x2|Interstellar
-2014|Alexandre Desplat|Mr. Moustafa|x3|Grand Budapest Hotel=The Grand Budapest Hotel
 2014|Alexandre Desplat|The Imitation Game|x3|The Imitation Game=The Imitation Game – Ein streng geheimes Leben
 2014|Hans Zimmer|Mountains|x1|Interstellar
 2014|Justin Hurwitz|Overture|x3|Whiplash|Whiplash
 2014|John Paesano|The Maze Runner|x3|Maze Runner – Die Auserwählten im Labyrinth=The Maze Runner=Maze Runner
-2014|Tyler Bates|The Ballad of the Nova Corps|x3|Guardians of the Galaxy
-2014|Jóhann Jóhannsson|A Model of the Universe|x3|Die Entdeckung der Unendlichkeit=The Theory of Everything
-2014|Trent Reznor|Sugar Storm|x3|Gone Girl=Gone Girl – Das perfekte Opfer
-2014|Disasterpeace|Title|x3|It Follows|It Follows
-2014|Alexandre Desplat|Godzilla!|x3|Godzilla
-2014|James Newton Howard|Maleficent Suite|x3|Maleficent=Maleficent – Die dunkle Fee
 2014|James Newton Howard|The Hanging Tree|x1|Die Tribute von Panem – Mockingjay Teil 1=Mockingjay=Die Tribute von Panem 3=Die Tribute von Panem=Panem
 2014|Ed Sheeran|All of the Stars|x2|Das Schicksal ist ein mieser Verräter=The Fault in Our Stars
 2014|Tegan and Sara|Everything Is AWESOME!!!|x1|The LEGO Movie=Lego Movie
 2014|Fall Out Boy|Immortals|x2|Baymax – Riesiges Robowabohu=Big Hero 6=Baymax
 2014|Billy Boyd|The Last Goodbye|x2|Der Hobbit – Die Schlacht der Fünf Heere=The Hobbit: The Battle of the Five Armies=Der Hobbit=The Hobbit=Die Schlacht der fünf Heere=Der Hobbit 3
 2014|Imagine Dragons|Battle Cry|x3|Transformers: Ära des Untergangs=Transformers: Age of Extinction=Transformers 4=Transformers
+2014|Redbone|Come and Get Your Love|x1|Guardians of the Galaxy
+2014|Blue Swede|Hooked on a Feeling|x1|Guardians of the Galaxy
+2014|Lana Del Rey|Once Upon a Dream|x2|Maleficent=Maleficent – Die dunkle Fee
+2014|Charli XCX|Boom Clap|x2|Das Schicksal ist ein mieser Verräter=The Fault in Our Stars
+2014|John Wasson|Caravan|x2|Whiplash
 2015|Junkie XL|Brothers in Arms|x3|Mad Max: Fury Road=Mad Max=Fury Road=Mad Max 4
 2015|John Williams|Rey's Theme|x2|Star Wars: Das Erwachen der Macht=The Force Awakens=Das Erwachen der Macht=Star Wars=Star Wars 7=Star Wars Episode 7
-2015|Jóhann Jóhannsson|The Beast|x3|Sicario
 2015|Michael Giacchino|Bundle of Joy|x3|Alles steht Kopf=Inside Out
 2015|Ryuichi Sakamoto|The Revenant Main Theme|x3|The Revenant=The Revenant – Der Rückkehrer
-2015|Ennio Morricone|L'ultima diligenza di Red Rock|x3|The Hateful Eight
 2015|Michael Giacchino|Welcome to Jurassic World|x2|Jurassic World
-2015|Christophe Beck|Theme from Ant-Man|x3|Ant-Man
-2015|Ludwig Göransson|If I Fight, You Fight|x3|Creed=Creed – Rocky's Legacy
-2015|Carter Burwell|Opening|x3|Carol|Carol
 2015|Alexandre Desplat|The Danish Girl|x3|The Danish Girl
-2015|Danny Elfman|Ana and Christian|x3|Fifty Shades of Grey=50 Shades of Grey
-2015|Niki Reiser|Heidi and the Alpoehi|x3|Heidi
-2015|Daniel Pemberton|Out of the Garage|x3|Codename U.N.C.L.E.=The Man from U.N.C.L.E.
 2015|Wiz Khalifa|See You Again|x1|Fast & Furious 7=Furious 7=Fast and Furious
 2015|Ellie Goulding|Love Me Like You Do|x1|Fifty Shades of Grey=50 Shades of Grey
 2015|The Weeknd|Earned It|x1|Fifty Shades of Grey=50 Shades of Grey
 2015|Sam Smith|Writing's on the Wall|x1|Spectre
-2015|Eminem|Phenomenal|x3|Southpaw
 2015|Jessie J|Flashlight|x2|Pitch Perfect 2=Pitch Perfect
 2015|Meghan Trainor|Better When I'm Dancin'|x3|Die Peanuts – Der Film=The Peanuts Movie=Peanuts
 2016|Justin Hurwitz|Mia & Sebastian's Theme|x1|La La Land
 2016|James Newton Howard|Main Titles|x2|Phantastische Tierwesen und wo sie zu finden sind=Fantastic Beasts and Where to Find Them=Phantastische Tierwesen|Fantastic Beasts
-2016|Michael Giacchino|Jyn Erso|x3|Rogue One: A Star Wars Story=Rogue One=Star Wars
 2016|Nicholas Britell|The Middle of the World|x3|Moonlight
-2016|Junkie XL|Maximum Effort|x3|Deadpool
 2016|Dustin O'Halloran|Lion Theme|x3|Lion=Lion – Der lange Weg nach Hause
-2016|Jóhann Jóhannsson|Heptapod B|x3|Arrival
-2016|Michael Giacchino|The Master of the Mystic|x3|Doctor Strange
 2016|Justin Hurwitz|Epilogue|x2|La La Land|La La Land
-2016|Hans Zimmer|Beautiful Lie|x3|Batman v Superman: Dawn of Justice=Batman v Superman
-2016|Thomas Newman|The Starship Avalon|x3|Passengers
 2016|Twenty One Pilots|Heathens|x1|Suicide Squad
 2016|Justin Timberlake|Can't Stop the Feeling!|x1|Trolls
 2016|Shakira|Try Everything|x1|Zoomania=Zootopia
@@ -1886,24 +1729,26 @@ const SONGS = `#w
 2016|Bibi und Tina|Mädchen gegen Jungs|x2|Bibi & Tina: Mädchen gegen Jungs=Bibi & Tina=Mädchen gegen Jungs=Bibi und Tina 3
 2016|Stevie Wonder|Faith|x3|Sing
 2016|Sia|Never Give Up|x3|Lion=Lion – Der lange Weg nach Hause
-2017|Hans Zimmer|Supermarine|x3|Dunkirk
-2017|Alexandre Desplat|The Shape of Water|x3|Shape of Water – Das Flüstern des Wassers=The Shape of Water=Shape of Water
+2016|Ryan Gosling|City of Stars|x1|La La Land
+2016|Auli'i Cravalho|How Far I'll Go|x1|Vaiana=Moana=Vaiana – Das Paradies hat einen Haken
+2016|Dwayne Johnson|You're Welcome|x1|Vaiana=Moana=Vaiana – Das Paradies hat einen Haken
+2016|DMX|X Gon' Give It to Ya|x1|Deadpool
 2017|Hans Zimmer|2049|x3|Blade Runner 2049=Blade Runner 2
 2017|Rupert Gregson-Williams|Wonder Woman's Wrath|x2|Wonder Woman
 2017|Mark Mothersbaugh|Thor: Ragnarok|x2|Thor: Tag der Entscheidung=Thor: Ragnarok=Thor 3=Thor
-2017|Benjamin Wallfisch|Every 27 Years|x3|Es=It
 2017|Jonny Greenwood|House of Woodcock|x3|Der seidene Faden=Phantom Thread
-2017|Carter Burwell|Mildred Goes to War|x3|Three Billboards Outside Ebbing, Missouri=Three Billboards
 2017|Patrick Doyle|Justice|x3|Mord im Orient-Express=Murder on the Orient Express|Orient Express
 2017|ZAYN|I Don't Wanna Live Forever|x2|Fifty Shades of Grey – Gefährliche Liebe=Fifty Shades Darker=Fifty Shades of Grey 2=Fifty Shades of Grey=Gefährliche Liebe
 2017|Sufjan Stevens|Mystery of Love|x2|Call Me by Your Name|Call Me by Your Name
 2017|Miguel|Remember Me|x1|Coco=Coco – Lebendiger als das Leben!
+2017|Hugh Jackman|The Greatest Show|x1|Greatest Showman=The Greatest Showman
+2017|Keala Settle|This Is Me|x1|Greatest Showman=The Greatest Showman
+2017|Zac Efron|Rewrite the Stars|x1|Greatest Showman=The Greatest Showman
+2017|Led Zeppelin|Immigrant Song|x2|Thor: Tag der Entscheidung=Thor: Ragnarok=Thor 3=Thor
+2017|Electric Light Orchestra|Mr. Blue Sky|x2|Guardians of the Galaxy Vol. 2=Guardians of the Galaxy 2=Guardians of the Galaxy
 2018|Ludwig Göransson|Wakanda|x3|Black Panther
 2018|Justin Hurwitz|The Landing|x3|Aufbruch zum Mond=First Man
-2018|Lorne Balfe|A Storm Is Coming|x3|Mission: Impossible – Fallout=Mission: Impossible 6=Mission: Impossible
-2018|John Williams|The Adventures of Han|x3|Solo: A Star Wars Story=Solo=Star Wars|Solo
-2018|Nicholas Britell|Agape|x3|Beale Street=If Beale Street Could Talk
-2018|Colin Stetson|Reborn|x3|Hereditary=Hereditary – Das Vermächtnis
+2018|Nicholas Britell|Agape|x2|Beale Street=If Beale Street Could Talk
 2018|Alan Silvestri|Infinity War|x2|Avengers: Infinity War=Avengers 3=Avengers
 2018|Lady Gaga|Shallow|x1|A Star Is Born
 2018|Post Malone|Sunflower|x1|Spider-Man: A New Universe=Spider-Man: Into the Spider-Verse=Spider-Man
@@ -1912,70 +1757,65 @@ const SONGS = `#w
 2018|Céline Dion|Ashes|x2|Deadpool 2=Deadpool
 2018|Eminem|Venom|x2|Venom
 2018|Imagine Dragons|Zero|x3|Chaos im Netz=Ralph Breaks the Internet=Ralph reichts 2=Wreck-It Ralph 2
+2018|Lady Gaga|Always Remember Us This Way|x1|A Star Is Born
+2018|Cher|Fernando|x1|Mamma Mia! Here We Go Again=Mamma Mia 2=Mamma Mia
 2019|Hildur Guðnadóttir|Bathroom Dance|x2|Joker
-2019|Thomas Newman|The Night Window|x3|1917
 2019|Alan Silvestri|Portals|x2|Avengers: Endgame=Avengers 4=Endgame=Avengers
-2019|Jung Jaeil|The Belt of Faith|x3|Parasite
-2019|Pinar Toprak|Captain Marvel|x3|Captain Marvel
-2019|Michael Abels|Anthem|x3|Wir=Us|Us
-2019|Randy Newman|What I Love About Nicole|x3|Marriage Story
-2019|Alexandre Desplat|Little Women|x3|Little Women
-2019|Michael Giacchino|Jojo's Theme|x3|Jojo Rabbit
-2019|Christophe Beck|Epilogue|x3|Die Eiskönigin 2=Frozen 2=Frozen II=Eiskönigin|Frozen 2
 2019|Elton John|(I'm Gonna) Love Me Again|x2|Rocketman
 2019|Ariana Grande|Don't Call Me Angel|x2|3 Engel für Charlie=Charlie's Angels
 2019|Zara Larsson|Invisible|x3|Klaus
+2019|Idina Menzel|Into the Unknown|x1|Die Eiskönigin 2=Frozen 2=Frozen II=Eiskönigin
 2020|Ludwig Göransson|Rainy Night in Tallinn|x2|Tenet
-2020|Emile Mosseri|Big Country|x3|Minari=Minari – Wo wir Wurzeln schlagen
-2020|Trent Reznor|Epiphany|x3|Soul|Soul
-2020|Hans Zimmer|Themyscira|x3|Wonder Woman 1984=Wonder Woman 2=Wonder Woman
 2020|Travis Scott|The Plan|x2|Tenet
 2020|Will Ferrell|Husavik|x2|Eurovision Song Contest: The Story of Fire Saga=The Story of Fire Saga=Eurovision Song Contest=Fire Saga
 2020|The Black Eyed Peas|RITMO|x2|Bad Boys for Life=Bad Boys 3=Bad Boys
 2020|SZA|The Other Side|x3|Trolls World Tour=Trolls 2=Trolls
+2020|Will Ferrell|Volcano Man|x2|Eurovision Song Contest: The Story of Fire Saga=The Story of Fire Saga=Eurovision Song Contest=Fire Saga
+2020|Scarlet Pleasure|What a Life|x2|Der Rausch=Druk=Another Round
 2021|Hans Zimmer|Paul's Dream|x2|Dune
 2021|Hans Zimmer|Final Ascent|x2|Keine Zeit zu sterben=James Bond 007: Keine Zeit zu sterben=No Time to Die
-2021|Jonny Greenwood|25 Years|x3|The Power of the Dog
 2021|Billie Eilish|No Time to Die|x1|Keine Zeit zu sterben=James Bond 007: Keine Zeit zu sterben=No Time to Die
 2021|Ariana Grande|Just Look Up|x2|Don't Look Up
-2021|Florence + The Machine|Call me Cruella|x3|Cruella
+2021|Carolina Gaitán|We Don't Talk About Bruno|x1|Encanto
+2021|Jessica Darrow|Surface Pressure|x2|Encanto
 2022|Michael Giacchino|The Batman|x3|The Batman=Batman
 2022|Volker Bertelmann|Remains|x2|Im Westen nichts Neues=All Quiet on the Western Front
 2022|Justin Hurwitz|Voodoo Mama|x3|Babylon=Babylon – Rausch der Ekstase
 2022|Harold Faltermeyer|Darkstar|x2|Top Gun: Maverick=Top Gun 2=Maverick=Top Gun
-2022|Carter Burwell|Night Falls on Inisherin|x3|The Banshees of Inisherin
 2022|Lady Gaga|Hold My Hand|x1|Top Gun: Maverick=Top Gun 2=Maverick=Top Gun
 2022|OneRepublic|I Ain't Worried|x1|Top Gun: Maverick=Top Gun 2=Maverick=Top Gun
 2022|Rihanna|Lift Me Up|x2|Black Panther: Wakanda Forever=Wakanda Forever=Black Panther 2=Black Panther
 2022|Doja Cat|Vegas|x2|Elvis
 2022|Taylor Swift|Carolina|x3|Der Gesang der Flusskrebse=Where the Crawdads Sing
 2022|The Weeknd|Nothing Is Lost|x3|Avatar: The Way of Water=Avatar 2=Avatar
+2022|Nirvana|Something in the Way|x2|The Batman=Batman
+2022|Rahul Sipligunj|Naatu Naatu|x2|RRR
 2023|Ludwig Göransson|Can You Hear the Music|x2|Oppenheimer
-2023|Joe Hisaishi|Ask Me Why|x3|Der Junge und der Reiher=The Boy and the Heron
-2023|Mark Ronson|Creation of Barbie|x3|Barbie
-2023|Jerskin Fendrix|Bella|x3|Poor Things
-2023|John Williams|Helena's Theme|x3|Indiana Jones und das Rad des Schicksals=Indiana Jones and the Dial of Destiny=Indiana Jones 5=Indiana Jones
-2023|Hans Zimmer|True Love|x3|The Creator|Creator
-2023|Brian Tyler|Press Start|x2|Der Super Mario Bros. Film=The Super Mario Bros. Movie=Super Mario=Super Mario Bros.
 2023|Billie Eilish|What Was I Made For?|x1|Barbie
 2023|Dua Lipa|Dance the Night|x1|Barbie
 2023|Olivia Rodrigo|Can't Catch Me Now|x2|Die Tribute von Panem – The Ballad of Songbirds & Snakes=The Ballad of Songbirds and Snakes=Die Tribute von Panem 5=Die Tribute von Panem=Panem
 2023|Metro Boomin|Am I Dreaming|x2|Spider-Man: Across the Spider-Verse=Across the Spider-Verse=Spider-Man
+2023|Ryan Gosling|I'm Just Ken|x1|Barbie
+2023|Jack Black|Peaches|x1|Der Super Mario Bros. Film=The Super Mario Bros. Movie=Super Mario=Super Mario Bros.
+2023|Sophie Ellis-Bextor|Murder on the Dancefloor|x2|Saltburn
+2023|Natasha Bedingfield|Unwritten|x2|Wo die Lüge hinfällt=Anyone But You
 2024|Hans Zimmer|A Time of Quiet Between the Storms|x2|Dune: Part Two=Dune 2=Dune
 2024|Trent Reznor|Challengers|x2|Challengers – Rivalen=Challengers
-2024|Daniel Blumberg|Overture (Ship)|x3|Der Brutalist=The Brutalist
 2024|Kris Bowers|I Could Use a Boost|x3|Der wilde Roboter=The Wild Robot
-2024|Volker Bertelmann|Seal the Room|x3|Konklave=Conclave
-2024|Robin Carolan|Her Will|x3|Nosferatu=Nosferatu – Der Untote|Nosferatu
 2024|Maren Morris|Kiss the Sky|x3|Der wilde Roboter=The Wild Robot
 2024|Luke Combs|Ain't No Love in Oklahoma|x3|Twisters
-2024|Robbie Williams|Forbidden Road|x3|Better Man=Better Man – Die Robbie Williams Story
+2024|Cynthia Erivo|Defying Gravity|x1|Wicked
+2024|Ariana Grande|Popular|x1|Wicked
+2024|*NSYNC|Bye Bye Bye|x1|Deadpool & Wolverine=Deadpool 3=Deadpool
 2025|Hans Zimmer|F1|x2|F1=F1 – Der Film=F1: The Movie=Formel 1|F1
-2025|Ludwig Göransson|Clarksdale Love|x3|Blood & Sinners=Sinners
-2025|Ralf Wengenmayr|Der Plan|x3|Das Kanu des Manitu=Kanu des Manitu
 2025|Don Toliver|Lose My Mind|x2|F1=F1 – Der Film=F1: The Movie=Formel 1
 2025|Shakira|Zoo|x2|Zoomania 2=Zootopia 2=Zoomania
-2025|Nine Inch Nails|As Alive As You Need Me To Be|x3|Tron: Ares=Tron`;
+2025|Nine Inch Nails|As Alive As You Need Me To Be|x3|Tron: Ares=Tron
+2025|HUNTR/X|Golden|x1|KPop Demon Hunters
+2025|Saja Boys|Soda Pop|x1|KPop Demon Hunters
+2025|Miles Caton|I Lied to You|x2|Blood & Sinners=Sinners
+2025|Cynthia Erivo|For Good|x2|Wicked: Teil 2=Wicked: For Good=Wicked 2=Wicked
+2025|Jack Black|Steve's Lava Chicken|x1|Ein Minecraft Film=A Minecraft Movie=Minecraft`;
 
 /* ---------- Daten ---------- */
 const all = []; let pack = '';
@@ -2003,7 +1843,7 @@ const DECS = [[1950, '50er', '#ffb3c1'], [1960, '60er', '#ff9a52'], [1970, '70er
 const col = y => DECS.find(d => d[0] === decade(y))[2];
 const RULES = `<ol><li>Alle starten mit einer Karte und 2 Chips (auf Leicht 3). Das Handy liegt in der Mitte.</li><li>Wer dran ist, spielt den Song ab und tippt auf die Lücke in der eigenen Zeitleiste, in die er gehört. Stimmt die Stelle, bleibt die Karte. Wie oft du ihn hören kannst, hängt von der Schwierigkeit ab. Anhalten und weiterhören zählt nicht als zweites Mal.</li><li>Einspruch: Wer die Stelle für falsch hält, setzt 1 Chip und wählt eine andere. Liegt nur der Einspruch richtig, wandert die Karte dorthin.</li><li>Auf Schwer und Profi musst du vor dem Auflösen auch Titel oder Interpret nennen, auf Profi beides. Sonst ist die Karte weg.</li><li>Chips gibt es für richtig genannte Titel und Interpreten, auf Profi für das genaue Jahr (höchstens 5).</li><li>1 Chip tauscht den Song, 3 Chips kaufen eine Karte ohne Raten.</li><li>Erreicht jemand das Kartenziel, spielen alle die Runde fertig, damit alle gleich viele Züge haben. Wer dann am meisten Karten hat, gewinnt.</li><li>Stechen bei Gleichstand: Die Gleichplatzierten schätzen das Jahr desselben Songs. Am nächsten dran gewinnt.</li><li>Auf mehreren Handys: Alle sehen dieselbe Zeitleiste und hören den Song mit. Titel und Interpret tippst du ein, während die anderen über einen Einspruch entscheiden.</li></ol><p class="note">Es zählt das Jahr, in dem die bekannte Aufnahme zum ersten Mal erschien. Bei gleichem Jahr sind beide Seiten richtig.</p>`;
 
-const RULES_FILM = `<ol><li>Alle starten mit einer Karte und 2 Chips (auf Leicht 3). Das Handy liegt in der Mitte.</li><li>Wer dran ist, spielt die Filmmusik ab und tippt auf die Lücke in der eigenen Zeitleiste, in die der Film gehört. Stimmt die Stelle, bleibt die Karte. Wie oft du die Musik hören kannst, hängt von der Schwierigkeit ab. Anhalten und weiterhören zählt nicht als zweites Mal.</li><li>Einspruch: Wer die Stelle für falsch hält, setzt 1 Chip und wählt eine andere. Liegt nur der Einspruch richtig, wandert die Karte dorthin.</li><li>Wer dran ist und vor dem Auflösen den Film richtig nennt, bekommt 1 Chip (höchstens 5), auch wenn die Stelle falsch ist.</li><li>Auf Schwer und Profi zählt die Karte nur, wenn du auch den Film nennst.</li><li>1 Chip tauscht den Film, 3 Chips kaufen eine Karte ohne Raten.</li><li>Erreicht jemand das Kartenziel, spielen alle die Runde fertig, damit alle gleich viele Züge haben. Wer dann am meisten Karten hat, gewinnt.</li><li>Stechen bei Gleichstand: Die Gleichplatzierten schätzen das Jahr desselben Films. Am nächsten dran gewinnt.</li><li>Auf mehreren Handys: Alle sehen dieselbe Zeitleiste und hören die Musik mit. Den Film tippst du ein, während die anderen über einen Einspruch entscheiden. Der deutsche und der originale Titel gelten.</li></ol><p class="note">Es zählt das Jahr, in dem der Film zum ersten Mal herauskam. Es kommen nur Soundtracks und Titelsongs vor, die für den Film entstanden sind. Bei gleichem Jahr sind beide Seiten richtig.</p>`;
+const RULES_FILM = `<ol><li>Alle starten mit einer Karte und 2 Chips (auf Leicht 3). Das Handy liegt in der Mitte.</li><li>Wer dran ist, spielt die Filmmusik ab und tippt auf die Lücke in der eigenen Zeitleiste, in die der Film gehört. Stimmt die Stelle, bleibt die Karte. Wie oft du die Musik hören kannst, hängt von der Schwierigkeit ab. Anhalten und weiterhören zählt nicht als zweites Mal.</li><li>Einspruch: Wer die Stelle für falsch hält, setzt 1 Chip und wählt eine andere. Liegt nur der Einspruch richtig, wandert die Karte dorthin.</li><li>Wer dran ist und vor dem Auflösen den Film richtig nennt, bekommt 1 Chip (höchstens 5), auch wenn die Stelle falsch ist.</li><li>Auf Schwer und Profi zählt die Karte nur, wenn du auch den Film nennst.</li><li>1 Chip tauscht den Film, 3 Chips kaufen eine Karte ohne Raten.</li><li>Erreicht jemand das Kartenziel, spielen alle die Runde fertig, damit alle gleich viele Züge haben. Wer dann am meisten Karten hat, gewinnt.</li><li>Stechen bei Gleichstand: Die Gleichplatzierten schätzen das Jahr desselben Films. Am nächsten dran gewinnt.</li><li>Auf mehreren Handys: Alle sehen dieselbe Zeitleiste und hören die Musik mit. Den Film tippst du ein, während die anderen über einen Einspruch entscheiden. Der deutsche und der originale Titel gelten.</li></ol><p class="note">Es zählt das Jahr, in dem der Film zum ersten Mal herauskam. Es kommen Soundtracks und Songs vor, die man mit dem Film verbindet. Bei gleichem Jahr sind beide Seiten richtig.</p>`;
 const rules = c => c.film ? RULES_FILM : RULES;
 
 const $ = i => document.getElementById(i);
