@@ -130,7 +130,7 @@ details li{margin-bottom:6px}
 
 /* Mehrere Handys */
 .acts{position:relative;margin-top:-1px}
-.duo{display:grid;grid-template-columns:1fr 1fr;gap:8px}.duo .tog{text-align:center;padding:8px 4px}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:8px}.trio{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px}.trio .tog{text-align:center;padding:8px 2px;font-size:clamp(13px,4.2vw,16px);overflow-wrap:anywhere;hyphens:auto}.duo .tog{text-align:center;padding:8px 4px}
 .warn{margin:0;background:var(--paper);border-radius:14px;padding:12px 16px}
 .field{height:50px;width:100%;border:0;border-radius:14px;background:var(--paper);color:var(--ink);padding:0 16px;font-size:17px;font-weight:600}
 .field::placeholder{color:#2a1024a6}
@@ -186,7 +186,7 @@ dialog .alt{width:100%}
     <button class="alt" data-act="addp" id="addp" style="margin-top:8px">Person oder Team hinzufügen</button>
     <p class="note" id="solo"></p>
   </fieldset>
-  <fieldset><legend>Womit spielt ihr?</legend><div class="duo" id="kinds" role="radiogroup" aria-label="Songs oder Filmmusik"></div><p class="note" id="kindt" hidden>Soundtracks und Songs, die man mit dem Film verbindet. Es zählt das Jahr, in dem der Film herauskam. Wer den Film richtig nennt, bekommt 1 Chip.</p></fieldset>
+  <fieldset><legend>Womit spielt ihr?</legend><div class="trio" id="kinds" role="radiogroup" aria-label="Womit spielt ihr?"></div><p class="note" id="kindt" hidden>Soundtracks und Songs, die man mit dem Film verbindet. Es zählt das Jahr, in dem der Film herauskam. Wer den Film richtig nennt, bekommt 1 Chip.</p></fieldset>
   <fieldset><legend>Schwierigkeit des Spiels</legend><div class="four" id="lvs" role="radiogroup" aria-label="Schwierigkeit"></div><p class="note" id="lvt" aria-live="polite" style="font-size:15px;min-height:3em"></p></fieldset>
   <div role="group" aria-labelledby="ml"><p class="lab" id="ml" style="margin-top:0">Schwierigkeit der Songs</p><div class="four" id="mixs" role="radiogroup" aria-label="Vorgaben"></div>
     <div class="bar" aria-hidden="true"><i id="b0"></i><i id="b1"></i><i id="b2"></i></div>
@@ -1815,13 +1815,134 @@ const SONGS = `#w
 2025|Saja Boys|Soda Pop|x1|KPop Demon Hunters
 2025|Miles Caton|I Lied to You|x2|Blood & Sinners=Sinners
 2025|Cynthia Erivo|For Good|x2|Wicked: Teil 2=Wicked: For Good=Wicked 2=Wicked
-2025|Jack Black|Steve's Lava Chicken|x1|Ein Minecraft Film=A Minecraft Movie=Minecraft`;
+2025|Jack Black|Steve's Lava Chicken|x1|Ein Minecraft Film=A Minecraft Movie=Minecraft
+#g
+1980|Video Game Players|Pac-Man Theme|x1|Pac-Man=Pacman=Pac Man|Classic Video Game Songs|Toshio Kai
+1985|Video Game Players|Super Mario Bros. Theme|x1|Super Mario Bros.=Super Mario Brothers=Super Mario|NES Collection|Koji Kondo
+1986|Video Game Players|The Legend Of Zelda Theme|x1|The Legend of Zelda=Zelda|NES Collection|Koji Kondo
+1986|SEGA|Magical Sound Shower|x3|Out Run=OutRun|Out Run|
+1988|Capcom Sound Team|Dr. Wily Stage 1|x3|Mega Man 2=Megaman 2|Mega Man 2|
+1989|Video Game Players|Tetris Theme|x1|Tetris (Game Boy)=Tetris|Classic Video Game Songs|Hirokazu Tanaka, nach dem Volkslied Korobeiniki
+1990|Michael Z. Land|Monkey Island Theme|x2|The Secret of Monkey Island=Monkey Island||
+1990|Arcade Player|Overworld|x1|Super Mario World=Mario World|Super Mario World|Koji Kondo
+1991|Qumu|Green Hill Zone|x1|Sonic the Hedgehog=Sonic||Masato Nakamura
+1991|Arcade Player|Guile Theme|x1|Street Fighter II=Street Fighter 2=Street Fighter||Yoko Shimomura
+1991|Arcade Player|Ken Theme|x3|Street Fighter II=Street Fighter 2=Street Fighter||Yoko Shimomura
+1992|Vgr|Green Greens|x2|Kirby's Dream Land=Kirby=Kirby's Dreamland||Jun Ishikawa
+1992|Video Game Players|Chemical Plant Zone Theme|x2|Sonic the Hedgehog 2=Sonic 2||Masato Nakamura
+1993|Bobby Prince|At Doom's Gate|x2|Doom||
+1994|Bobby Prince|Running from Evil|x3|Doom II=Doom 2||
+1994|Good Knight Productions|Aquatic Ambience|x2|Donkey Kong Country=DK Country=Donkey Kong||David Wise
+1994|Nobuo Uematsu|Terra's Theme|x3|Final Fantasy VI=Final Fantasy 6|Distant Worlds|
+1995|Yasunori Mitsuda|Chrono Trigger|x3|Chrono Trigger|CHRONO TRIGGER Original|
+1996|Qumu|Bob-Omb Battlefield|x1|Super Mario 64=Mario 64||Koji Kondo
+1996|Super Mario 64|Dire Dire Docks|x2|Super Mario 64=Mario 64||Koji Kondo
+1996|Video Game Players|Pokemon Red, Blue & Yellow Theme|x1|Pokémon Red and Blue=Pokémon Rot und Blau=Pokémon Rote Edition=Pokémon Blaue Edition=Pokémon Red=Pokémon Blue=Pokémon Rot=Pokémon Blau=Pokemon|Classic Video Game Songs|Junichi Masuda
+1996|Vicarious Visions Audio|Crash Bandicoot Main Theme|x1|Crash Bandicoot=Crash||Josh Mancell
+1996|Game & Sound|Mario Kart 64 - Rainbow Road|x2|Mario Kart 64=Mario Kart N64||Kenta Nagata
+1997|Nobuo Uematsu|One-Winged Angel|x2|Final Fantasy VII=Final Fantasy 7=FF7|FINAL FANTASY VII Original|
+1997|Nobuo Uematsu|Aerith's Theme|x2|Final Fantasy VII=Final Fantasy 7=FF7|Distant Worlds|
+1997|Blur|Song 2|x1|FIFA: Road to World Cup 98=FIFA 98=FIFA Road to World Cup 98=FIFA||
+1998|Video Game Players|Song of Storms|x1|The Legend of Zelda: Ocarina of Time=Ocarina of Time=Zelda Ocarina of Time=Zelda: Ocarina of Time|Ocarina of Time Collection|Koji Kondo
+1998|Video Game Players|Gerudo Valley|x2|The Legend of Zelda: Ocarina of Time=Ocarina of Time=Zelda Ocarina of Time=Zelda: Ocarina of Time|Ocarina of Time Collection|Koji Kondo
+1998|Video Game Players|Lost Woods|x1|The Legend of Zelda: Ocarina of Time=Ocarina of Time=Zelda Ocarina of Time=Zelda: Ocarina of Time|Ocarina of Time Collection|Koji Kondo
+1998|Smile.dk|Butterfly|x1|Dance Dance Revolution=DDR||
+1998|Crush 40|Open Your Heart - Main Theme|x2|Sonic Adventure|SONIC ADVENTURE|
+1999|Nobuo Uematsu|Liberi Fatali|x3|Final Fantasy VIII=Final Fantasy 8=FF8|FINAL FANTASY VIII|
+1999|Goldfinger|Superman|x1|Tony Hawk's Pro Skater=Tony Hawk=Tony Hawk's Skateboarding||
+1999|Todd Masten|Age of Empires II Main Theme|x3|Age of Empires II=Age of Empires 2=Age of Empires||
+2001|Nobuo Uematsu|Zanarkand|x2|Final Fantasy X=Final Fantasy 10=FFX|FINAL FANTASY X|
+2001|Halo|Halo|x1|Halo: Combat Evolved=Halo||Martin O'Donnell und Michael Salvatori
+2001|Akira Yamaoka|Theme of Laura|x3|Silent Hill 2|SILENT HILL|
+2001|Crush 40|Live & Learn|x2|Sonic Adventure 2|SONIC ADVENTURE 2|
+2002|Hikaru Utada|Simple And Clean|x1|Kingdom Hearts||
+2003|Lil Jon|Get Low|x1|Need for Speed: Underground=Need for Speed Underground=NFS Underground||
+2004|Snoop Dogg|Riders On The Storm (Fredwreck Remix)|x2|Need for Speed: Underground 2=Need for Speed Underground 2=NFS Underground 2||
+2004|Jason Hayes|Legends of Azeroth|x2|World of Warcraft=WoW|World of Warcraft|
+2004|Jason Hayes|Stormwind|x3|World of Warcraft=WoW|World of Warcraft|
+2004|Martin O'donnell|Halo Theme Mjolnir Mix|x2|Halo 2|Halo 2|
+2004|Cynthia Harrell|Snake Eater|x2|Metal Gear Solid 3: Snake Eater=Metal Gear Solid 3=Snake Eater=MGS3||
+2004|Michael Hunter|Grand Theft Auto: San Andreas|x1|Grand Theft Auto: San Andreas=GTA San Andreas=GTA SA=San Andreas||
+2004|Mark Mothersbaugh|The Sims 2 Theme|x2|The Sims 2=Sims 2||
+2005|Utada|Sanctuary|x2|Kingdom Hearts II=Kingdom Hearts 2||
+2006|Jeremy Soule|Reign of the Septims|x3|The Elder Scrolls IV: Oblivion=Oblivion|Oblivion|
+2006|The Greatest Bits|Wii Sports Theme|x1|Wii Sports||Kazumi Totaka
+2006|Vgr|Mii Channel|x1|Mii Channel=Mii-Kanal=Mii=Wii||Kazumi Totaka
+2006|Vgr|Wii Shop Channel|x1|Wii Shop Channel=Wii-Shop-Kanal=Wii Shop||Kazumi Totaka
+2007|Arcade Player|Gusty Garden Galaxy|x2|Super Mario Galaxy=Mario Galaxy||Mahito Yokota
+2007|Aperture Science|Still Alive|x1|Portal||Jonathan Coulton
+2007|Andrew Skeet|Call of Duty 4 - Modern Warfare: Main Menu Theme|x2|Call of Duty 4: Modern Warfare=Call of Duty 4=Modern Warfare=Call of Duty||Stephen Barton
+2008|Arcade Player|Coconut Mall|x1|Mario Kart Wii||Asuka Ohta
+2008|Michael Hunter|Soviet Connection|x2|Grand Theft Auto IV=GTA IV=GTA 4||
+2008|The Ink Spots|I Don't Want To Set The World On Fire|x2|Fallout 3||
+2009|Jesper Kyd|Ezio's Family|x2|Assassin's Creed II=Assassin's Creed 2=Assassin's Creed|Assassin's Creed 2|
+2009|Laura Shigihara|Grasswalk|x1|Plants vs. Zombies=Pflanzen gegen Zombies=Plants vs Zombies||
+2009|Laura Shigihara|Zombies on Your Lawn|x3|Plants vs. Zombies=Pflanzen gegen Zombies=Plants vs Zombies||
+2009|Ari Pulkkinen|Angry Birds Theme|x1|Angry Birds||
+2009|Greg Edmonson|Nate's Theme 2.0|x3|Uncharted 2: Among Thieves=Uncharted 2=Uncharted||
+2009|Cage The Elephant|Ain't No Rest for the Wicked|x2|Borderlands||
+2009|The Greatest Bits|Wii Sports Resort Theme|x2|Wii Sports Resort||
+2010|José González|Far Away|x3|Red Dead Redemption|Red Dead|
+2010|Marty Robbins|Big Iron|x2|Fallout: New Vegas=Fallout New Vegas||
+2011|C418|Sweden|x1|Minecraft|Minecraft|
+2011|C418|Subwoofer Lullaby|x2|Minecraft|Minecraft|
+2011|C418|Wet Hands|x2|Minecraft|Minecraft|
+2011|Jeremy Soule|Dragonborn|x1|The Elder Scrolls V: Skyrim=Skyrim|Skyrim|
+2011|Jeremy Soule|Secunda|x3|The Elder Scrolls V: Skyrim=Skyrim|Skyrim|
+2011|Darren Korb|Build That Wall|x3|Bastion||
+2011|Michael McCann|Icarus - Main Theme|x3|Deus Ex: Human Revolution=Deus Ex||
+2012|Austin Wintory|Apotheosis|x3|Journey|Journey|
+2012|M.O.O.N.|Hydrogen|x3|Hotline Miami||
+2012|Clint Mansell|An End, Once And For All|x3|Mass Effect 3=Mass Effect||
+2012|Subway Surfers|Subway Surfers|x1|Subway Surfers|Greatest Hits|
+2012|The Heavy|Short Change Hero|x3|Borderlands 2||
+2013|Gustavo Santaolalla|The Last of Us|x1|The Last of Us|The Last of Us|
+2013|Oh No|Welcome To Los Santos|x2|Grand Theft Auto V=GTA V=GTA 5||
+2013|Seán Dagher|Leave Her Johnny|x3|Assassin's Creed IV: Black Flag=Assassin's Creed 4=Black Flag|Black Flag|
+2013|Forever Bound|Stereo Madness|x2|Geometry Dash||
+2014|The Living Tombstone|Five Nights at Freddy's|x1|Five Nights at Freddy's=FNaF=FNAF=Five Nights at Freddys||
+2014|Arcade Player|Mario Kart 8, Rainbow Road|x2|Mario Kart 8=Mario Kart 8 Deluxe=MK8||Atsuko Asahi und Shiho Fujii
+2015|Marcin Przybyłowicz|Kaer Morhen|x3|The Witcher 3: Wild Hunt=The Witcher 3=Witcher 3=The Witcher|Witcher 3|
+2015|Percival Schuttenbach|Silver For Monsters|x3|The Witcher 3: Wild Hunt=The Witcher 3=Witcher 3=The Witcher||
+2015|Marcin Przybyłowicz|Lullaby Of Woe|x3|The Witcher 3: Wild Hunt=The Witcher 3=Witcher 3=The Witcher||
+2015|Toby Fox|Megalovania|x1|Undertale|UNDERTALE|
+2015|Toby Fox|Fallen Down|x3|Undertale|UNDERTALE|
+2015|Toby Fox|Hopes And Dreams|x3|Undertale|UNDERTALE|
+2015|Gareth Coker|Light of Nibel|x3|Ori and the Blind Forest=Ori||
+2016|Mick Gordon|BFG Division|x2|Doom (2016)=Doom=Doom 2016||
+2016|ConcernedApe|Stardew Valley Overture|x2|Stardew Valley|Stardew Valley (Original|
+2016|ConcernedApe|Dance of the Moonlight Jellies|x3|Stardew Valley|Stardew Valley (Original|
+2016|Lyn|Life Will Change|x3|Persona 5||
+2017|Christopher Larkin|Hollow Knight|x3|Hollow Knight|Hollow Knight (Original|
+2017|Christopher Larkin|City of Tears|x3|Hollow Knight|Hollow Knight (Original|
+2017|Kristofer Maddigan|Floral Fury|x2|Cuphead||
+2017|Kristofer Maddigan|Don't Deal with the Devil|x2|Cuphead||
+2017|Keiichi Okabe|Weight of the World|x3|Nier: Automata=Nier Automata||
+2017|Dan Salvato|Your Reality|x3|Doki Doki Literature Club!=Doki Doki Literature Club=DDLC||
+2017|Vgr|Jump Up, Super Star!|x2|Super Mario Odyssey=Mario Odyssey||Naoto Kubo
+2018|Lena Raine|Resurrections|x3|Celeste||
+2018|Bear McCreary|God of War|x2|God of War (2018)=God of War|God of War (PlayStation|
+2018|Daniel Lanois|That's The Way It Is|x3|Red Dead Redemption 2=RDR2||
+2018|D'Angelo|Unshaken|x3|Red Dead Redemption 2=RDR2||
+2018|Super Smash Bros. Series|Super Smash Bros. Ultimate Main Theme|x2|Super Smash Bros. Ultimate=Smash Bros Ultimate=Smash Bros.=Super Smash Bros||Hideki Sakamoto
+2018|Magentium|Among Us Theme|x2|Among Us||
+2019|Andrew Prahlow|Outer Wilds|x3|Outer Wilds||
+2019|Low Roar|I'll Keep Coming|x3|Death Stranding||
+2020|Darren Korb|In the Blood|x3|Hades|Hades|
+2020|Rosa Walton|I Really Want to Stay at Your House|x2|Cyberpunk 2077||
+2020|SAMURAI|Never Fade Away|x3|Cyberpunk 2077||
+2020|Vgr|Animal Crossing: New Horizons Main Theme|x2|Animal Crossing: New Horizons=Animal Crossing=ACNH||Kazumi Totaka
+2020|Gustavo Santaolalla|The Last of Us Part II|x3|The Last of Us Part II=The Last of Us 2=The Last of Us Part 2||
+2022|Tsukasa Saitoh|Elden Ring|x3|Elden Ring||
+2022|Bear McCreary|God of War Ragnarök|x3|God of War Ragnarök=God of War Ragnarok||
+2023|Borislav Slavov|I Want to Live|x3|Baldur's Gate 3=Baldurs Gate 3|Baldur's Gate 3|
+2024|LouisF|Main Theme|x3|Balatro|Balatro|`;
 
 /* ---------- Daten ---------- */
 const all = []; let pack = '';
 for (const l of SONGS.trim().split('\n')) {
   if (l[0] === '#') { pack = l[1]; continue; }
-  const [y, a, t, g, f, q] = l.split('|'); all.push({ y: +y, a, t, p: pack, g: g[0], d: g[1] - 1, f: f && f.split('='), q });
+  const [y, a, t, g, f, q, k] = l.split('|'); all.push({ y: +y, a, t, p: pack, g: g[0], d: g[1] - 1, f: f && f.split('='), q, k });
 }
 const GENS = [['p', 'Pop'], ['r', 'Rock'], ['m', 'Metal'], ['e', 'Dance'], ['h', 'Hip-Hop'], ['s', 'Soul'], ['l', 'Latin'], ['f', 'Folk'], ['v', 'Schlager']];
 /* sec: Länge der Hörprobe, plays: wie oft hören, tol: erlaubte Abweichung in Jahren, need: 1 Titel oder Interpret, 2 beides */
@@ -1832,9 +1953,16 @@ const LEVELS = [
   { n: 'Profi', t: '10 Sekunden, nur einmal. Die Karte zählt nur mit richtigem Titel und Interpret.', sec: 10, plays: 1, tol: 0, need: 2, chips: 2, bonus: 'das genaue Jahr' }];
 /* Filmmusik: Es zählt das Jahr des Films. f enthält den angezeigten Filmtitel und danach weitere Titel, die als Antwort gelten. */
 const FILMLV = ['Bis 3 Jahre daneben zählt noch. Nach dem ersten Hören erfährst du als Tipp, von wem die Musik ist.', 'Die Stelle muss genau stimmen. Du hörst die Musik nur einmal, 30 Sekunden lang.', '15 Sekunden, höchstens zweimal. Die Karte zählt nur, wenn du auch den Film nennst.', '10 Sekunden, nur einmal. Die Karte zählt nur, wenn du auch den Film nennst.'].map((t, i) => ({ ...LEVELS[i], t, need: i > 1 ? 1 : 0, bonus: 'den Film' }));
-const levels = c => c.film ? FILMLV : LEVELS;
+const GAMELV = FILMLV.map(l => ({ ...l, t: l.t.replace('den Film', 'das Spiel'), bonus: 'das Spiel' }));
+const levels = c => c.film ? c.game ? GAMELV : FILMLV : LEVELS;
+/* Wörter, die sich zwischen Film- und Videospielmusik unterscheiden */
+const W = c => c.game ? { kind: 'Videospielmusik', nom: 'das Spiel', the: 'das Spiel', thing: 'Spiel', dat: 'dem Spiel', none: 'kein Spiel', secret: 'Geheimes Spiel', min: 1970, note: 'Musik aus Videospielen und Songs, die man mit einem Spiel verbindet. Es zählt das Jahr, in dem das Spiel zuerst erschien. Wer das Spiel richtig nennt, bekommt 1 Chip. Die Spiele heissen wie im englischen Original.' } : { kind: 'Filmmusik', nom: 'der Film', the: 'den Film', thing: 'Film', dat: 'dem Film', none: 'keinen Film', secret: 'Geheimer Film', min: 1930, note: 'Soundtracks und Songs, die man mit dem Film verbindet. Es zählt das Jahr, in dem der Film herauskam. Wer den Film richtig nennt, bekommt 1 Chip.' };
 const NEED = ['', 'Titel oder Interpret', 'Titel und Interpret'];
 const VER = '5.' + SONGS.length;
+/* BUILD ist die Bauzeit. Liegt auf dem Server eine neuere Version, lädt die Seite sich selbst neu. */
+const BUILD = '1797842307';
+const fresh = async () => { try { const t = await (await fetch(location.href.split('#')[0], { cache: 'reload' })).text(); const m = /BUILD = '(\d+)'/.exec(t); return m ? +m[1] : 0; } catch { return 0; } };
+const update = f => { if (!(f > +BUILD)) return false; try { if (sessionStorage.getItem('jahrgang.upd') === String(f)) return false; sessionStorage.setItem('jahrgang.upd', String(f)); } catch { return false; } location.reload(); return true; };
 /* Schwierigkeit der Songs: je bekannter, desto leichter. Die Zahlen in MIXES sind Gewichte für leicht, mittel, schwer. */
 const MIX = [['Leicht', 'kennen fast alle', 'leichte'], ['Mittel', 'kennen viele', 'mittlere'], ['Schwer', 'kennen wenige', 'schwere']];
 const MIXES = [['Leicht', [10, 0, 0]], ['Mittel', [0, 10, 0]], ['Schwer', [0, 0, 10]], ['Gemischt', [5, 3, 2]]];
@@ -1844,7 +1972,8 @@ const col = y => DECS.find(d => d[0] === decade(y))[2];
 const RULES = `<ol><li>Alle starten mit einer Karte und 2 Chips (auf Leicht 3). Das Handy liegt in der Mitte.</li><li>Wer dran ist, spielt den Song ab und tippt auf die Lücke in der eigenen Zeitleiste, in die er gehört. Stimmt die Stelle, bleibt die Karte. Wie oft du ihn hören kannst, hängt von der Schwierigkeit ab. Anhalten und weiterhören zählt nicht als zweites Mal.</li><li>Einspruch: Wer die Stelle für falsch hält, setzt 1 Chip und wählt eine andere. Liegt nur der Einspruch richtig, wandert die Karte dorthin.</li><li>Auf Schwer und Profi musst du vor dem Auflösen auch Titel oder Interpret nennen, auf Profi beides. Sonst ist die Karte weg.</li><li>Chips gibt es für richtig genannte Titel und Interpreten, auf Profi für das genaue Jahr (höchstens 5).</li><li>1 Chip tauscht den Song, 3 Chips kaufen eine Karte ohne Raten.</li><li>Erreicht jemand das Kartenziel, spielen alle die Runde fertig, damit alle gleich viele Züge haben. Wer dann am meisten Karten hat, gewinnt.</li><li>Stechen bei Gleichstand: Die Gleichplatzierten schätzen das Jahr desselben Songs. Am nächsten dran gewinnt.</li><li>Auf mehreren Handys: Alle sehen dieselbe Zeitleiste und hören den Song mit. Titel und Interpret tippst du ein, während die anderen über einen Einspruch entscheiden.</li></ol><p class="note">Es zählt das Jahr, in dem die bekannte Aufnahme zum ersten Mal erschien. Bei gleichem Jahr sind beide Seiten richtig.</p>`;
 
 const RULES_FILM = `<ol><li>Alle starten mit einer Karte und 2 Chips (auf Leicht 3). Das Handy liegt in der Mitte.</li><li>Wer dran ist, spielt die Filmmusik ab und tippt auf die Lücke in der eigenen Zeitleiste, in die der Film gehört. Stimmt die Stelle, bleibt die Karte. Wie oft du die Musik hören kannst, hängt von der Schwierigkeit ab. Anhalten und weiterhören zählt nicht als zweites Mal.</li><li>Einspruch: Wer die Stelle für falsch hält, setzt 1 Chip und wählt eine andere. Liegt nur der Einspruch richtig, wandert die Karte dorthin.</li><li>Wer dran ist und vor dem Auflösen den Film richtig nennt, bekommt 1 Chip (höchstens 5), auch wenn die Stelle falsch ist.</li><li>Auf Schwer und Profi zählt die Karte nur, wenn du auch den Film nennst.</li><li>1 Chip tauscht den Film, 3 Chips kaufen eine Karte ohne Raten.</li><li>Erreicht jemand das Kartenziel, spielen alle die Runde fertig, damit alle gleich viele Züge haben. Wer dann am meisten Karten hat, gewinnt.</li><li>Stechen bei Gleichstand: Die Gleichplatzierten schätzen das Jahr desselben Films. Am nächsten dran gewinnt.</li><li>Auf mehreren Handys: Alle sehen dieselbe Zeitleiste und hören die Musik mit. Den Film tippst du ein, während die anderen über einen Einspruch entscheiden. Der deutsche und der originale Titel gelten.</li></ol><p class="note">Es zählt das Jahr, in dem der Film zum ersten Mal herauskam. Es kommen Soundtracks und Songs vor, die man mit dem Film verbindet. Bei gleichem Jahr sind beide Seiten richtig.</p>`;
-const rules = c => c.film ? RULES_FILM : RULES;
+const RULES_GAME = `<ol><li>Alle starten mit einer Karte und 2 Chips (auf Leicht 3). Das Handy liegt in der Mitte.</li><li>Wer dran ist, spielt die Musik ab und tippt auf die Lücke in der eigenen Zeitleiste, in die das Spiel gehört. Stimmt die Stelle, bleibt die Karte. Wie oft du die Musik hören kannst, hängt von der Schwierigkeit ab. Anhalten und weiterhören zählt nicht als zweites Mal.</li><li>Einspruch: Wer die Stelle für falsch hält, setzt 1 Chip und wählt eine andere. Liegt nur der Einspruch richtig, wandert die Karte dorthin.</li><li>Wer dran ist und vor dem Auflösen das Spiel richtig nennt, bekommt 1 Chip (höchstens 5), auch wenn die Stelle falsch ist.</li><li>Auf Schwer und Profi zählt die Karte nur, wenn du auch das Spiel nennst.</li><li>1 Chip tauscht das Spiel, 3 Chips kaufen eine Karte ohne Raten.</li><li>Erreicht jemand das Kartenziel, spielen alle die Runde fertig, damit alle gleich viele Züge haben. Wer dann am meisten Karten hat, gewinnt.</li><li>Stechen bei Gleichstand: Die Gleichplatzierten schätzen das Jahr desselben Spiels. Am nächsten dran gewinnt.</li><li>Auf mehreren Handys: Alle sehen dieselbe Zeitleiste und hören die Musik mit. Das Spiel tippst du ein, während die anderen über einen Einspruch entscheiden. Es gilt der englische Name des Spiels, bekannte Kurzformen zählen auch.</li></ol><p class="note">Es zählt das Jahr, in dem das Spiel zum ersten Mal erschien, oft zuerst in Japan. Es kommen Musik aus Spielen und Songs vor, die man mit einem Spiel verbindet. Manche Stücke sind nachgespielt, weil es die Originale nicht als Hörprobe gibt. Bei gleichem Jahr sind beide Seiten richtig.</p>`;
+const rules = c => c.game ? RULES_GAME : c.film ? RULES_FILM : RULES;
 
 const $ = i => document.getElementById(i);
 const esc = s => String(s).replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
@@ -1903,7 +2032,7 @@ const find = (i, skipApple) => {
 const DECKMAX = 200;
 const lvOf = S => levels(S.cfg)[S.cfg.lv];
 const decade = y => Math.max(1950, Math.floor(y / 10) * 10);
-const inPool = (c, s, gens = c.gens) => (c.film ? !!s.f : c.packs.includes(s.p) && gens.includes(s.g)) && c.decs.includes(decade(s.y)) && c.mix[s.d] > 0;
+const inPool = (c, s, gens = c.gens) => (c.film ? !!s.f && (s.p === 'g') === !!c.game : c.packs.includes(s.p) && gens.includes(s.g)) && c.decs.includes(decade(s.y)) && c.mix[s.d] > 0;
 const poolOf = c => all.map((s, i) => i).filter(i => inPool(c, all[i]));
 /* Stapel in der gewünschten Mischung: In jedem Zehnerblock stimmen die Anteile, die Reihenfolge darin ist zufällig. Gezogen wird von hinten. */
 const deckOf = (c, used = new Set()) => {
@@ -1934,7 +2063,7 @@ const deal = (S, deck) => {
   startTurn(S);
 };
 const blank = (cfg, players, on) => ({ v: VER, on, phase: 'lobby', t: 0, snd: { k: 0, on: false, at: 0 }, goal: cfg.goal, deck: [], song: null,
-  cfg: { lv: cfg.lv, packs: cfg.packs, gens: cfg.gens, decs: cfg.decs, goal: cfg.goal, film: !!cfg.film, mix: [0, 1, 2].map(d => Math.max(0, +cfg.mix[d] || 0)) }, players: players.map(p => ({ id: String(p.id), n: String(p.n).slice(0, 14), chips: 0, tl: [] })) });
+  cfg: { lv: cfg.lv, packs: cfg.packs, gens: cfg.gens, decs: cfg.decs, goal: cfg.goal, film: !!cfg.film, game: !!cfg.game, mix: [0, 1, 2].map(d => Math.max(0, +cfg.mix[d] || 0)) }, players: players.map(p => ({ id: String(p.id), n: String(p.n).slice(0, 14), chips: 0, tl: [] })) });
 const book = S => { if (S.win !== null) insert(S.players[S.win], S.song); else if (isSolo(S)) S.lives--; };
 const doReveal = S => {
   const s = all[S.song], p = S.players[S.cur], l = lvOf(S);
@@ -1979,14 +2108,14 @@ const hit = (input, list) => {
   return list.some(c => { const y = clean(c); return y && (x === y || (x.length > 3 && y.length > 3 && (lev(x, y) <= Math.max(1, Math.floor(y.length / 5)) || (y.includes(x) && x.length >= y.length * .3) || x.includes(y)))); });
 };
 /* Filmtitel prüfen: Tippfehler, fehlende Artikel und klare Kurzformen zählen. Wer genau einen anderen Film nennt (Teil 4 statt Teil 3), liegt falsch. */
-const ROMAN = { i: '1', ii: '2', iii: '3', iv: '4', vii: '7' }, SMALL = ['der', 'die', 'das', 'the', 'a', 'an', 'und', 'and', 'of', 'le', 'la', 'les'];
+const ROMAN = { i: '1', ii: '2', iii: '3', iv: '4', vi: '6', vii: '7', viii: '8' }, SMALL = ['der', 'die', 'das', 'the', 'a', 'an', 'und', 'and', 'of', 'le', 'la', 'les'];
 const words = t => { const w = String(t || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f’']/g, '').replace(/ß/g, 'ss').replace(/([aou])e/g, '$1').replace(/[^a-z0-9]+/g, ' ').trim().split(' ').map(p => ROMAN[p] || p), k = w.filter(p => !SMALL.includes(p)); return k.length ? k : w; };
 const digits = t => t.replace(/\D/g, '').replace(/^1$/, '');
 const near = (a, b) => a === b || digits(a) === digits(b) && Math.min(a.length, b.length) > 4 && lev(a, b) <= Math.max(1, Math.floor(b.length / 7));
 const filmHit = (input, s) => {
   const w = words(input), x = w.join(''), full = o => o.f.some(n => near(x, words(n).join(''))); if (!x) return false;
   if (full(s)) return true;
-  if (all.some(o => o.f && o.f[0] !== s.f[0] && full(o))) return false;
+  if (all.some(o => o.f && o.p === s.p && o.f[0] !== s.f[0] && full(o))) return false;
   const inside = (a, b) => a.every(p => b.some(q => p === q || p.length > 5 && q.length > 5 && lev(p, q) < 2));
   return s.f.some(n => { const v = words(n), y = v.join(''); return digits(x) === digits(y) && (x.length > 3 && x.length >= y.length * .45 && inside(w, v) || y.length > 3 && y.length >= x.length * .5 && inside(v, w)); });
 };
@@ -2041,7 +2170,7 @@ const R = {
 const apply = (S, act) => { try { const [type, id, a] = act; return !!R[type] && (!!S.phase || type === 'new') && S.phase !== 'old' && R[type](S, id == null ? -1 : idx(S, id), a) !== false; } catch { return false; } };
 
 /* ---------- Ansicht auf diesem Handy ---------- */
-const cfg = Object.assign({ mode: 'one', names: ['', ''], lv: 1, packs: PACKS.map(p => p[0]), gens: GENS.map(g => g[0]), decs: DECS.map(d => d[0]), goal: 10, mix: [5, 3, 2], film: false }, store.get('cfg') || {});
+const cfg = Object.assign({ mode: 'one', names: ['', ''], lv: 1, packs: PACKS.map(p => p[0]), gens: GENS.map(g => g[0]), decs: DECS.map(d => d[0]), goal: 10, mix: [5, 3, 2], film: false, game: false }, store.get('cfg') || {});
 let S = {};
 const ui = { page: '', pick: null, by: null, peek: false, blocked: false, sound: store.get('ton') !== false, key: '', clipT: -1, loadT: -1, snd: 0, heard: 0, free: false };
 const lv = () => lvOf(S);
@@ -2110,11 +2239,12 @@ const remember = () => store.set('room', net.code ? { code: net.code, ids: net.i
 const open = code => {
   const r = store.get('room'); stop(); net.es?.close();
   Object.assign(net, { code, ids: r && r.code === code ? r.ids : [], log: [], n: 0, seen: {}, first: true, q: Promise.resolve() });
-  S = {}; ui.key = ''; ui.clipT = ui.loadT = -1; if (location.hash.slice(1) !== code) history.replaceState(null, '', '#' + code);
+  S = {}; ui.key = ''; ui.clipT = ui.loadT = -1; ui.oldMsg = null; if (location.hash.slice(1) !== code) history.replaceState(null, '', '#' + code);
   listen(); beat();
 };
 const create = async () => {
-  const c = cfg, players = c.names.map((n, i) => ({ id: rid(), n: n.trim() || 'Name ' + (i + 1) })), act = JSON.stringify(['new', null, { v: VER, cfg: { lv: c.lv, packs: c.packs, gens: c.gens, decs: c.decs, goal: c.goal, mix: c.mix, film: c.film }, players }]);
+  if (update(await fresh())) return;
+  const c = cfg, players = c.names.map((n, i) => ({ id: rid(), n: n.trim() || 'Name ' + (i + 1) })), act = JSON.stringify(['new', null, { v: VER, cfg: { lv: c.lv, packs: c.packs, gens: c.gens, decs: c.decs, goal: c.goal, mix: c.mix, film: c.film, game: c.game }, players }]);
   for (let k = 0; k < 5; k++) {
     net.code = Array.from({ length: 5 }, () => 'ABCDEFGHJKLMNPQRSTUVWXYZ'[Math.floor(Math.random() * 24)]).join('');
     let r; try { r = await put('/a/n0000', act); } catch { break; }
@@ -2172,7 +2302,7 @@ const unlock = () => {
 };
 const begin = () => {
   au.muted = false; au.play().then(() => { ui.free = false; }, () => { ui.blocked = true; if (leads() && !au.currentTime) ui.free = true; sound(); });
-  try { navigator.mediaSession.metadata = new MediaMetadata({ title: S.cfg.film ? 'Geheimer Film' : 'Geheimer Song', artist: 'Jahrgang' }); } catch { }
+  try { navigator.mediaSession.metadata = new MediaMetadata({ title: S.cfg.film ? W(S.cfg).secret : 'Geheimer Song', artist: 'Jahrgang' }); } catch { }
   try { navigator.wakeLock?.request('screen').catch(() => { }); } catch { }
 };
 const toggle = () => {
@@ -2214,14 +2344,14 @@ const show = id => { if (ui.page === id) return; ui.page = id; for (const s of [
 const react = live => {
   if (S.on || net.code) {
     if (!S.phase) { if (net.n) return; return lost('Diesen Raum gibt es nicht.', 'Prüfe den Code oder eröffne einen neuen Raum.'); }
-    if (S.phase === 'old') return lost('Die Seite ist nicht aktuell.', 'Lade sie auf allen Handys neu und eröffne einen neuen Raum.');
+    if (S.phase === 'old') { if (ui.oldMsg) return lost(...ui.oldMsg); outdated(); return lost('Die Versionen passen nicht zusammen.', 'Einen Moment, ich prüfe, ob es eine neuere Version gibt.'); }
     net.ids = net.ids.filter(id => net.wait.has(id) || S.players.some(p => p.id === id && !p.out)); remember();
     if (!net.ids.length) { stop(); floor(); return paintJoin(); }
     if (S.phase === 'lobby') { floor(); return paintLobby(); }
   }
   if (S.phase === 'end') { if (ui.page !== 'end') { stop(); floor(); } return paintEnd(); }
   show('game');
-  if (ui.clipT !== S.t && ui.key.split(':')[0] !== String(S.t)) { stop(); retried = false; clip = null; label('load'); ui.snd = S.snd.k; ui.heard = 0; ui.free = false; floor(); if (S.phase === 'duel') { $('ys').min = S.cfg.film ? 1930 : 1950; year(1990); } }
+  if (ui.clipT !== S.t && ui.key.split(':')[0] !== String(S.t)) { stop(); retried = false; clip = null; label('load'); ui.snd = S.snd.k; ui.heard = 0; ui.free = false; floor(); if (S.phase === 'duel') { $('ys').min = S.cfg.film ? W(S.cfg).min : 1950; year(1990); } }
   const k = S.t + ':' + S.phase; if (ui.key !== k) { ui.key = k; ui.pick = ui.by = null; ui.peek = ui.blocked = false; }
   if (S.song !== null && ui.clipT !== S.t) { ui.clipT = S.t; if (S.clip) useClip(S.clip); }
   if (S.song === null && loader()) load();
@@ -2239,9 +2369,9 @@ const setup = () => {
   $('names').innerHTML = cfg.names.map((v, i) => `<div><input id="n${i}" data-n="${i}" value="${esc(v)}" maxlength="14" autocomplete="off" aria-label="Name ${i + 1}" placeholder="Name ${i + 1}">${n > 1 ? `<button data-act="delp" data-i="${i}" aria-label="Name ${i + 1} entfernen">×</button>` : ''}</div>`).join('');
   $('addp').hidden = n >= 8;
   const film = cfg.film, best = bests()[recKey(cfg)];
-  $('kinds').innerHTML = [['0', 'Songs'], ['1', 'Filmmusik']].map(([k, v]) => `<button class="tog" role="radio" data-act="kind" data-i="${k}" aria-checked="${film === (k === '1')}">${v}</button>`).join('');
-  $('kindt').hidden = !film; $('packbox').hidden = $('genbox').hidden = film; $('ml').textContent = film ? 'Schwierigkeit der Filmmusik' : 'Schwierigkeit der Songs'; $('rules').innerHTML = rules(cfg);
-  $('solo').textContent = many ? 'Die anderen kommen danach über den Link oder den Code dazu.' : n === 1 ? 'Allein spielst du mit 3 Leben um deinen Rekord' + (best ? ` auf ${LEVELS[cfg.lv].n}${film ? ' mit Filmmusik' : ''}: bisher ${best} Karten.` : '.') : '';
+  $('kinds').innerHTML = [['0', 'Songs'], ['1', 'Filmmusik'], ['2', 'Videospiele']].map(([k, v]) => `<button class="tog" role="radio" data-act="kind" data-i="${k}" aria-checked="${k === (cfg.game ? '2' : film ? '1' : '0')}">${v}</button>`).join('');
+  $('kindt').hidden = !film; $('kindt').textContent = W(cfg).note; $('packbox').hidden = $('genbox').hidden = film; $('ml').textContent = film ? 'Schwierigkeit der ' + W(cfg).kind : 'Schwierigkeit der Songs'; $('rules').innerHTML = rules(cfg);
+  $('solo').textContent = many ? 'Die anderen kommen danach über den Link oder den Code dazu.' : n === 1 ? 'Allein spielst du mit 3 Leben um deinen Rekord' + (best ? ` auf ${LEVELS[cfg.lv].n}${film ? ' mit ' + W(cfg).kind : ''}: bisher ${best} Karten.` : '.') : '';
   $('lvs').innerHTML = LEVELS.map((l, i) => `<button class="tog" role="radio" data-act="lv" data-i="${i}" aria-checked="${cfg.lv === i}">${l.n}</button>`).join('');
   $('lvt').textContent = levels(cfg)[cfg.lv].t;
   const sum = cfg.mix.reduce((a, b) => a + b), num = MIX.map((m, d) => all.filter(s => s.d === d && inPool({ ...cfg, mix: [1, 1, 1] }, s)).length);
@@ -2249,7 +2379,7 @@ const setup = () => {
   MIX.forEach((m, d) => { const p = share(cfg.mix, d); if (+$('m' + d).value !== cfg.mix[d]) $('m' + d).value = cfg.mix[d]; $('m' + d).setAttribute('aria-valuetext', p + ' Prozent'); $('p' + d).textContent = p + ' %'; $('c' + d).textContent = num[d] + ' ' + pieces(cfg, num[d]); $('b' + d).style.flexGrow = cfg.mix[d]; });
   $('packs').innerHTML = PACKS.map(([k, v]) => `<button class="tog" data-act="pack" data-i="${k}" ${on(cfg.packs, k)}>${v}</button>`).join('');
   $('gens').innerHTML = GENS.map(([k, v]) => `<button class="tog" data-act="gen" data-i="${k}" ${on(cfg.gens, k)}>${esc(v)}<small>${all.filter(s => inPool(cfg, s, [k])).length}</small></button>`).join('');
-  $('decs').innerHTML = DECS.map(([y, v, c]) => `<button class="tog" style="--c:${c}" data-act="dec" data-i="${y}" ${on(cfg.decs, y)}>${film && y === 1950 ? 'bis 50er' : v}</button>`).join('');
+  $('decs').innerHTML = DECS.filter(d => !cfg.game || d[0] >= 1970).map(([y, v, c]) => `<button class="tog" style="--c:${c}" data-act="dec" data-i="${y}" ${on(cfg.decs, y)}>${film && !cfg.game && y === 1950 ? 'bis 50er' : v}</button>`).join('');
   $('allg').textContent = cfg.gens.length === GENS.length ? 'Alle abwählen' : 'Alle auswählen';
   $('alld').textContent = cfg.decs.length === DECS.length ? 'Alle abwählen' : 'Alle auswählen';
   $('goal').innerHTML = [5, 7, 10].map(v => `<button class="tog" role="radio" data-act="goal" data-i="${v}" aria-checked="${cfg.goal === v}">${v} Karten</button>`).join('');
@@ -2265,9 +2395,9 @@ const setup = () => {
 const share = (m, d) => { const s = m[0] + m[1] + m[2]; return s ? Math.round(m[d] / s * 100) : 0; };
 /* Wörter, die sich zwischen Songs und Filmmusik unterscheiden */
 const pieces = (c, n = 2) => c.film ? n === 1 ? 'Stück' : 'Stücke' : n === 1 ? 'Song' : 'Songs';
-const thing = () => S.cfg.film ? 'Film' : 'Song', tune = () => S.cfg.film ? 'die Musik' : 'den Song';
-const need = l => S.cfg.film ? 'den Film' : NEED[l.need], bonusOf = l => l.tip && S.heard && !S.cfg.film ? 'den Titel' : l.bonus;
-const recKey = c => (c.film ? 'f' : '') + c.lv;
+const thing = () => S.cfg.film ? W(S.cfg).thing : 'Song', tune = () => S.cfg.film ? 'die Musik' : 'den Song';
+const need = l => S.cfg.film ? W(S.cfg).the : NEED[l.need], bonusOf = l => l.tip && S.heard && !S.cfg.film ? 'den Titel' : l.bonus;
+const recKey = c => (c.game ? 'g' : c.film ? 'f' : '') + c.lv;
 const bests = () => { const b = store.get('best'); return typeof b === 'number' ? { 1: b } : b || {}; };
 const home = () => { stop(); S = {}; ui.key = ''; ui.clipT = ui.loadT = -1; floor(); show('setup'); setup(); $('resume').hidden = !saved(); };
 const floor = c => { document.documentElement.style.setProperty('--floor', c || 'var(--sun)'); document.querySelector('meta[name=theme-color]').content = c || '#ffc21a'; };
@@ -2289,7 +2419,7 @@ const paintLobby = () => {
   <div><p class="lab">Dabei sind</p><ul class="in">${S.players.map(p => `<li><b>${esc(p.n)}</b>${net.ids.includes(p.id) ? `<span>an diesem Handy</span>` : ''}${net.ids.includes(p.id) && n > 1 || host ? `<button data-act="kick" data-i="${esc(p.id)}" aria-label="${esc(p.n)} entfernen">×</button>` : ''}</li>`).join('')}</ul>
   ${n < 8 ? '<button class="alt" data-act="more">Weitere Person an diesem Handy</button>' : ''}</div>
   <div>${ton()}<p class="note">Sitzt ihr im selben Raum? Dann lasst den Ton nur auf einem Handy an.</p></div>
-  <p class="note"><b>${c.film ? 'Filmmusik, ' : ''}${LEVELS[c.lv].n}</b>, ${c.goal} Karten, ${pieces(c)} ${and(MIX.map((m, d) => c.mix[d] ? `zu ${share(c.mix, d)}\u00a0% ${m[0].toLowerCase()}` : '').filter(Boolean))}, ${c.film ? '' : (c.gens.length === GENS.length ? 'alle Musikrichtungen' : esc(and(GENS.filter(g => c.gens.includes(g[0])).map(g => g[1])))) + ', '}${poolOf(c).length} ${pieces(c)}</p>
+  <p class="note"><b>${c.film ? W(c).kind + ', ' : ''}${LEVELS[c.lv].n}</b>, ${c.goal} Karten, ${pieces(c)} ${and(MIX.map((m, d) => c.mix[d] ? `zu ${share(c.mix, d)}\u00a0% ${m[0].toLowerCase()}` : '').filter(Boolean))}, ${c.film ? '' : (c.gens.length === GENS.length ? 'alle Musikrichtungen' : esc(and(GENS.filter(g => c.gens.includes(g[0])).map(g => g[1])))) + ', '}${poolOf(c).length} ${pieces(c)}</p>
   ${host ? `<button class="big" data-act="go" ${n < 2 ? 'disabled' : ''}>${n < 2 ? 'Warten auf die anderen' : 'Alle da, Spiel starten'}</button>` : `<p class="lead">Sobald alle da sind, startet ${esc(S.players.find(p => p.id === S.host)?.n || 'jemand')} das Spiel.</p>`}
   <button class="alt" data-act="leave">Raum verlassen</button>`);
 };
@@ -2299,6 +2429,12 @@ const paintJoin = () => {
   <form data-form="join"><label class="lab" for="jn">Dein Name</label><input class="field" id="jn" maxlength="14" autocomplete="off" required value="${esc(cfg.names[0] || '')}"><button class="big">Mitspielen</button></form>${ton()}`)
     : `<p class="lead">Das Spiel läuft schon. Warst du dabei, tippe auf deinen Namen.</p><div class="pick">${back.map(p => `<button class="alt" data-act="seat" data-i="${esc(p.id)}">${esc(p.n)}</button>`).join('')}</div>`) + '<button class="alt" data-act="leave">Zur Startseite</button>');
 };
+const outdated = async () => {
+  if (ui.oldBusy) return; ui.oldBusy = true; const code = net.code, f = await fresh(); ui.oldBusy = false;
+  if (net.code !== code || S.phase !== 'old' || update(f)) return;
+  ui.oldMsg = ['Der Raum stammt von einer anderen Version.', 'Lade das Spiel auf dem Handy neu, das den Raum eröffnet hat, und eröffne dort einen neuen Raum. Hilft das nicht, warte ein paar Minuten und lade alle Handys neu.']; lost(...ui.oldMsg);
+};
+const check = async () => { if (ui.page !== 'setup' && ui.page !== 'join') return; const f = await fresh(); if (ui.page === 'setup' || ui.page === 'join') update(f); };
 const lost = (h, t) => { stop(); show('join'); setHtml($('join'), `<h2>${h}</h2><p class="lead">${t}</p><button class="big" data-act="leave">Zur Startseite</button>`); };
 
 /* ---------- Stechen ---------- */
@@ -2318,7 +2454,7 @@ const hint = () => {
   $('sub').textContent = !ready ? (S.cfg.film ? 'Musik' : 'Song') + ' wird geladen'
     : ui.blocked ? (leads() ? 'Das hat nicht geklappt, tippe nochmals auf die Platte' : 'Platte antippen zum Mithören')
     : S.phase === 'duel' ? left() < 1 && !au.currentTime ? 'Fertig gehört, jetzt schätzen' : (S.on ? 'Am nächsten dran gewinnt' : 'Am nächsten dran gewinnt, die anderen schauen weg')
-    : l.tip && S.heard && S.song !== null ? (S.cfg.film ? 'Tipp: Die Musik ist von ' : 'Tipp: Das ist von ') + all[S.song].a
+    : l.tip && S.heard && S.song !== null ? (S.cfg.film ? 'Tipp: Die Musik ist von ' : 'Tipp: Das ist von ') + (all[S.song].k || all[S.song].a)
     : S.phase === 'chal' ? (r?.kind === 'answer' ? (left() < 1 ? 'Fertig gehört' : 'Platte antippen zum Nochmals-Hören') : 'Stimmt die Stelle?')
     : !lead ? (S.snd.on || S.plays ? 'Würdest du ihn auch dort einordnen?' : me().n + ' startet ' + tune())
     : S.pick !== null || ui.pick !== null ? (l.need && !S.on ? `Nenne ${need(l)}, dann festlegen` : au.currentTime ? 'Weiterhören oder festlegen' : left() < 1 ? 'Fertig gehört, jetzt festlegen' : S.plays ? 'Nochmals hören oder festlegen' : 'Platte antippen oder festlegen')
@@ -2364,7 +2500,7 @@ const paintTurn = (s, rev) => {
   const own = S.on && S.players.findIndex((q, i) => mine(i) && i !== S.cur), peek = ui.peek && own >= 0 && !rev, shown = peek ? S.players[own].tl : rev ? S.before : p.tl;
   const sel = S.phase === 'turn' && lead ? ui.pick : S.pick;
   if (S.phase === 'turn') {
-    $('ask').textContent = !lead ? p.n + ' ist dran' : reached(S) ? `Letzte Runde${solo() ? '' : ', ' + p.n}!` : solo() || one ? `Wo gehört der ${thing()} hin?` : p.n + (S.cfg.film ? ', wohin mit dem Film?' : ', wo gehört er hin?');
+    $('ask').textContent = !lead ? p.n + ' ist dran' : reached(S) ? `Letzte Runde${solo() ? '' : ', ' + p.n}!` : solo() || one ? `Wo gehört ${S.cfg.game ? 'das' : 'der'} ${thing()} hin?` : p.n + (S.cfg.film ? ', wohin mit ' + W(S.cfg).dat + '?' : ', wo gehört er hin?');
     acts = lead ? `<button class="big" data-act="lock" ${sel === null || s === null ? 'disabled' : ''}>${sel === null ? 'Lücke antippen' : 'Hier festlegen'}</button><div class="two"><button class="alt" data-act="skip" aria-label="${thing()} tauschen für 1 Chip" ${p.chips < 1 || !s ? 'disabled' : ''}>${thing()} tauschen<span><i></i></span></button><button class="alt" data-act="buy" aria-label="Karte kaufen für 3 Chips" ${p.chips < 3 || !s || !S.deck.length ? 'disabled' : ''}>Karte kaufen<span><i></i><i></i><i></i></span></button></div>`
       : waiting([S.cur]) + (own >= 0 ? `<button class="alt" data-act="peek">${peek ? 'Zeitleiste von ' + name : 'Eigene Zeitleiste'} ansehen</button>` : '');
   }
@@ -2374,8 +2510,8 @@ const paintTurn = (s, rev) => {
   }
   if (r) {
     const open = (S.ans ? [] : [S.cur]).concat(pending(S));
-    $('ask').textContent = r.kind === 'answer' ? (one ? `Welcher ${thing()} ist das?` : `${p.n}, welcher ${thing()} ist das?`) : r.kind === 'judge' ? (one ? `Liegt ${p.n} richtig?` : `${S.players[r.i].n}: Liegt ${p.n} richtig?`) : 'Gleich wird aufgelöst';
-    acts = r.kind === 'answer' ? `<form data-form="ans"><p>${l.need ? `Ohne ${need(l)} ist die Karte weg` : `Für ${bonusOf(l)} gibt es 1 Chip`}</p>${S.cfg.film ? '<input class="field" id="at" maxlength="60" placeholder="Film" aria-label="Film" autocomplete="off" autocorrect="off" spellcheck="false">' : `<div class="duo"><input class="field" id="at" maxlength="60" placeholder="Titel" aria-label="Titel" autocomplete="off" autocorrect="off" spellcheck="false"><input class="field" id="aa" maxlength="60" placeholder="Interpret" aria-label="Interpret" autocomplete="off" autocorrect="off" spellcheck="false"></div>`}${l.need === 2 ? '<input class="field" id="ay" maxlength="4" inputmode="numeric" placeholder="Genaues Jahr" aria-label="Genaues Jahr" autocomplete="off">' : ''}<button class="big" id="asend">Weiss ich nicht</button></form>`
+    $('ask').textContent = r.kind === 'answer' ? (one ? `${S.cfg.game ? 'Welches' : 'Welcher'} ${thing()} ist das?` : `${p.n}, ${S.cfg.game ? 'welches' : 'welcher'} ${thing()} ist das?`) : r.kind === 'judge' ? (one ? `Liegt ${p.n} richtig?` : `${S.players[r.i].n}: Liegt ${p.n} richtig?`) : 'Gleich wird aufgelöst';
+    acts = r.kind === 'answer' ? `<form data-form="ans"><p>${l.need ? `Ohne ${need(l)} ist die Karte weg` : `Für ${bonusOf(l)} gibt es 1 Chip`}</p>${S.cfg.film ? '<input class="field" id="at" maxlength="60" placeholder="' + W(S.cfg).thing + '" aria-label="' + W(S.cfg).thing + '" autocomplete="off" autocorrect="off" spellcheck="false">' : `<div class="duo"><input class="field" id="at" maxlength="60" placeholder="Titel" aria-label="Titel" autocomplete="off" autocorrect="off" spellcheck="false"><input class="field" id="aa" maxlength="60" placeholder="Interpret" aria-label="Interpret" autocomplete="off" autocorrect="off" spellcheck="false"></div>`}${l.need === 2 ? '<input class="field" id="ay" maxlength="4" inputmode="numeric" placeholder="Genaues Jahr" aria-label="Genaues Jahr" autocomplete="off">' : ''}<button class="big" id="asend">Weiss ich nicht</button></form>`
       : r.kind === 'judge' ? (ui.pick === null ? `<p>Falsch? Tippe auf die Lücke, die stimmt.</p><button class="big" data-act="pass">Kein Einspruch</button>` : `<div class="two"><button class="alt" data-act="nochal">Doch nicht</button><button class="alt on" data-act="object">Einspruch<span><i></i></span></button></div>`)
       : waiting(open) + (lead ? '<button class="alt" data-act="reveal">Ohne sie auflösen</button>' : '');
   }
@@ -2407,13 +2543,13 @@ const paintTurn = (s, rev) => {
     setHtml($('rev'), board(msg, s));
     if (S.on) {
       const said = [S.ans?.t, S.ans?.a, l.need === 2 && S.ans?.y].filter(Boolean).map(v => '«' + esc(v) + '»'), full = S.ok.t && S.ok.a;
-      acts = `<p>${said.length ? `${name} tippte ${and(said)}: ${full ? 'richtig' : S.ok.t ? 'Titel richtig' : S.ok.a ? 'Interpret richtig' : 'falsch'}` : `${name} hat keinen ${S.cfg.film ? 'Film' : 'Titel'} genannt`}${S.known ? ', +1 Chip' : ''}</p>`
+      acts = `<p>${said.length ? `${name} tippte ${and(said)}: ${full ? 'richtig' : S.ok.t ? 'Titel richtig' : S.ok.a ? 'Interpret richtig' : 'falsch'}` : `${name} hat ${S.cfg.film ? W(S.cfg).none : 'keinen Titel'} genannt`}${S.known ? ', +1 Chip' : ''}</p>`
         + (said.length && !full && S.players.some((q, i) => i !== S.cur && mine(i)) ? '<button class="alt" data-act="allow">Antwort gelten lassen</button>' : '')
         + (a.turn === undefined ? `<button class="big" data-act="next">${a.duel ? 'Zum Stechen' : 'Zum Ergebnis'}</button>` : mine(a.turn) ? `<button class="big" data-act="next">${one ? 'Ich bin dran' : esc(S.players[a.turn].n) + ' ist dran'}</button>` : waiting([a.turn]));
     } else {
       const bonus = bonusOf(l);
       acts = S.ask ? `<p>${solo() ? 'Hattest du' : 'Hat ' + name} ${need(l)} richtig genannt?</p><div class="two"><button class="alt" data-act="named" data-i="0">Nein, Karte weg</button><button class="alt on" data-act="named" data-i="1">Ja, Karte behalten</button></div>`
-        : `<button class="alt ${S.known ? 'on' : ''}" data-act="known" aria-pressed="${S.known}" ${!S.known && p.chips >= 5 || S.fail && l.need === 1 ? 'disabled' : ''}>${S.known ? '+1 Chip für ' + bonus : solo() ? 'Ich wusste ' + bonus : name + ' wusste ' + bonus}</button><button class="big" data-act="next">${a.duel ? 'Zum Stechen' : a.end ? 'Zum Ergebnis' : solo() ? 'Nächster ' + thing() : esc(S.players[a.turn].n) + ' ist dran'}</button>`;
+        : `<button class="alt ${S.known ? 'on' : ''}" data-act="known" aria-pressed="${S.known}" ${!S.known && p.chips >= 5 || S.fail && l.need === 1 ? 'disabled' : ''}>${S.known ? '+1 Chip für ' + bonus : solo() ? 'Ich wusste ' + bonus : name + ' wusste ' + bonus}</button><button class="big" data-act="next">${a.duel ? 'Zum Stechen' : a.end ? 'Zum Ergebnis' : solo() ? (S.cfg.game ? 'Nächstes ' : 'Nächster ') + thing() : esc(S.players[a.turn].n) + ' ist dran'}</button>`;
     }
   }
   setHtml($('acts'), acts);
@@ -2422,7 +2558,7 @@ const paintEnd = () => {
   if (ui.page === 'end') return;
   const r = S.players.map((p, i) => ({ ...p, w: i === S.winner })).filter(p => !p.out).sort((a, b) => b.w - a.w || b.tl.length - a.tl.length || b.chips - a.chips), n = r[0].tl.length;
   let head = esc(r[0].n) + ' gewinnt', txt = (S.duel ? 'Im Stechen, mit ' : 'Mit ') + n + ' Karten in der Zeitleiste.';
-  if (solo()) { const b = bests(), l = recKey(S.cfg), o = b[l] || 0, w = lv().n + (S.cfg.film ? ' mit Filmmusik' : ''); head = n + (n === 1 ? ' Karte' : ' Karten'); txt = n > o ? `Dein neuer Rekord auf ${w}.` : `Dein Rekord auf ${w} liegt bei ${o}.`; if (n > o) { b[l] = n; store.set('best', b); } }
+  if (solo()) { const b = bests(), l = recKey(S.cfg), o = b[l] || 0, w = lv().n + (S.cfg.film ? ' mit ' + W(S.cfg).kind : ''); head = n + (n === 1 ? ' Karte' : ' Karten'); txt = n > o ? `Dein neuer Rekord auf ${w}.` : `Dein Rekord auf ${w} liegt bei ${o}.`; if (n > o) { b[l] = n; store.set('best', b); } }
   $('end').innerHTML = `<h2>${head}</h2><p style="margin:0;font-size:18px">${txt}</p><div class="rank">${r.map(p => `<div><span>${esc(p.n)}</span><span class="num">${p.tl.length}</span><div class="strip">${p.tl.map(i => `<span style="--c:${col(all[i].y)}">${all[i].y}</span>`).join('')}</div></div>`).join('')}</div>${S.on && r.length < 2 ? '' : '<button class="big" data-act="start">Nochmals spielen</button>'}<button class="alt" data-act="${S.on ? 'leave' : 'home'}">${S.on ? 'Raum verlassen' : 'Einstellungen ändern'}</button>`;
   show('end');
 };
@@ -2438,7 +2574,7 @@ const ACT = {
   addp() { cfg.names.push(''); setup(); $('n' + (cfg.names.length - 1)).focus(); },
   delp(i) { cfg.names.splice(+i, 1); setup(); },
   lv(i) { cfg.lv = +i; setup(); }, pack(i) { flip(cfg.packs, i); setup(); }, gen(i) { flip(cfg.gens, i); setup(); }, dec(i) { flip(cfg.decs, +i); setup(); }, goal(i) { cfg.goal = +i; setup(); },
-  kind(i) { cfg.film = i === '1'; setup(); },
+  kind(i) { cfg.film = i !== '0'; cfg.game = i === '2'; setup(); },
   mix(i) { cfg.mix = MIXES[+i][1].slice(); setup(); },
   allg() { cfg.gens = cfg.gens.length === GENS.length ? [] : GENS.map(g => g[0]); setup(); }, alld() { cfg.decs = cfg.decs.length === DECS.length ? [] : DECS.map(d => d[0]); setup(); },
   start, resume, home, leave, play: toggle,
@@ -2468,7 +2604,7 @@ const ACT = {
   },
   menu() {
     if (!S.on) au.pause();
-    dialog(`<h2>${S.on ? 'Raum ' + net.code : 'Pause'}</h2><p style="margin:0 0 12px"><b>${S.cfg.film ? 'Filmmusik, ' : ''}${lv().n}</b>: ${lv().t}</p>${S.on ? ton() + `<ul class="in menu-in">${S.players.map((p, i) => p.out || mine(i) ? '' : `<li><b>${esc(p.n)}</b><span>${away(i) ? 'nicht verbunden' : 'verbunden'}</span>${away(i) ? `<button class="alt" data-act="seat" data-i="${esc(p.id)}">Hier weiterspielen</button>` : ''}<button class="alt" data-act="drop" data-i="${esc(p.id)}">Entfernen</button></li>`).join('')}</ul>` : ''}<details><summary>So geht’s</summary>${rules(S.cfg)}</details><div class="btns"><button class="big" data-act="close">Weiterspielen</button><button class="alt" data-act="${S.on ? 'leave' : 'quit'}">${S.on ? 'Raum verlassen' : 'Spiel beenden'}</button></div>`);
+    dialog(`<h2>${S.on ? 'Raum ' + net.code : 'Pause'}</h2><p style="margin:0 0 12px"><b>${S.cfg.film ? W(S.cfg).kind + ', ' : ''}${lv().n}</b>: ${lv().t}</p>${S.on ? ton() + `<ul class="in menu-in">${S.players.map((p, i) => p.out || mine(i) ? '' : `<li><b>${esc(p.n)}</b><span>${away(i) ? 'nicht verbunden' : 'verbunden'}</span>${away(i) ? `<button class="alt" data-act="seat" data-i="${esc(p.id)}">Hier weiterspielen</button>` : ''}<button class="alt" data-act="drop" data-i="${esc(p.id)}">Entfernen</button></li>`).join('')}</ul>` : ''}<details><summary>So geht’s</summary>${rules(S.cfg)}</details><div class="btns"><button class="big" data-act="close">Weiterspielen</button><button class="alt" data-act="${S.on ? 'leave' : 'quit'}">${S.on ? 'Raum verlassen' : 'Spiel beenden'}</button></div>`);
   },
   close() { $('dlg').close(); }, quit() { $('dlg').close(); store.set('game', null); home(); }
 };
@@ -2491,7 +2627,8 @@ const route = () => { const c = location.hash.slice(1).toUpperCase(); if (DB && 
 addEventListener('hashchange', route);
 
 $('grooves').innerHTML = [128, 119, 110, 101, 92, 83, 74, 65, 57].map(r => `<circle cx="158" cy="152" r="${r}"/>`).join('');
-$('ys').max = new Date().getFullYear(); label('load'); home(); route();
+$('ys').max = new Date().getFullYear(); label('load'); home(); route(); check();
+let checked = Date.now(); document.addEventListener('visibilitychange', () => { if (!document.hidden && Date.now() - checked > 60000) { checked = Date.now(); check(); } });
 }
 </script>
 </body>
